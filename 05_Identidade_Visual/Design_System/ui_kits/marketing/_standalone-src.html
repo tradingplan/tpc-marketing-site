@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Trading Plan Club — Marketing site</title>
+
+<!-- Resources referenced from JSX (need ext-resource-dependency declarations) -->
+<meta name="ext-resource-dependency" content="../../assets/tp-logo-300x71.png" data-resource-id="logoDark" />
+<meta name="ext-resource-dependency" content="../../assets/tp-logo-300x71-white.png" data-resource-id="logoLight" />
+
+<link rel="icon" href="../../assets/favicon.ico" />
+<link rel="stylesheet" href="marketing.css" />
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<!-- Splash thumbnail shown while the bundle unpacks (and no-JS fallback). -->
+<template id="__bundler_thumbnail" data-bg-color="#0E0E0E">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#0E0E0E"/>
+    <g stroke="#F7F5F0" stroke-width="6" stroke-linecap="square">
+      <line x1="380" y1="300" x2="380" y2="540"/>
+      <rect x="350" y="350" width="60" height="160" fill="#1FA938"/>
+      <line x1="520" y1="240" x2="520" y2="580"/>
+      <rect x="490" y="280" width="60" height="230" fill="#E22A22"/>
+      <line x1="660" y1="320" x2="660" y2="500"/>
+      <rect x="630" y="360" width="60" height="120" fill="#1FA938"/>
+      <line x1="800" y1="200" x2="800" y2="540"/>
+      <rect x="770" y="240" width="60" height="220" fill="#1FA938"/>
+    </g>
+    <text x="600" y="680" text-anchor="middle"
+          font-family="Helvetica, Arial, sans-serif"
+          font-weight="900" font-style="italic" font-size="64"
+          fill="#F7F5F0" letter-spacing="-2">
+      Trading Plan
+    </text>
+  </svg>
+</template>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+// Marketing — site header / nav.
+function MktHeader() {
+  const [open, setOpen] = React.useState(false);
+  return (
+    <header className="mkt-header">
+      <div className="mkt-header__inner">
+        <a href="#" className="mkt-header__logo">
+          <img src={window.__resources.logoDark} alt="Trading Plan" />
+        </a>
+        <nav className="mkt-nav">
+          <a href="#cursos">Cursos & Treinamentos</a>
+          <a href="#ebooks">E-books</a>
+          <a href="#ferramentas">Ferramentas</a>
+          <a href="#blog">Blog</a>
+          <a href="#sobre">Quem Somos</a>
+        </nav>
+        <div className="mkt-header__cta">
+          <a href="#" className="link">Entrar</a>
+          <button className="btn btn--primary">Aliste-se</button>
+        </div>
+        <button className="mkt-header__burger" onClick={() => setOpen(!open)} aria-label="Menu">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+      <TickerStrip />
+    </header>
+  );
+}
+
+function TickerStrip() {
+  const items = [
+    { sym: "DOLFUT", px: "5.182,50", d: "+0,42%", dir: "up" },
+    { sym: "WINFUT", px: "137.420",  d: "-1,18%", dir: "dn" },
+    { sym: "IBOV",   px: "128.940",  d: "+0,21%", dir: "up" },
+    { sym: "PETR4",  px: "38,21",    d: "+0,08%", dir: "up" },
+    { sym: "VALE3",  px: "62,77",    d: "-0,55%", dir: "dn" },
+    { sym: "BTC",    px: "97.420",   d: "+2,11%", dir: "up" },
+    { sym: "EURUSD", px: "1,0842",   d: "-0,04%", dir: "dn" },
+  ];
+  return (
+    <div className="ticker-strip">
+      <div className="ticker-strip__inner">
+        {items.concat(items).map((t, i) => (
+          <span key={i} className="ticker-item">
+            <span className="ticker-item__sym">{t.sym}</span>
+            <span className="ticker-item__px">{t.px}</span>
+            <span className={"ticker-item__d " + (t.dir === "up" ? "bull" : "bear")}>
+              {t.dir === "up" ? "▲" : "▼"} {t.d}
+            </span>
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+window.MktHeader = MktHeader;
+
+// Marketing — hero (dark, like a chalkboard module).
+function MktHero() {
+  return (
+    <section className="mkt-hero">
+      <div className="mkt-hero__inner">
+        <div className="mkt-hero__left">
+          <span className="eyebrow eyebrow--inv">Trading Plan Club · desde 2018</span>
+          <h1 className="mkt-hero__title">
+            Para <em>trader sério.</em><br/>
+            Para quem quer <em>ficar entre os 10%.</em>
+          </h1>
+          <p className="mkt-hero__lead">
+            Não é possível vencer como operador individual nos mercados financeiros
+            sem conhecimento, sem disciplina e sem aceitar perdas com gestão de risco.
+            Tudo isso deve estar no seu Trading Plan — e é por isso que ele é essencial.
+          </p>
+          <div className="mkt-hero__ctas">
+            <button className="btn btn--primary btn--lg">
+              <i data-lucide="graduation-cap" style={{width:18,height:18}}></i>
+              Ver cursos
+            </button>
+            <button className="btn btn--ghost-inv btn--lg">
+              <i data-lucide="download" style={{width:18,height:18}}></i>
+              Baixar e-book grátis
+            </button>
+          </div>
+          <div className="mkt-hero__stats">
+            <Stat n="300 mil+" l="traders na comunidade"/>
+            <Stat n="40+"     l="aulas gratuitas"/>
+            <Stat n="6 anos"  l="formando profissionais"/>
+          </div>
+        </div>
+        <div className="mkt-hero__chart" aria-hidden="true">
+          <ChartArt/>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Stat({n,l}) {
+  return (
+    <div className="stat">
+      <span className="stat__n">{n}</span>
+      <span className="stat__l">{l}</span>
+    </div>
+  );
+}
+
+function ChartArt() {
+  // The signature candle motif used in preview/motif-candles.html
+  return (
+    <svg viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="rgba(247,245,240,0.18)" strokeWidth="1" strokeDasharray="2 4">
+        <line x1="0" y1="60"  x2="480" y2="60"/>
+        <line x1="0" y1="140" x2="480" y2="140"/>
+        <line x1="0" y1="220" x2="480" y2="220"/>
+      </g>
+      <g stroke="#F7F5F0" strokeWidth="2" strokeLinecap="square">
+        <line x1="40"  y1="56"  x2="40"  y2="226"/><rect x="28"  y="100" width="24" height="100" fill="#1FA938"/>
+        <line x1="92"  y1="36"  x2="92"  y2="236"/><rect x="80"  y="80"  width="24" height="130" fill="#E22A22"/>
+        <line x1="144" y1="86"  x2="144" y2="216"/><rect x="132" y="118" width="24" height="64"  fill="#1FA938"/>
+        <line x1="196" y1="70"  x2="196" y2="200"/><rect x="184" y="128" width="24" height="30"  fill="#E22A22"/>
+        <line x1="248" y1="44"  x2="248" y2="226"/><rect x="236" y="60"  width="24" height="124" fill="#1FA938"/>
+        <line x1="300" y1="70"  x2="300" y2="180"/><rect x="288" y="86"  width="24" height="58"  fill="#E22A22"/>
+        <line x1="352" y1="30"  x2="352" y2="170"/><rect x="340" y="44"  width="24" height="94"  fill="#1FA938"/>
+        <line x1="404" y1="14"  x2="404" y2="130"/><rect x="392" y="26"  width="24" height="76"  fill="#1FA938"/>
+        <line x1="456" y1="28"  x2="456" y2="112"/><rect x="444" y="40"  width="24" height="44"  fill="#E22A22"/>
+      </g>
+    </svg>
+  );
+}
+
+window.MktHero = MktHero;
+
+// Marketing — course / e-book / tool grid.
+const courses = [
+  { kind: "Curso",      title: "Mapa do Trade",                    by: "Equipe TP",       meta: "12 módulos · 38 aulas",    badge: null },
+  { kind: "Curso",      title: "Padrões de Candlestick",           by: "Marcos Moore",    meta: "Análise técnica · 18 aulas", badge: "Popular" },
+  { kind: "Comunidade", title: "Comunidade SST · Special Squad",   by: "Trading Plan",    meta: "Gratuito · Discord + Telegram", badge: "Novo" },
+  { kind: "Mentoria",   title: "OgroFlix — Projeto os 10%",        by: "André Machado",   meta: "Sala ao vivo · Morning Call", badge: null },
+  { kind: "Curso",      title: "Price Action — fundamentos",       by: "Eduardo Becker",  meta: "Gratuito · 12 aulas",      badge: null },
+  { kind: "Curso",      title: "Robôs para Trade",                 by: "Caio Sasaki",     meta: "Automação · 9 aulas",      badge: null },
+];
+
+const ebooks = [
+  { title: "Trading in the Zone (edição BR)", author: "Mark Douglas",     size: "PDF · 4,2 MB", price: "R$ 49,90" },
+  { title: "Padrões de Candlestick",          author: "Equipe TP",        size: "PDF · 2,8 MB", price: "Grátis" },
+  { title: "Magos do Mercado",                author: "Jack D. Schwager", size: "PDF · 6,1 MB", price: "R$ 39,90" },
+];
+
+const tools = [
+  { name: "Calculadora Risco / Retorno", desc: "Avaliação abrangente de proporções e taxa de acerto.", icon: "calculator" },
+  { name: "Calculadora de Pip",          desc: "Valor em dólares do pip por par e tamanho de lote.",    icon: "ruler" },
+  { name: "Calendário Econômico",        desc: "Eventos do mercado financeiro mundial em tempo real.", icon: "calendar-clock" },
+  { name: "Conversor de Moedas",         desc: "Câmbio de moedas e criptomoedas em tempo real.",       icon: "refresh-ccw" },
+];
+
+function MktCatalogue() {
+  return (
+    <section id="cursos" className="mkt-section">
+      <div className="mkt-section__head">
+        <span className="eyebrow">Catálogo</span>
+        <h2>Cursos & Treinamentos</h2>
+        <p className="mkt-section__lead">
+          Livros, manuais, guias de estratégia e demais literatura para a formação e
+          aperfeiçoamento de traders iniciantes e veteranos.
+        </p>
+      </div>
+      <div className="mkt-section__filters">
+        {["Todos","Day trade","Swing","Scalp","Price action","Cripto","Forex"].map((c,i) => (
+          <span key={c} className={"chip " + (i===0 ? "chip--active" : "")}>{c}</span>
+        ))}
+      </div>
+      <div className="course-grid">
+        {courses.map((c,i) => <CourseCard key={i} {...c}/>)}
+      </div>
+    </section>
+  );
+}
+
+function CourseCard({kind, title, by, meta, badge}) {
+  return (
+    <article className="course-card">
+      {badge && <span className={"badge " + (badge === "Novo" ? "badge--tape" : "badge--ink")}>{badge}</span>}
+      <span className="eyebrow">{kind}</span>
+      <h3 className="course-card__title">{title}</h3>
+      <div className="course-card__by">
+        <span className="course-card__avatar"></span>
+        <span>{by}</span>
+      </div>
+      <div className="course-card__meta">{meta}</div>
+      <div className="course-card__cta">
+        <a className="link">Ver detalhes →</a>
+      </div>
+    </article>
+  );
+}
+
+function MktEbooks() {
+  return (
+    <section id="ebooks" className="mkt-section mkt-section--paper">
+      <div className="mkt-section__head">
+        <span className="eyebrow">Biblioteca</span>
+        <h2>E-books & literatura</h2>
+      </div>
+      <div className="ebook-list">
+        {ebooks.map((b,i) => (
+          <article key={i} className="ebook-row">
+            <div className="ebook-row__cover"><i data-lucide="book-open"></i></div>
+            <div className="ebook-row__body">
+              <h4>{b.title}</h4>
+              <div className="ebook-row__meta">
+                <span>{b.author}</span><span className="dot"/><span className="mono">{b.size}</span>
+              </div>
+            </div>
+            <div className="ebook-row__price">{b.price}</div>
+            <button className="btn btn--primary btn--sm">
+              <i data-lucide="download" style={{width:14,height:14}}></i> Baixar
+            </button>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function MktTools() {
+  return (
+    <section id="ferramentas" className="mkt-section">
+      <div className="mkt-section__head">
+        <span className="eyebrow">Ferramentas</span>
+        <h2>Calculadoras & utilidades</h2>
+      </div>
+      <div className="tools-grid">
+        {tools.map((t,i) => (
+          <div key={i} className="tool-card">
+            <div className="tool-card__icon"><i data-lucide={t.icon}></i></div>
+            <h4>{t.name}</h4>
+            <p>{t.desc}</p>
+            <a className="link">Abrir ferramenta →</a>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+window.MktCatalogue = MktCatalogue;
+window.MktEbooks = MktEbooks;
+window.MktTools = MktTools;
+
+// Marketing — pull-quote strip from notable traders.
+const quotes = [
+  { q: "Em uma sequência perdedora, instintivamente opero menor e às vezes dou um tempo. É um bom hábito começar tudo de novo.", who: "Brian Gelber" },
+  { q: "Alguns dos traders mais notáveis e interessantes operam visando mais do que lucro. Eles, possivelmente, o fazem também por diversão.", who: "Ed Seykota" },
+  { q: "Prefiro operar para ganhar pequenos lucros e tentar erradicar as operações desvantajosas. Eu não quero assumir nenhum tipo de risco.", who: "Mark Weinstein" },
+  { q: "Não personalize o mercado. O mercado não é um desafio pessoal. Ele é totalmente impessoal e não se importa se você ganha dinheiro ou não.", who: "Bruce Kovner" },
+  { q: "Nós sabemos que não sabemos. Não importa qual informação você tenha, não importa o que esteja fazendo, você pode estar errado.", who: "Larry White" },
+];
+
+function MktQuotes() {
+  return (
+    <section className="mkt-quotes">
+      <div className="mkt-quotes__inner">
+        <span className="eyebrow eyebrow--inv">Magos do Mercado</span>
+        <div className="mkt-quotes__grid">
+          {quotes.map((q,i) => (
+            <figure key={i} className="quote">
+              <blockquote>“{q.q}”</blockquote>
+              <figcaption>— {q.who}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+window.MktQuotes = MktQuotes;
+
+// Marketing — footer.
+function MktFooter() {
+  return (
+    <footer className="mkt-footer">
+      <div className="mkt-footer__inner">
+        <div className="mkt-footer__brand">
+          <img src={window.__resources.logoLight} alt="Trading Plan" />
+          <p>
+            Trading Plan Club produz, compila e disponibiliza cursos online, mentorias,
+            aplicativos, e-books, folhas de cola, calendários, wallpapers e demais material
+            educativo para traders sérios e aspirantes.
+          </p>
+        </div>
+        <div className="mkt-footer__cols">
+          <div>
+            <h5>Cursos</h5>
+            <a href="#">Mapa do Trade</a>
+            <a href="#">Padrões de Candlestick</a>
+            <a href="#">Price Action</a>
+            <a href="#">Robôs para Trade</a>
+          </div>
+          <div>
+            <h5>Recursos</h5>
+            <a href="#">Calculadora R/R</a>
+            <a href="#">Calendário Econômico</a>
+            <a href="#">E-books</a>
+            <a href="#">Blog</a>
+          </div>
+          <div>
+            <h5>Comunidade</h5>
+            <a href="#">SST · Discord</a>
+            <a href="#">SST · Telegram</a>
+            <a href="#">OgroFlix</a>
+            <a href="#">Quem Somos</a>
+          </div>
+        </div>
+      </div>
+      <div className="mkt-footer__base">
+        <span>© 2026 Trading Plan Club — tradingplan.com.br</span>
+        <span className="mono">CNPJ 00.000.000/0000-00 · Brasília, DF</span>
+      </div>
+    </footer>
+  );
+}
+
+window.MktFooter = MktFooter;
+
+
+function App() {
+  React.useEffect(() => { lucide.createIcons(); });
+  return (
+    <div>
+      <MktHeader />
+      <MktHero />
+      <MktCatalogue />
+      <MktEbooks />
+      <MktTools />
+      <MktQuotes />
+      <MktFooter />
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+  </script>
+</body>
+</html>

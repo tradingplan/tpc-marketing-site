@@ -1,0 +1,32 @@
+/* ===============================================================
+   Trading Plan — Design System entry point
+   ---------------------------------------------------------------
+   Link THIS file from a consuming project (Next.js app, etc.) to get
+   the full reusable design-system surface: color + type tokens, base
+   element styles, and the light/dark theme (see NEXTJS-DARK-MODE.md).
+
+     <link rel="stylesheet" href="styles.css" />
+
+   Everything else re-exports from here:
+   =============================================================== */
+@import url("./colors_and_type.css");
+
+/* ---------------------------------------------------------------
+   NOT re-exported here (on purpose):
+
+     assets/css/marketing.css, assets/css/home-variations.css
+     ui_kits/marketing/marketing.css
+     ui_kits/lms/lms.css
+     ui_kits/social/social.css
+     preview/_card.css
+     wp-theme/tradingplan/assets/css/*.css
+
+   Those are page-specific stylesheets for the demo products that live
+   IN this project (the marketing site, LMS, social templates, preview
+   cards, and the standalone WordPress theme). Each defines its own
+   .btn / .card / .badge rules tuned to that one page's layout — folding
+   all of them into a single sheet would create cascade collisions
+   between products (e.g. three different `.card` definitions loaded
+   at once). To reuse a specific product's look, copy that ui_kits/<x>
+   folder directly rather than linking this file.
+   =============================================================== */

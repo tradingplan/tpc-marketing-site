@@ -1,0 +1,94 @@
+<!doctype html>
+<!-- @dsCard group="Components" name="Dark — Buttons, badges, cards" subtitle="Same components, [data-theme=dark] scope — shadow flips from ink stamp to chalk mark" viewport="700x340" -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Dark — Components</title>
+<link rel="stylesheet" href="_card.css" />
+<style>
+  body { padding: 20px; background: var(--paper); }
+  .stage {
+    height: calc(100vh - 40px);
+    border-radius: var(--r-md);
+    background: var(--bg-1);
+    padding: 24px;
+    display: flex; flex-direction: column; gap: 18px;
+  }
+  .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: "Open Sans", sans-serif; font-weight: 700; font-size: 13px;
+    padding: 9px 16px; border-radius: var(--r-md);
+    border: 1px solid var(--border-ink);
+    background: var(--bg-2); color: var(--fg-1);
+    box-shadow: var(--shadow-tape);
+  }
+  .btn.bull { background: var(--bull); color: var(--ink); border-color: var(--ink); }
+  .btn.bear { background: var(--bear); color: var(--paper); border-color: var(--ink); }
+  .btn.tape { background: var(--tape); color: var(--ink); border-color: var(--ink); }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: "Open Sans", sans-serif; font-size: 10px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    padding: 4px 8px; border-radius: var(--r-sm);
+    border: 1px solid var(--border-ink);
+    background: var(--bg-2); color: var(--fg-1);
+  }
+  .badge.bull { background: var(--bull-tint); color: var(--bull-deep); border-color: var(--bull-deep); }
+  .badge.bear { background: var(--bear-tint); color: var(--bear-deep); border-color: var(--bear-deep); }
+
+  .card {
+    width: 280px;
+    background: var(--bg-2);
+    border: 1px solid var(--border-ink);
+    border-radius: var(--r-md);
+    box-shadow: var(--shadow-tape);
+    padding: 16px 18px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .eyebrow { font-family: "Open Sans", sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-3); }
+  .title   { font-family: var(--font-display); font-weight: 700; font-size: 20px; color: var(--fg-1); }
+  .meta    { font-family: var(--font-mono); font-size: 11px; color: var(--fg-muted); }
+
+  .field {
+    display: flex; flex-direction: column; gap: 4px; width: 220px;
+  }
+  .field label { font-family: "Open Sans", sans-serif; font-size: 11px; font-weight: 700; color: var(--fg-3); text-transform: uppercase; letter-spacing: 0.04em; }
+  .field input {
+    font: 13px "Open Sans", sans-serif;
+    padding: 8px 10px;
+    border-radius: var(--r-md);
+    border: 1px solid var(--border-ink);
+    background: var(--bg-2); color: var(--fg-1);
+    outline: 0;
+  }
+  .field input:focus { box-shadow: 0 0 0 2px var(--bull-deep); }
+</style>
+</head>
+<body>
+  <div class="stage" data-theme="dark">
+    <div class="row">
+      <button class="btn">Aliste-se</button>
+      <button class="btn bull">Comprar curso</button>
+      <button class="btn bear">Encerrar trade</button>
+      <button class="btn tape">Baixar e-book</button>
+      <span class="badge">Módulo 03</span>
+      <span class="badge bull">Operando</span>
+      <span class="badge bear">Stop atingido</span>
+    </div>
+    <div class="row">
+      <div class="card">
+        <span class="eyebrow">Curso · Análise técnica</span>
+        <span class="title">Padrões de Candlesticks</span>
+        <span class="meta">62% concluído · 8/13 aulas</span>
+      </div>
+      <div class="field">
+        <label>Ticker</label>
+        <input type="text" value="DOLFUT" />
+      </div>
+    </div>
+  </div>
+</body>
+</html>

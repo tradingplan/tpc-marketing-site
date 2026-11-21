@@ -1,0 +1,87 @@
+<!doctype html>
+<!-- @dsCard group="UI Kit — Social" name="UI kit — Redes Sociais" subtitle="Modelos para IG, FB, X, TikTok, YouTube — canvas pan/zoom" viewport="1280x900" -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Trading Plan — Redes Sociais (UI kit)</title>
+<link rel="icon" href="../../assets/favicon.ico" />
+<link rel="stylesheet" href="social.css" />
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<style>
+  body { margin: 0; background: #E8E5DE; font-family: "Open Sans", sans-serif; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="Atoms.jsx"></script>
+<script type="text/babel" src="IG-Square.jsx"></script>
+<script type="text/babel" src="IG-Portrait.jsx"></script>
+<script type="text/babel" src="IG-Story.jsx"></script>
+<script type="text/babel" src="IG-Carousel.jsx"></script>
+<script type="text/babel" src="FB-X.jsx"></script>
+<script type="text/babel" src="TT-YT.jsx"></script>
+
+<script type="text/babel">
+function App() {
+  return (
+    <DesignCanvas
+      title="Trading Plan · Redes Sociais"
+      subtitle="Modelos prontos para Instagram, Facebook, X, TikTok e YouTube."
+    >
+      <DCSection id="ig-square" title="Instagram · Quadrado (1080×1080)" subtitle="Feed padrão e carrosséis.">
+        <DCArtboard id="iq-quote"  label="Quote · Magos do Mercado" width={1080} height={1080}><IgSquareQuote/></DCArtboard>
+        <DCArtboard id="iq-cheat"  label="Cheat-sheet · padrões"     width={1080} height={1080}><IgSquareCheat/></DCArtboard>
+        <DCArtboard id="iq-course" label="Promo de aula"             width={1080} height={1080}><IgSquareCourse/></DCArtboard>
+        <DCArtboard id="iq-rule"   label="Regra de ouro"             width={1080} height={1080}><IgSquareRule/></DCArtboard>
+      </DCSection>
+
+      <DCSection id="ig-portrait" title="Instagram · Retrato (1080×1350)" subtitle="Feed vertical — ocupação máxima da tela.">
+        <DCArtboard id="ip-ebook" label="Lançamento de e-book" width={1080} height={1350}><IgPortraitEbook/></DCArtboard>
+        <DCArtboard id="ip-stat"  label="Stat · os 10%"        width={1080} height={1350}><IgPortraitStat/></DCArtboard>
+      </DCSection>
+
+      <DCSection id="ig-story" title="Stories & Reels (1080×1920)" subtitle="Vertical 9:16 — cobre Instagram Stories e Reels.">
+        <DCArtboard id="is-tip"       label="Dica do dia"       width={1080} height={1920}><IgStoryTip/></DCArtboard>
+        <DCArtboard id="is-countdown" label="Live · countdown"  width={1080} height={1920}><IgStoryCountdown/></DCArtboard>
+        <DCArtboard id="is-reel"      label="Reel cover"        width={1080} height={1920}><IgReelCover/></DCArtboard>
+      </DCSection>
+
+      <DCSection id="ig-carousel" title="Carrossel · 1080×1080 × 3" subtitle="Capa → conteúdo → CTA. Mesmo template em 3 slides.">
+        <DCArtboard id="ic-cover"   label="Slide 01 · Capa"     width={1080} height={1080}><CarouselCover/></DCArtboard>
+        <DCArtboard id="ic-content" label="Slide 04 · Conteúdo" width={1080} height={1080}><CarouselContent/></DCArtboard>
+        <DCArtboard id="ic-cta"     label="Slide 06 · CTA"      width={1080} height={1080}><CarouselCTA/></DCArtboard>
+      </DCSection>
+
+      <DCSection id="facebook" title="Facebook · 1200×630" subtitle="Compartilhamento de link / Open Graph.">
+        <DCArtboard id="fb-course"  label="Curso · OG image"  width={1200} height={630}><FbLinkShare/></DCArtboard>
+        <DCArtboard id="fb-article" label="Blog · OG image"   width={1200} height={630}><FbArticle/></DCArtboard>
+      </DCSection>
+
+      <DCSection id="x" title="X.com (Twitter) · 1600×900" subtitle="Card de imagem para timeline.">
+        <DCArtboard id="x-quote" label="Quote · Magos"        width={1600} height={900}><XPost/></DCArtboard>
+        <DCArtboard id="x-event" label="Evento · ao vivo"     width={1600} height={900}><XEvent/></DCArtboard>
+      </DCSection>
+
+      <DCSection id="tiktok-yt-short" title="TikTok & YouTube Shorts (1080×1920)" subtitle="Capas verticais 9:16 para vídeos curtos.">
+        <DCArtboard id="tt-cover" label="TikTok · capa"      width={1080} height={1920}><TikTokCover/></DCArtboard>
+        <DCArtboard id="yt-short" label="YT Short · capa"    width={1080} height={1920}><YtShortCover/></DCArtboard>
+      </DCSection>
+
+      <DCSection id="youtube" title="YouTube · Thumbnails (1280×720)" subtitle="Miniaturas para vídeos longos. Sempre com chamada visual + brand mark.">
+        <DCArtboard id="yt-lesson"   label="Aula · curso"        width={1280} height={720}><YtThumbLesson/></DCArtboard>
+        <DCArtboard id="yt-analysis" label="Análise · ao vivo"   width={1280} height={720}><YtThumbAnalysis/></DCArtboard>
+        <DCArtboard id="yt-tip"      label="Dica rápida"         width={1280} height={720}><YtThumbTip/></DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>

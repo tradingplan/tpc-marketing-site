@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- @dsCard group="Colors" name="Dark — Bull/Bear/Tape" subtitle="Brand accents re-tuned for contrast on near-black" viewport="700x220" -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Dark — Bull/Bear/Tape</title>
+<link rel="stylesheet" href="_card.css" />
+<style>
+  body { padding: 20px; background: var(--paper); }
+  .stage {
+    height: calc(100vh - 40px);
+    background: var(--ink);
+    border-radius: var(--r-md);
+    padding: 20px 24px;
+    display: flex; flex-direction: column; gap: 14px; justify-content: center;
+  }
+  [data-theme="dark"] { display: contents; }
+  .row { display: flex; align-items: baseline; gap: 20px; }
+  .swatch { display: flex; align-items: center; gap: 8px; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .name { font-family: var(--font-mono); font-size: 12px; }
+  .arrow { font-family: var(--font-mono); font-size: 11px; opacity: 0.5; }
+</style>
+</head>
+<body>
+  <div class="stage" data-theme="dark">
+    <div class="row">
+      <div class="swatch"><span class="dot" style="background: var(--bull);"></span><span class="name" style="color: var(--fg-1);">bull #1FA938</span></div>
+      <span class="arrow" style="color: var(--fg-muted);">texto usa →</span>
+      <div class="swatch"><span class="dot" style="background: var(--bull-deep);"></span><span class="name" style="color: var(--bull-deep);">bull-deep → bull-bright #4FE066</span></div>
+    </div>
+    <div class="row">
+      <div class="swatch"><span class="dot" style="background: var(--bear);"></span><span class="name" style="color: var(--fg-1);">bear #E22A22</span></div>
+      <span class="arrow" style="color: var(--fg-muted);">texto usa →</span>
+      <div class="swatch"><span class="dot" style="background: var(--bear-deep);"></span><span class="name" style="color: var(--bear-deep);">bear-deep → bear-bright #FF6359</span></div>
+    </div>
+    <div class="row">
+      <div class="swatch" style="background: var(--bull-tint); padding: 6px 12px; border-radius: var(--r-sm);"><span class="name" style="color: var(--bull-deep);">bull-tint · wash 16%</span></div>
+      <div class="swatch" style="background: var(--bear-tint); padding: 6px 12px; border-radius: var(--r-sm);"><span class="name" style="color: var(--bear-deep);">bear-tint · wash 16%</span></div>
+      <div class="swatch" style="background: var(--tape); padding: 6px 12px; border-radius: var(--r-sm);"><span class="name" style="color: var(--ink);">tape (unchanged)</span></div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<!-- @dsCard group="Components" name="Components — Badges & chips" subtitle="Module tags, status pills, filter chips" viewport="700x220" -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Badges &amp; chips</title>
+<link rel="stylesheet" href="_card.css" />
+<style>
+  body { padding: 24px 32px; background: var(--paper); height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; justify-content: center; font-family: "Open Sans", sans-serif; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .label { font-family: var(--font-mono); font-size: 10px; color: var(--graphite-2); text-transform: uppercase; letter-spacing: 0.04em; width: 84px; flex: none; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    padding: 4px 8px;
+    border: 1px solid var(--ink);
+    border-radius: 4px;
+    background: var(--paper-pure);
+  }
+  .badge.bull { background: var(--bull-tint); }
+  .badge.bear { background: var(--bear-tint); color: var(--bear-deep); }
+  .badge.dark { background: var(--ink); color: var(--paper); }
+  .badge.tape { background: var(--tape); }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 600;
+    padding: 4px 10px;
+    border: 1px solid var(--graphite-3);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--graphite-1);
+  }
+  .chip.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .pip { width: 6px; height: 6px; border-radius: 50%; background: var(--bull); }
+  .pip.bear { background: var(--bear); }
+</style>
+</head>
+<body>
+  <div class="row">
+    <span class="label">badges</span>
+    <span class="badge">Novo</span>
+    <span class="badge bull"><span class="pip"></span> Operando</span>
+    <span class="badge bear"><span class="pip bear"></span> Stop atingido</span>
+    <span class="badge dark">Módulo 03</span>
+    <span class="badge tape">Em destaque</span>
+  </div>
+  <div class="row">
+    <span class="label">filter chips</span>
+    <span class="chip active">Todos</span>
+    <span class="chip">Day trade</span>
+    <span class="chip">Swing</span>
+    <span class="chip">Scalp</span>
+    <span class="chip">Cripto</span>
+    <span class="chip">Forex</span>
+  </div>
+</body>
+</html>

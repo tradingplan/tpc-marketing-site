@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- @dsCard group="Colors" name="Colors — Graphite scale" subtitle="Seven warm-leaning neutrals" viewport="700x200" -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Colors — Graphite scale</title>
+<link rel="stylesheet" href="_card.css" />
+<style>
+  body { padding: 24px; background: var(--paper); }
+  .scale {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    height: calc(100vh - 48px);
+    border: 1px solid var(--ink);
+    border-radius: var(--r-md);
+    overflow: hidden;
+  }
+  .step {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 10px;
+    border-right: 1px solid var(--ink);
+  }
+  .step:last-child { border-right: 0; }
+  .step .name { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .step .hex  { font-family: var(--font-mono); font-size: 10px; opacity: 0.9; }
+  .dark .name, .dark .hex { color: var(--paper); }
+</style>
+</head>
+<body>
+  <div class="scale">
+    <div class="step dark" style="background: var(--ink);">
+      <span class="name">ink</span><span class="hex">#0E0E0E</span>
+    </div>
+    <div class="step dark" style="background: var(--graphite-1);">
+      <span class="name">graphite-1</span><span class="hex">#2A2A2A</span>
+    </div>
+    <div class="step dark" style="background: var(--graphite-2);">
+      <span class="name">graphite-2</span><span class="hex">#5A5A5A</span>
+    </div>
+    <div class="step" style="background: var(--graphite-3); color: var(--ink);">
+      <span class="name">graphite-3</span><span class="hex">#9C9C9C</span>
+    </div>
+    <div class="step" style="background: var(--graphite-4);">
+      <span class="name">graphite-4</span><span class="hex">#D6D2C9</span>
+    </div>
+    <div class="step" style="background: var(--graphite-5);">
+      <span class="name">graphite-5</span><span class="hex">#ECE9E2</span>
+    </div>
+    <div class="step" style="background: var(--paper);">
+      <span class="name">paper</span><span class="hex">#F7F5F0</span>
+    </div>
+  </div>
+</body>
+</html>

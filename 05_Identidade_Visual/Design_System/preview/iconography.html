@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- @dsCard group="Brand" name="Iconography" subtitle="Lucide line set + data glyphs + brand mark" viewport="700x240" -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Iconography — Lucide + brand glyphs</title>
+<link rel="stylesheet" href="_card.css" />
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<style>
+  body { padding: 24px; background: var(--paper); height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; justify-content: center; font-family: "Open Sans", sans-serif; }
+  .row { display: flex; gap: 16px; align-items: center; }
+  .label { font-family: var(--font-mono); font-size: 10px; color: var(--graphite-2); text-transform: uppercase; letter-spacing: 0.04em; width: 96px; flex: none; }
+  .icon { width: 24px; height: 24px; color: var(--ink); }
+  .glyphs { display: flex; gap: 12px; font-family: var(--font-mono); font-size: 22px; font-weight: 700; line-height: 1; }
+  .glyphs .bull { color: var(--bull); }
+  .glyphs .bear { color: var(--bear); }
+</style>
+</head>
+<body>
+  <div class="row">
+    <span class="label">Lucide · 24px</span>
+    <i data-lucide="line-chart" class="icon"></i>
+    <i data-lucide="candlestick-chart" class="icon"></i>
+    <i data-lucide="book-open" class="icon"></i>
+    <i data-lucide="calculator" class="icon"></i>
+    <i data-lucide="calendar-clock" class="icon"></i>
+    <i data-lucide="graduation-cap" class="icon"></i>
+    <i data-lucide="play" class="icon"></i>
+    <i data-lucide="download" class="icon"></i>
+    <i data-lucide="users" class="icon"></i>
+  </div>
+  <div class="row">
+    <span class="label">data glyphs</span>
+    <span class="glyphs"><span class="bull">▲</span><span class="bear">▼</span><span>▮</span><span>▯</span><span>→</span><span>←</span></span>
+  </div>
+  <div class="row">
+    <span class="label">brand mark</span>
+    <img src="../assets/perfil-social.png" alt="" style="height: 40px; width: auto;" />
+    <span style="font-family: var(--font-mono); font-size: 11px; color: var(--graphite-2);">the only true brand icon</span>
+  </div>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

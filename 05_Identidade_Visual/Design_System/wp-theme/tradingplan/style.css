@@ -1,0 +1,18 @@
+/*
+Theme Name:        Trading Plan
+Theme URI:         https://tradingplan.com.br
+Author:            Trading Plan Club
+Author URI:        https://tradingplan.com.br
+Description:       Tema de marketing do Trading Plan Club — sóbrio, sem hype, com a identidade de candlestick (verde/vermelho sobre tinta preta e papel creme). Tema clássico em PHP, compatível com Elementor e com Gutenberg. Convive lado a lado com WPLMS (o WPLMS continua nos cursos; este tema cuida apenas do site institucional). Três variações de home selecionáveis em Aparência → Personalizar → Trading Plan.
+Version:           1.0.0
+Tested up to:      6.6
+Requires PHP:      7.4
+License:           GPL v2 or later
+License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain:       tradingplan
+Tags:              custom-logo, custom-menu, featured-images, threaded-comments, translation-ready, blog, education, elementor
+*/
+
+/* All actual visual styles are enqueued from assets/css/ — see functions.php.
+   This file exists for the WordPress theme header above; do not add styles here.
+   Editing /assets/css/marketing.css will update the front end. */

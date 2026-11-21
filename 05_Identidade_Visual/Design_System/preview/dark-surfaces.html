@@ -1,0 +1,51 @@
+<!doctype html>
+<!-- @dsCard group="Colors" name="Dark — Surfaces & text" subtitle="bg-1/bg-2/bg-dark + fg-1/2/3/muted on the dark scope" viewport="700x260" -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Dark — Surfaces &amp; text</title>
+<link rel="stylesheet" href="_card.css" />
+<style>
+  body { padding: 20px; background: var(--paper); }
+  .stage {
+    height: calc(100vh - 40px);
+    border-radius: var(--r-md);
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .col {
+    padding: 16px;
+    display: flex; flex-direction: column; gap: 8px; justify-content: flex-end;
+  }
+  .label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .hex   { font-family: var(--font-mono); font-size: 10px; opacity: 0.85; }
+  .fg-sample { font-family: var(--font-sans); font-weight: 700; font-size: 13px; margin-top: 8px; }
+</style>
+</head>
+<body>
+  <div class="stage" data-theme="dark">
+    <div class="col" style="background: var(--bg-1);">
+      <span class="label" style="color: var(--fg-muted);">bg-1 (base)</span>
+      <span class="hex" style="color: var(--fg-muted);">= brand ink #0E0E0E</span>
+      <span class="fg-sample" style="color: var(--fg-1);">fg-1 · texto primário</span>
+      <span class="fg-sample" style="color: var(--fg-2); font-weight: 400;">fg-2 · texto secundário</span>
+      <span class="fg-sample" style="color: var(--fg-3); font-weight: 400;">fg-3 · terciário</span>
+      <span class="fg-sample" style="color: var(--fg-muted); font-weight: 400;">fg-muted · legendas</span>
+    </div>
+    <div class="col" style="background: var(--bg-2);">
+      <span class="label" style="color: var(--fg-muted);">bg-2 (card)</span>
+      <span class="hex" style="color: var(--fg-muted);">surface-1 #1B1A18</span>
+      <div style="margin-top: auto; padding: 12px; border: 1px solid var(--border-ink); border-radius: var(--r-md); box-shadow: var(--shadow-tape);">
+        <span style="font-family: var(--font-display); font-weight: 700; font-size: 16px; color: var(--fg-1);">Card no bg-2</span>
+      </div>
+    </div>
+    <div class="col" style="background: var(--bg-dark);">
+      <span class="label" style="color: var(--fg-muted);">bg-dark (raised)</span>
+      <span class="hex" style="color: var(--fg-muted);">surface-2 #242220</span>
+      <span class="fg-sample" style="color: var(--link);">link / link-hover →</span>
+      <span class="fg-sample" style="color: var(--link-hover);">bull-bright #4FE066</span>
+    </div>
+  </div>
+</body>
+</html>

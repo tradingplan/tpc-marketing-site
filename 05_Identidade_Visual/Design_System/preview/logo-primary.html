@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- @dsCard group="Brand" name="Logo — primary lockup" subtitle="Horizontal wordmark on paper and ink" viewport="700x180" -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Logo — primary lockup</title>
+<link rel="stylesheet" href="_card.css" />
+<style>
+  body { padding: 0; }
+  .stage {
+    height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px;
+  }
+  .light { background: var(--paper); }
+  .dark  { background: var(--ink); }
+  .panel img { max-width: 100%; height: auto; max-height: 80px; }
+  .tag {
+    position: absolute;
+    bottom: 10px;
+    left: 12px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .light .tag { color: var(--graphite-2); }
+  .dark  .tag { color: rgba(255,255,255,0.6); }
+  .panel { position: relative; }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="panel light">
+      <img src="../assets/tp-logo-430x102.png" alt="Trading Plan logo on light" />
+      <span class="tag">on paper</span>
+    </div>
+    <div class="panel dark">
+      <img src="../assets/tp-logo-430x102-white.png" alt="Trading Plan logo on dark" />
+      <span class="tag">on ink</span>
+    </div>
+  </div>
+</body>
+</html>

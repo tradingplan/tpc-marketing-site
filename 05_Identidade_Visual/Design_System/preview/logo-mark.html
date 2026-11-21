@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- @dsCard group="Brand" name="Logo — candle mark" subtitle="The three-candle pictogram at three scales" viewport="700x200" -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Brand mark — candle</title>
+<link rel="stylesheet" href="_card.css" />
+<style>
+  body { padding: 0; }
+  .stage {
+    height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    position: relative;
+  }
+  .light { background: var(--paper); }
+  .dark  { background: var(--ink); }
+  .panel img { max-width: 70%; max-height: 78%; object-fit: contain; }
+  .tag {
+    position: absolute;
+    bottom: 10px;
+    left: 12px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--graphite-2);
+  }
+  .dark .tag { color: rgba(255,255,255,0.55); }
+  .icon-circle {
+    width: 84px; height: 84px; border-radius: 50%;
+    background: var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    padding: 14px;
+  }
+  .icon-circle img { width: 100%; height: 100%; filter: brightness(0) invert(1) drop-shadow(0 0 0 white); }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="panel light">
+      <img src="../assets/perfil-social.png" alt="Candlestick mark" />
+      <span class="tag">512 social</span>
+    </div>
+    <div class="panel" style="background: var(--paper-pure);">
+      <img src="../assets/perfil-social.png" alt="Candlestick mark small" style="max-height: 56%;" />
+      <span class="tag">favicon scale</span>
+    </div>
+    <div class="panel dark">
+      <img src="../assets/perfil-social.png" alt="Candlestick mark on dark" />
+      <span class="tag">on ink</span>
+    </div>
+  </div>
+</body>
+</html>

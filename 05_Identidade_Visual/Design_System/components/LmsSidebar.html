@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- @dsCard group="Components" name="LmsSidebar" subtitle="Course progress + module/lesson tree, exported for reuse" viewport="360x560" -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>LmsSidebar</title>
+<link rel="stylesheet" href="../ui_kits/lms/lms.css" />
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="../_ds_bundle.js"></script>
+</head>
+<body>
+<div id="root"></div>
+<script>
+  const { LmsSidebar } = window.TradingPlanDesignSystem_15eaf8;
+  const modules = [
+    { id: "m1", name: "Módulo 01 — Mercados", lessons: [
+      { id: "l1", num: "Aula 01", title: "Introdução ao Trading Plan", time: "06:12", state: "done" },
+      { id: "l2", num: "Aula 02", title: "Tipos de mercados", time: "09:48", state: "done" },
+    ]},
+    { id: "m2", name: "Módulo 02 — Microestrutura", lessons: [
+      { id: "l3", num: "Aula 03", title: "Candlesticks, pernas e ciclos", time: "12:35", state: "playing" },
+      { id: "l4", num: "Aula 04", title: "Ativo ideal para daytrade", time: "07:53", state: "locked" },
+    ]},
+  ];
+  ReactDOM.createRoot(document.getElementById("root")).render(
+    React.createElement(LmsSidebar, { modules, current: "l3", onPick: () => {} })
+  );
+  lucide.createIcons();
+</script>
+</body>
+</html>

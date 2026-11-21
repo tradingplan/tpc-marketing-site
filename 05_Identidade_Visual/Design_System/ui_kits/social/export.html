@@ -1,0 +1,271 @@
+<!doctype html>
+<!-- @dsCard group="UI Kit — Social" name="Exportar redes sociais (PNG zip)" subtitle="Gera 21 PNGs em resolução nativa num zip só — abre em Figma, Penpot, etc." viewport="1280x900" -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Trading Plan — Exportar redes sociais (PNG / zip)</title>
+<link rel="icon" href="../../assets/favicon.ico" />
+<link rel="stylesheet" href="../../colors_and_type.css" />
+<link rel="stylesheet" href="social.css" />
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/html-to-image@1.11.13/dist/html-to-image.js"></script>
+<script src="https://unpkg.com/jszip@3.10.1/dist/jszip.min.js"></script>
+<style>
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Open Sans", sans-serif; padding: 48px 64px; }
+  .h { font-family: var(--font-display); font-weight: 700; font-size: 56px; line-height: 1; letter-spacing: -0.02em; margin: 0 0 8px; }
+  .sub { color: var(--graphite-1); font-size: 17px; margin: 0 0 32px; max-width: 720px; line-height: 1.5; }
+  .actions { display: flex; gap: 14px; margin-bottom: 12px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; font-family: "Open Sans"; font-weight: 700; font-size: 15px; padding: 12px 22px; border: 1px solid var(--ink); border-radius: 6px; background: var(--paper-pure); color: var(--ink); box-shadow: 3px 3px 0 var(--ink); cursor: pointer; transition: transform 120ms cubic-bezier(.2,0,.2,1); }
+  .btn:hover { background: var(--graphite-5); }
+  .btn:active { transform: translate(3px,3px); box-shadow: 0 0 0 var(--ink); }
+  .btn--bull { background: var(--bull); color: var(--ink); }
+  .btn--ink { background: var(--ink); color: var(--paper); }
+  .btn[disabled] { opacity: .5; cursor: progress; }
+
+  .status { font-family: var(--font-mono); font-size: 13px; color: var(--graphite-2); margin: 12px 0 28px; min-height: 18px; }
+  .status.ok { color: var(--bull-deep); }
+  .status.err { color: var(--bear-deep); }
+
+  .progress { height: 8px; border: 1px solid var(--ink); border-radius: 4px; overflow: hidden; background: var(--paper-pure); margin-bottom: 28px; max-width: 720px; }
+  .progress span { display: block; height: 100%; background: var(--bull); width: 0; transition: width 200ms ease; }
+
+  .ab-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; max-width: 1200px; }
+  .ab-row {
+    border: 1px solid var(--ink); border-radius: 6px;
+    background: var(--paper-pure); padding: 14px; display: flex; flex-direction: column; gap: 6px;
+    position: relative;
+  }
+  .ab-row.done { background: var(--bull-tint); }
+  .ab-row.busy { box-shadow: 0 0 0 3px var(--bull); }
+  .ab-row .file { font-family: var(--font-mono); font-size: 12px; color: var(--ink); font-weight: 700; }
+  .ab-row .meta { font-family: var(--font-mono); font-size: 11px; color: var(--graphite-2); }
+  .ab-row .status-pip { position: absolute; top: 10px; right: 10px; width: 10px; height: 10px; border-radius: 50%; background: var(--graphite-4); }
+  .ab-row.done .status-pip { background: var(--bull); }
+  .ab-row.busy .status-pip { background: var(--bear); box-shadow: 0 0 0 3px var(--bear-tint); }
+  .ab-row.err .status-pip { background: var(--bear); }
+
+  .cap-host {
+    position: absolute;
+    left: -99999px; top: 0;
+    pointer-events: none;
+  }
+
+  details { margin-top: 32px; max-width: 720px; }
+  details summary { font-family: "Open Sans"; font-weight: 700; cursor: pointer; padding: 8px 0; }
+  details ul { margin: 8px 0 0 0; padding-left: 20px; line-height: 1.7; color: var(--graphite-1); font-size: 14px; }
+  code { font-family: var(--font-mono); font-size: 12px; background: var(--graphite-5); padding: 1px 6px; border-radius: 3px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div id="cap-host" class="cap-host"></div>
+
+<script type="text/babel" src="Atoms.jsx"></script>
+<script type="text/babel" src="IG-Square.jsx"></script>
+<script type="text/babel" src="IG-Portrait.jsx"></script>
+<script type="text/babel" src="IG-Story.jsx"></script>
+<script type="text/babel" src="IG-Carousel.jsx"></script>
+<script type="text/babel" src="FB-X.jsx"></script>
+<script type="text/babel" src="TT-YT.jsx"></script>
+
+<script type="text/babel">
+const ARTBOARDS = [
+  // Instagram square
+  { id: "ig-sq-quote",    g: "instagram",  w: 1080, h: 1080, file: "01-instagram-square-quote.png",         C: IgSquareQuote },
+  { id: "ig-sq-cheat",    g: "instagram",  w: 1080, h: 1080, file: "02-instagram-square-cheatsheet.png",    C: IgSquareCheat },
+  { id: "ig-sq-course",   g: "instagram",  w: 1080, h: 1080, file: "03-instagram-square-course-promo.png",  C: IgSquareCourse },
+  { id: "ig-sq-rule",     g: "instagram",  w: 1080, h: 1080, file: "04-instagram-square-regra-de-ouro.png", C: IgSquareRule },
+  // Instagram portrait
+  { id: "ig-pt-ebook",    g: "instagram",  w: 1080, h: 1350, file: "05-instagram-portrait-ebook.png",       C: IgPortraitEbook },
+  { id: "ig-pt-stat",     g: "instagram",  w: 1080, h: 1350, file: "06-instagram-portrait-stat.png",        C: IgPortraitStat },
+  // IG Stories / Reels
+  { id: "ig-st-tip",      g: "instagram",  w: 1080, h: 1920, file: "07-instagram-story-tip.png",            C: IgStoryTip },
+  { id: "ig-st-count",    g: "instagram",  w: 1080, h: 1920, file: "08-instagram-story-countdown.png",      C: IgStoryCountdown },
+  { id: "ig-st-reel",     g: "instagram",  w: 1080, h: 1920, file: "09-instagram-reel-cover.png",           C: IgReelCover },
+  // Carousel
+  { id: "ig-car-cover",   g: "instagram",  w: 1080, h: 1080, file: "10-instagram-carousel-01-cover.png",    C: CarouselCover },
+  { id: "ig-car-content", g: "instagram",  w: 1080, h: 1080, file: "11-instagram-carousel-02-content.png",  C: CarouselContent },
+  { id: "ig-car-cta",     g: "instagram",  w: 1080, h: 1080, file: "12-instagram-carousel-03-cta.png",      C: CarouselCTA },
+  // Facebook
+  { id: "fb-course",      g: "facebook",   w: 1200, h: 630,  file: "13-facebook-course.png",                C: FbLinkShare },
+  { id: "fb-article",     g: "facebook",   w: 1200, h: 630,  file: "14-facebook-article.png",               C: FbArticle },
+  // X.com
+  { id: "x-quote",        g: "x",          w: 1600, h: 900,  file: "15-x-quote.png",                        C: XPost },
+  { id: "x-event",        g: "x",          w: 1600, h: 900,  file: "16-x-event.png",                        C: XEvent },
+  // TikTok + YT Short
+  { id: "tt-cover",       g: "tiktok",     w: 1080, h: 1920, file: "17-tiktok-cover.png",                   C: TikTokCover },
+  { id: "yt-short",       g: "youtube",    w: 1080, h: 1920, file: "18-youtube-short-cover.png",            C: YtShortCover },
+  // YouTube thumbs
+  { id: "yt-lesson",      g: "youtube",    w: 1280, h: 720,  file: "19-youtube-thumb-aula.png",             C: YtThumbLesson },
+  { id: "yt-analysis",    g: "youtube",    w: 1280, h: 720,  file: "20-youtube-thumb-analise.png",          C: YtThumbAnalysis },
+  { id: "yt-tip",         g: "youtube",    w: 1280, h: 720,  file: "21-youtube-thumb-dica.png",             C: YtThumbTip },
+];
+
+function App() {
+  const [progress, setProgress] = React.useState(0);
+  const [busy, setBusy] = React.useState(false);
+  const [status, setStatus] = React.useState({ msg: "21 templates prontos para exportar em resolução nativa.", level: "" });
+  const [doneIds, setDoneIds] = React.useState(new Set());
+  const [errIds, setErrIds] = React.useState(new Set());
+  const [activeId, setActiveId] = React.useState(null);
+
+  async function captureOne(ab) {
+    const host = document.getElementById("cap-host");
+    host.innerHTML = "";
+    const root = ReactDOM.createRoot(host);
+    root.render(<ab.C/>);
+    // settle: 2x rAF for paint, plus a small wait for fonts/SVG
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    await new Promise(r => setTimeout(r, 220));
+    const node = host.firstElementChild;
+    if (!node) throw new Error("nada renderizou");
+    const blob = await window.htmlToImage.toBlob(node, {
+      width: ab.w, height: ab.h,
+      pixelRatio: 1,
+      cacheBust: true,
+      skipFonts: false,
+    });
+    root.unmount();
+    host.innerHTML = "";
+    if (!blob) throw new Error("blob vazio");
+    return blob;
+  }
+
+  async function exportAll() {
+    setBusy(true);
+    setDoneIds(new Set());
+    setErrIds(new Set());
+    setProgress(0);
+    setStatus({ msg: "Aguardando fontes…", level: "" });
+    try { await document.fonts.ready; } catch {}
+
+    const zip = new window.JSZip();
+    let okCount = 0;
+    for (let i = 0; i < ARTBOARDS.length; i++) {
+      const ab = ARTBOARDS[i];
+      setActiveId(ab.id);
+      setStatus({ msg: `Gerando ${i + 1}/${ARTBOARDS.length} · ${ab.file}`, level: "" });
+      try {
+        const blob = await captureOne(ab);
+        zip.file(`trading-plan-redes-sociais/${ab.file}`, blob);
+        okCount++;
+        setDoneIds(prev => new Set(prev).add(ab.id));
+      } catch (e) {
+        console.error("Falha em " + ab.file, e);
+        setErrIds(prev => new Set(prev).add(ab.id));
+      }
+      setProgress(Math.round(((i + 1) / ARTBOARDS.length) * 100));
+    }
+    setActiveId(null);
+
+    setStatus({ msg: "Empacotando zip…", level: "" });
+    // Bundle a README inside the zip too
+    zip.file("trading-plan-redes-sociais/README.txt",
+`Trading Plan Club — Templates de Redes Sociais
+==============================================
+
+${okCount} arquivos PNG em resolução nativa, prontos pra importar no seu programa
+de design (Figma, Penpot, Sketch, Affinity, Photoshop, Canva, etc.).
+
+Convenção de nome:  NN-canal-formato-descricao.png
+Tudo está em ./trading-plan-redes-sociais/
+
+Formatos:
+  Instagram Square      — 1080 × 1080
+  Instagram Portrait    — 1080 × 1350
+  Instagram Story/Reel  — 1080 × 1920
+  Instagram Carousel    — 1080 × 1080 (3 slides)
+  Facebook              — 1200 × 630
+  X.com                 — 1600 × 900
+  TikTok / YT Short     — 1080 × 1920
+  YouTube Thumb         — 1280 × 720
+
+Tipografia: ITC Eras Bold (display) + Open Sans (body) + JetBrains Mono (dados).
+Cor:        Ink #0E0E0E, Paper #F7F5F0, Bull #1FA938, Bear #E22A22.
+`);
+
+    const zipBlob = await zip.generateAsync({ type: "blob", compression: "DEFLATE", compressionOptions: { level: 6 } });
+    const a = document.createElement("a");
+    a.download = "trading-plan-redes-sociais.zip";
+    a.href = URL.createObjectURL(zipBlob);
+    a.click();
+
+    setBusy(false);
+    if (okCount === ARTBOARDS.length) {
+      setStatus({ msg: `Pronto! ${okCount} PNGs baixados em trading-plan-redes-sociais.zip`, level: "ok" });
+    } else {
+      setStatus({ msg: `${okCount}/${ARTBOARDS.length} OK · ${ARTBOARDS.length - okCount} falharam (ver lista abaixo)`, level: "err" });
+    }
+  }
+
+  // Group artboards by channel for the visible grid
+  const groups = ARTBOARDS.reduce((acc, ab) => { (acc[ab.g] = acc[ab.g] || []).push(ab); return acc; }, {});
+  const groupLabels = { instagram: "Instagram", facebook: "Facebook", x: "X.com", tiktok: "TikTok", youtube: "YouTube" };
+
+  return (
+    <div>
+      <h1 className="h">Exportar redes sociais</h1>
+      <p className="sub">
+        Baixa todos os 21 templates como PNG em resolução nativa, empacotados num único arquivo
+        <code> trading-plan-redes-sociais.zip</code>. Abre direto no Figma, Penpot, Sketch, Affinity,
+        Photoshop, Canva ou qualquer programa de design. Cada arquivo já vem com o tamanho exato pra subir
+        na rede correspondente.
+      </p>
+
+      <div className="actions">
+        <button className="btn btn--bull" onClick={exportAll} disabled={busy}>
+          {busy ? "Gerando…" : "Exportar todos como PNG (zip)"}
+        </button>
+        <a className="btn" href="index.html">← Voltar ao canvas</a>
+      </div>
+      <div className={"status " + status.level}>{status.msg}</div>
+
+      <div className="progress"><span style={{ width: progress + "%" }}/></div>
+
+      {Object.keys(groups).map(g => (
+        <section key={g} style={{ marginBottom: 28 }}>
+          <h3 style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 22, margin: "0 0 12px" }}>
+            {groupLabels[g]}
+          </h3>
+          <div className="ab-list">
+            {groups[g].map(ab => (
+              <div key={ab.id} className={
+                "ab-row " +
+                (activeId === ab.id ? "busy " : "") +
+                (doneIds.has(ab.id) ? "done " : "") +
+                (errIds.has(ab.id) ? "err " : "")
+              }>
+                <span className="status-pip"/>
+                <span className="file">{ab.file.replace(/\.png$/, "")}</span>
+                <span className="meta">{ab.w} × {ab.h}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+      ))}
+
+      <details>
+        <summary>Importando no seu programa de design</summary>
+        <ul>
+          <li><strong>Figma / FigJam:</strong> arraste o PNG pra dentro do arquivo. Use as proporções como guia de frame (1080×1080, etc).</li>
+          <li><strong>Penpot:</strong> File → Import → Image. Cada PNG vira um objeto bitmap; crie um frame do mesmo tamanho atrás dele.</li>
+          <li><strong>Affinity Designer / Sketch:</strong> File → Place / arrasta o PNG.</li>
+          <li><strong>Photoshop:</strong> File → Open. As dimensões já estão corretas; só ajustar resolução pra 72dpi se precisar.</li>
+          <li><strong>Canva:</strong> Uploads → Upload media. Vão entrar como imagens individuais.</li>
+        </ul>
+        <p style={{ fontSize: 13, color: "var(--graphite-2)", marginTop: 8 }}>
+          PNGs são <em>raster</em> — pra editar tipografia/layout no programa, recrie a partir do template
+          (use a imagem como referência). Pra editar diretamente: edite o JSX nesta pasta e gere de novo.
+        </p>
+      </details>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- @dsCard group="Components" name="Components — Form inputs" subtitle="Default, focus (bull ring), invalid (bear), select" viewport="700x280" -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Form inputs</title>
+<link rel="stylesheet" href="_card.css" />
+<style>
+  body { padding: 24px 32px; background: var(--paper); height: 100vh; box-sizing: border-box; display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; align-content: center; font-family: "Open Sans", sans-serif; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label { font-size: 12px; font-weight: 700; color: var(--ink); text-transform: uppercase; letter-spacing: 0.04em; }
+  .field input, .field select {
+    font: 14px "Open Sans", sans-serif;
+    padding: 10px 12px;
+    border: 1px solid var(--ink);
+    border-radius: 6px;
+    background: var(--paper-pure);
+    color: var(--ink);
+    outline: 0;
+  }
+  .field .hint { font-size: 11px; color: var(--graphite-2); }
+  .field.invalid input { border-color: var(--bear); box-shadow: 0 0 0 2px var(--bear-tint); }
+  .field.invalid .hint { color: var(--bear-deep); }
+  .field.focus  input { box-shadow: 0 0 0 2px var(--bull); }
+  .checkbox { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+  .checkbox input { width: 16px; height: 16px; accent-color: var(--ink); }
+</style>
+</head>
+<body>
+  <div class="field">
+    <label>E-mail</label>
+    <input type="email" value="trader@plan.com.br" />
+    <span class="hint">Usaremos para login e notificações.</span>
+  </div>
+  <div class="field focus">
+    <label>Ticker</label>
+    <input type="text" value="DOLFUT" />
+    <span class="hint">Foco — Bull ring</span>
+  </div>
+  <div class="field invalid">
+    <label>Stop loss</label>
+    <input type="text" value="abc" />
+    <span class="hint">Valor inválido. Insira um número em pontos.</span>
+  </div>
+  <div class="field">
+    <label>Setor</label>
+    <select><option>Mini Índice (WINFUT)</option></select>
+  </div>
+</body>
+</html>

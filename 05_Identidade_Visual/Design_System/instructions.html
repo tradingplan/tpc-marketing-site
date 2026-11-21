@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instruções de Uso — Trading Plan Design System</title>
+  <link rel="icon" href="assets/favicon.ico" />
+  <link rel="stylesheet" href="colors_and_type.css" />
+  <style>
+    /* Document Reader styling */
+    .doc-container {
+      max-width: var(--reading-max);
+      margin: 0 auto;
+      padding: var(--sp-48) var(--sp-24) var(--sp-96);
+    }
+    
+    /* Navigation Bar */
+    .doc-nav {
+      margin-bottom: var(--sp-48);
+    }
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sp-8);
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: var(--fs-14);
+      padding: var(--sp-8) var(--sp-16);
+      background: var(--bg-2);
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      border-radius: var(--r-md);
+      text-decoration: none;
+      box-shadow: var(--shadow-tape);
+      transition: all var(--dur-fast) var(--ease-tick);
+    }
+    .btn-back:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 4px 4px 0 var(--ink);
+      color: var(--ink);
+    }
+    .btn-back:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    /* Content Typography & Layout */
+    h1 {
+      margin-bottom: var(--sp-8);
+    }
+    .doc-intro {
+      font-size: var(--fs-18);
+      color: var(--fg-2);
+      line-height: var(--lh-loose);
+      margin-bottom: var(--sp-32);
+      padding-bottom: var(--sp-24);
+      border-bottom: 2px solid var(--ink);
+    }
+    
+    h2 {
+      margin-top: var(--sp-48);
+      margin-bottom: var(--sp-16);
+      border-bottom: 1px solid var(--graphite-4);
+      padding-bottom: var(--sp-4);
+    }
+
+    h3 {
+      margin-top: var(--sp-24);
+      margin-bottom: var(--sp-12);
+    }
+
+    ul, ol {
+      margin-bottom: var(--sp-24);
+      padding-left: var(--sp-24);
+    }
+
+    li {
+      margin-bottom: var(--sp-8);
+      line-height: var(--lh-normal);
+    }
+
+    strong {
+      color: var(--ink);
+    }
+
+    /* Code Blocks */
+    pre {
+      background: var(--ink);
+      color: var(--paper);
+      padding: var(--sp-16) var(--sp-24);
+      border-radius: var(--r-md);
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: var(--fs-13);
+      line-height: var(--lh-snug);
+      margin-bottom: var(--sp-24);
+      border: 1px solid var(--ink);
+    }
+
+    code {
+      background: var(--graphite-5);
+      color: var(--ink);
+      padding: 2px 6px;
+      border-radius: var(--r-sm);
+      font-size: 0.9em;
+      border: 1px solid var(--graphite-4);
+    }
+
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      border-radius: 0;
+      border: 0;
+      font-size: inherit;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: var(--sp-32);
+      margin-top: var(--sp-12);
+    }
+    th, td {
+      border: 1px solid var(--graphite-3);
+      padding: var(--sp-12) var(--sp-16);
+      text-align: left;
+      font-size: var(--fs-14);
+    }
+    th {
+      background: var(--graphite-5);
+      font-weight: 700;
+      color: var(--ink);
+      border-bottom: 2px solid var(--ink);
+    }
+    tr:nth-child(even) {
+      background: rgba(236, 233, 226, 0.3);
+    }
+
+    /* Alerts */
+    .alert-box {
+      border-left: 4px solid var(--ink);
+      background: var(--graphite-5);
+      padding: var(--sp-16) var(--sp-24);
+      margin-bottom: var(--sp-24);
+      border-radius: 0 var(--r-md) var(--r-md) 0;
+    }
+    .alert-box--note {
+      border-left-color: var(--tape-deep);
+      background: rgba(255, 216, 77, 0.08);
+    }
+    .alert-box p {
+      margin: 0;
+      font-style: italic;
+      font-size: var(--fs-15);
+      color: var(--fg-2);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="doc-container">
+    
+    <!-- NAVIGATION -->
+    <nav class="doc-nav">
+      <a href="index.html" class="btn-back">← Voltar ao Portal</a>
+    </nav>
+
+    <!-- CONTENT -->
+    <main>
+      <h1>Como usar o Trading Plan Design System</h1>
+      <p class="doc-intro">
+        Este pacote contém <strong>todo o sistema visual</strong> da Trading Plan Club — logos, tipografia, paleta, componentes web e modelos prontos pra redes sociais. Funciona em qualquer ambiente: navegador puro, programas de design (Penpot, Figma, Sketch, Affinity, Photoshop, Canva), ou direto em código de produção.
+      </p>
+
+      <h2>O que tem aqui</h2>
+      <pre><code>.
+├── README.md                       ← visão geral do sistema (leia primeiro)
+├── SKILL.md                        ← entrada para Agent Skills / Claude Code
+├── INSTRUCTIONS.md                 ← instruções originais em Markdown
+│
+├── colors_and_type.css             ← tokens CSS de cor + tipografia (drop-in)
+├── fonts/
+│   └── eras-bold-itc.ttf           ← fonte da marca — instale no SO antes de tudo
+├── assets/                         ← logos, favicons, marca-candle
+│
+├── preview/                        ← cards-amostra do sistema (tipografia, cores, botões…)
+│
+├── ui_kits/
+│   ├── marketing/                  ← site marketing (header, hero, catálogo, footer)
+│   │   └── index.html
+│   ├── lms/                        ← player de curso (header, sidebar, lição)
+│   │   └── index.html
+│   └── social/                     ← 21 modelos de redes sociais
+│       ├── index.html              ← canvas com TODOS os modelos lado-a-lado
+│       ├── export.html             ← gera os 21 modelos como PNGs (zip)
+│       └── daily-briefing.html     ← template de Story do pré-pregão (editável)
+│
+├── Trading Plan — Marketing site.html      ← versão standalone (single-file, offline)
+└── Trading Plan — Pré-pregão Story.html    ← versão standalone (single-file, offline)</code></pre>
+
+      <h2>Passo 0 — Instale a fonte da marca</h2>
+      <p>Antes de qualquer coisa, <strong>instale</strong> a fonte <code>fonts/eras-bold-itc.ttf</code> no seu sistema operacional:</p>
+      <ul>
+        <li><strong>macOS:</strong> duplo-clique no <code>.ttf</code> → "Instalar Fonte" no Font Book.</li>
+        <li><strong>Windows:</strong> duplo-clique no <code>.ttf</code> → botão "Instalar".</li>
+        <li><strong>Linux:</strong> copie para <code>~/.fonts/</code> e rode o comando <code>fc-cache -f</code>.</li>
+      </ul>
+      <div class="alert-box alert-box--note">
+        <p>Sem isso, a visualização cairá para o fallback (Montserrat) e a tipografia perderá a personalidade da marca.</p>
+      </div>
+
+      <h2>Passo 1 — Veja o sistema rodando</h2>
+      
+      <h3>Opção A: Abertura direta no navegador (Sem servidor)</h3>
+      <p>Abra qualquer um destes arquivos em seu navegador preferido (Chrome, Firefox, Safari ou Edge):</p>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>Arquivo</th>
+            <th>O que mostra</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>ui_kits/social/index.html</code></td>
+            <td><strong>Canvas</strong> com os 21 modelos de redes sociais. Use scroll/zoom e clique em qualquer card para focar.</td>
+          </tr>
+          <tr>
+            <td><code>ui_kits/social/export.html</code></td>
+            <td>Página que gera todos os PNGs em resolução nativa num <strong>zip único</strong> com um clique.</td>
+          </tr>
+          <tr>
+            <td><code>ui_kits/social/daily-briefing.html</code></td>
+            <td><strong>Editor interativo</strong> do template diário de pré-pregão (Story). Edite os campos e clique em "Baixar PNG".</td>
+          </tr>
+          <tr>
+            <td><code>ui_kits/marketing/index.html</code></td>
+            <td>Recriação interativa do site institucional <code>tradingplan.com.br</code>.</td>
+          </tr>
+          <tr>
+            <td><code>ui_kits/lms/index.html</code></td>
+            <td>Recriação interativa do player de cursos e treinamentos.</td>
+          </tr>
+          <tr>
+            <td><code>preview/*.html</code></td>
+            <td>Cards-amostra de cada token individual de design (cores, botões, espaçamentos, etc.).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Opção B: Executando via Servidor Local (Recomendado)</h3>
+      <p>Para evitar restrições de CORS nos navegadores modernos (como no caso do gerador de ZIP na página <code>export.html</code>), você pode iniciar um servidor local rápido a partir do diretório raiz:</p>
+      
+      <p><strong>Usando Node.js:</strong></p>
+      <pre><code>npx serve .</code></pre>
+      <p>Acesse em: <a href="http://localhost:3000" target="_blank">http://localhost:3000</a></p>
+
+      <p><strong>Usando Python:</strong></p>
+      <pre><code>python -m http.server 8000</code></pre>
+      <p>Acesse em: <a href="http://localhost:8000" target="_blank">http://localhost:8000</a></p>
+
+      <h2>Passo 2 — Use os modelos em programas de design</h2>
+      <p>Cada programa importa os elementos de um jeito. Comece exportando os arquivos PNG para referência:</p>
+      <p>Em <code>ui_kits/social/export.html</code>, clique no botão de exportar → o navegador baixará o arquivo <code>trading-plan-redes-sociais.zip</code> com as 21 artes em suas resoluções exatas.</p>
+
+      <h3>Penpot (Open-Source / Open Design)</h3>
+      <ol>
+        <li>Acesse o <a href="https://penpot.app" target="_blank">penpot.app</a> ou seu servidor próprio.</li>
+        <li>Crie um novo arquivo e importe os arquivos PNG via <strong>File → Import</strong> (ou arraste-os para o canvas).</li>
+        <li>Para editar os textos e layouts, crie um <strong>Frame</strong> do mesmo tamanho da arte (ex: 1080×1080) e posicione o PNG ao fundo como referência.</li>
+        <li><strong>Cores:</strong> Copie os valores hexadecimais de <code>colors_and_type.css</code> em <strong>File → Library → Colors</strong>.</li>
+        <li><strong>Tipografia:</strong> Se você instalou a fonte ErasStd no SO (Passo 0), o Penpot a identificará. Adicione um estilo de texto em <code>ITC Eras Bold</code>.</li>
+      </ol>
+
+      <h3>Figma / FigJam</h3>
+      <ol>
+        <li>Crie um novo arquivo de design no Figma e arraste o PNG correspondente para o canvas.</li>
+        <li>Crie um Frame correspondente e use o PNG como camada inferior bloqueada para desenhar por cima.</li>
+        <li><strong>Cores:</strong> Crie estilos locais de cores utilizando os códigos hex das variáveis do projeto.</li>
+        <li><strong>Tipografia:</strong> O Figma lerá a fonte Eras diretamente das fontes instaladas no seu SO.</li>
+      </ol>
+
+      <h3>Sketch (macOS)</h3>
+      <ol>
+        <li>Crie um Artboard correspondente e arraste o PNG de referência para dentro, bloqueando a camada.</li>
+        <li>Adicione os tokens hexadecimais em <strong>Document Colors</strong>.</li>
+      </ol>
+
+      <h3>Affinity Designer / Photo</h3>
+      <ol>
+        <li>Use a ferramenta <strong>File → Place</strong> e posicione o PNG na tela.</li>
+        <li>Utilize a ferramenta de texto com a fonte <strong>ITC Eras Bold</strong> instalada no sistema.</li>
+        <li>Insira a paleta de cores adicionando os códigos hex aos seus <strong>Swatches</strong>.</li>
+      </ol>
+
+      <h3>Photoshop & Illustrator</h3>
+      <ol>
+        <li>Abra o PNG diretamente no Photoshop ou Illustrator (ele já carrega as dimensões nativas corretas).</li>
+        <li>Adicione amostras ao painel de cores com os hexadecimais da marca.</li>
+      </ol>
+
+      <h3>Canva</h3>
+      <ol>
+        <li>Suba as imagens no painel de uploads e arraste a arte desejada como fundo do design.</li>
+        <li>Adicione textos sobrepostos com fontes equivalentes (ex: <code>ITC Eras Bold</code> e <code>Open Sans</code>).</li>
+      </ol>
+
+      <h2>Passo 3 — Para design "ao vivo" (JSX interativo)</h2>
+      <p>Se você quer editar diretamente o código dos modelos estáticos:</p>
+      <ol>
+        <li>Abra esta pasta no seu editor de código (VS Code, Sublime, etc.).</li>
+        <li>Os arquivos relevantes estão organizados em <code>ui_kits/social/</code>:
+          <ul>
+            <li><code>IG-Square.jsx</code>, <code>IG-Portrait.jsx</code>, <code>IG-Story.jsx</code>, <code>IG-Carousel.jsx</code>, <code>FB-X.jsx</code>, <code>TT-YT.jsx</code> — define os componentes de layout de cada formato.</li>
+            <li><code>Atoms.jsx</code> — armazena componentes compartilhados (como as marcas de cantos e as velas).</li>
+            <li><code>social.css</code> — estilos gerais aplicados às redes sociais.</li>
+          </ul>
+        </li>
+        <li>Edite os textos diretamente no JSX (em português) e salve os arquivos.</li>
+        <li>Recarregue a página <code>ui_kits/social/index.html</code> no navegador para visualizar as atualizações na hora.</li>
+        <li>Acesse <code>ui_kits/social/export.html</code> para baixar o pacote ZIP atualizado com os novos PNGs gerados a partir do seu código modificado.</li>
+      </ol>
+      <div class="alert-box">
+        <p>Não há etapas de compilação ou NPM nesta área. Tudo roda diretamente no navegador utilizando Babel Standalone em tempo de execução.</p>
+      </div>
+
+      <h2>Passo 4 — Para o time de desenvolvimento (Produção)</h2>
+      <p>Se você for integrar este sistema em um projeto real (React, Next.js, etc.):</p>
+      <ol>
+        <li>Copie o arquivo <code>colors_and_type.css</code> para o seu projeto e realize a importação.</li>
+        <li>Copie a pasta <code>fonts/</code> para a sua pasta pública (como <code>public/fonts/</code> no Next.js) e certifique-se de ajustar as URLs no <code>@font-face</code> para apontar corretamente.</li>
+        <li>Os arquivos contidos em <code>ui_kits/marketing/</code> e <code>ui_kits/lms/</code> são componentes React limpos. Você pode copiá-los diretamente, removendo apenas os scripts de CDN de Babel/Babel-no-navegador e importando de forma tradicional.</li>
+      </ol>
+
+      <h2>Tokens de referência rápida</h2>
+      <p><strong>Cores oficiais da marca:</strong></p>
+      <pre><code>Ink (preto)      #0E0E0E
+Paper (creme)    #F7F5F0
+Bull (verde)     #1FA938   ← Apenas para alta / lucro / sucesso direcional
+Bear (vermelho)  #E22A22   ← Apenas para baixa / perda / destrutivo
+Tape (amarelo)   #FFD84D   ← Realce pontual de informações críticas
+Graphite-1..5    #2A2A2A · #5A5A5A · #9C9C9C · #D6D2C9 · #ECE9E2</code></pre>
+
+      <p><strong>Tipografias declaradas:</strong></p>
+      <pre><code>Display      ITC Eras Bold 700        — Títulos da marca, headlines grandes e números
+Sans (body)  Open Sans 400/600/700    — Texto corrido, leads, inputs e labels
+Mono (data)  JetBrains Mono 500/700   — Tickers, cotações, P&L, timestamps</code></pre>
+
+      <p><strong>Sombras Ledger (Sólidas, sem desfoque):</strong></p>
+      <pre><code>shadow-tape   2px 2px 0 #0E0E0E    — Cartões com profundidade rígida
+shadow-press  1px 1px 0 #0E0E0E    — Pressionamento ativo (active press)
+shadow-soft   0 1px 0 #0E0E0E/10   — Linhas divisórias de menus e rodapés</code></pre>
+
+      <h2>Problemas comuns</h2>
+      <p><strong>"A tipografia está saindo errada"</strong><br>
+      Confirme se você instalou o arquivo <code>fonts/eras-bold-itc.ttf</code> no seu sistema. Caso contrário, o navegador aplicará o fallback Montserrat automaticamente.</p>
+      
+      <p><strong>"O ZIP gerado no exportador está vazio"</strong><br>
+      Recarregue a página <code>export.html</code> e tente novamente. É recomendável utilizar o servidor local (como <code>npx serve</code>) para eliminar bloqueios de segurança do navegador que impedem a escrita e compressão de arquivos na origem local <code>file://</code>.</p>
+      
+      <p><strong>"Como altero as cores globais de todo o sistema?"</strong><br>
+      Abra o arquivo <code>colors_and_type.css</code> na raiz e edite os valores hexadecimais nas variáveis CSS do <code>:root</code> (como <code>--ink</code>, <code>--bull</code>, etc.). Toda a plataforma e os componentes React serão atualizados instantaneamente.</p>
+
+      <h2>Suporte técnico</h2>
+      <p>Caso tenha problemas com o alinhamento de componentes ou queira solicitar variações adicionais de templates, abra uma issue no repositório ou relate ao time de design.</p>
+    </main>
+
+    <!-- FOOTER LINK -->
+    <hr class="hr-ledger" style="margin-top: var(--sp-64);">
+    <div style="text-align: center; font-size: var(--fs-13); color: var(--graphite-2);">
+      Trading Plan Club · Design System Document Reader
+    </div>
+
+  </div>
+
+</body>
+</html>

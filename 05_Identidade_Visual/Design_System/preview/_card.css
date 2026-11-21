@@ -1,0 +1,43 @@
+/* Shared base for all design-system preview cards.
+   Cards are intentionally chrome-free — the asset name is rendered
+   OUTSIDE the card by the Design System tab. */
+@import url("../colors_and_type.css");
+
+html, body { background: var(--paper); }
+body {
+  margin: 0;
+  padding: 28px;
+  min-height: 100vh;
+  box-sizing: border-box;
+  color: var(--ink);
+}
+* { box-sizing: border-box; }
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Tiny label used inside a card to name a token. */
+.token-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--graphite-2);
+  letter-spacing: 0.02em;
+}
+.token-hex {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--graphite-1);
+}
+.token-name {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+/* Layout helpers */
+.row { display: flex; gap: 12px; align-items: stretch; }
+.col { display: flex; flex-direction: column; gap: 8px; }

@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- @dsCard group="Spacing" name="Elevation — ledger shadows" subtitle="Hard-offset shadows; no blur, no glow" viewport="700x200" -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Elevation — Ledger shadows</title>
+<link rel="stylesheet" href="_card.css" />
+<style>
+  body { padding: 28px; background: var(--paper); height: 100vh; box-sizing: border-box; display: flex; gap: 28px; align-items: center; justify-content: center; }
+  .item { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .box {
+    width: 130px; height: 76px;
+    border: 1px solid var(--ink);
+    border-radius: 6px;
+    background: var(--paper-pure);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-weight: 700;
+    font-size: 16px;
+  }
+  .box.tape  { box-shadow: 2px 2px 0 var(--ink); }
+  .box.press { box-shadow: 1px 1px 0 var(--ink); transform: translate(1px,1px); }
+  .box.soft  { box-shadow: 0 1px 0 var(--ink-10); }
+  .name { font-family: var(--font-mono); font-size: 11px; color: var(--ink); }
+  .val  { font-family: var(--font-mono); font-size: 10px; color: var(--graphite-2); }
+</style>
+</head>
+<body>
+  <div class="item">
+    <div class="box tape">tape</div>
+    <span class="name">shadow-tape</span>
+    <span class="val">2px 2px 0 ink</span>
+  </div>
+  <div class="item">
+    <div class="box press">press</div>
+    <span class="name">shadow-press</span>
+    <span class="val">1px 1px 0 ink · :active</span>
+  </div>
+  <div class="item">
+    <div class="box soft">hairline</div>
+    <span class="name">shadow-soft</span>
+    <span class="val">0 1px 0 ink/10</span>
+  </div>
+</body>
+</html>

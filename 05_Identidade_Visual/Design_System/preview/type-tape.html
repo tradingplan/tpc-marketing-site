@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- @dsCard group="Type" name="Type — Ticker / mono" subtitle="JetBrains Mono on ink — tabular-nums tape" viewport="700x240" -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Type — Tape / mono</title>
+<link rel="stylesheet" href="_card.css" />
+<style>
+  body { padding: 20px 28px; background: var(--ink); color: var(--paper); height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; justify-content: center; font-family: var(--font-mono); }
+  .tape {
+    display: flex; align-items: baseline; gap: 24px;
+    font-variant-numeric: tabular-nums;
+  }
+  .sym { font-weight: 700; letter-spacing: 0.05em; font-size: 18px; }
+  .px  { font-size: 28px; font-weight: 500; }
+  .delta { font-size: 14px; font-weight: 700; }
+  .bull { color: #4FE066; }
+  .bear { color: #FF6359; }
+  .label { font-family: var(--font-mono); font-size: 10px; color: rgba(247,245,240,0.5); letter-spacing: 0.04em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+  <div class="label">tape / JetBrains Mono · tabular-nums</div>
+  <div class="tape">
+    <span class="sym">DOLFUT</span>
+    <span class="px">5.182,50</span>
+    <span class="delta bull">▲ +0,42%</span>
+  </div>
+  <div class="tape">
+    <span class="sym">WINFUT</span>
+    <span class="px">137.420</span>
+    <span class="delta bear">▼ −1,18%</span>
+  </div>
+  <div class="tape">
+    <span class="sym">PETR4</span>
+    <span class="px">38,21</span>
+    <span class="delta bull">▲ +0,08%</span>
+  </div>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<!-- @dsCard group="Components" name="Components — Cards" subtitle="Course, live, e-book and tool cards" viewport="700x280" -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Cards</title>
+<link rel="stylesheet" href="_card.css" />
+<style>
+  body { padding: 24px; background: var(--paper); height: 100vh; box-sizing: border-box; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-content: center; font-family: "Open Sans", sans-serif; }
+  .card {
+    background: var(--paper-pure);
+    border: 1px solid var(--ink);
+    border-radius: 6px;
+    box-shadow: 2px 2px 0 var(--ink);
+    padding: 16px 18px;
+    display: flex; flex-direction: column; gap: 8px;
+    min-height: 0;
+  }
+  .eyebrow { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--graphite-2); }
+  .title { font-family: var(--font-display); font-weight: 700; font-size: 22px; color: var(--ink); line-height: 1.05; }
+  .meta { display: flex; gap: 14px; font-size: 11px; color: var(--graphite-2); margin-top: auto; }
+  .meta .ticker { font-family: var(--font-mono); font-weight: 700; }
+  .progress {
+    height: 4px; background: var(--graphite-4); border-radius: 2px; overflow: hidden;
+    border: 1px solid var(--ink);
+  }
+  .progress span { display: block; height: 100%; background: var(--bull); }
+  .badge {
+    align-self: flex-start;
+    font-size: 10px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    padding: 3px 7px;
+    border: 1px solid var(--ink); border-radius: 4px;
+    background: var(--bear-tint); color: var(--bear-deep);
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <span class="eyebrow">Curso · Análise técnica</span>
+    <div class="title">Padrões de Candlesticks</div>
+    <div class="progress"><span style="width: 62%"></span></div>
+    <div class="meta"><span>62% concluído</span><span class="ticker">8/13 aulas</span></div>
+  </div>
+  <div class="card">
+    <span class="badge">Live agora</span>
+    <span class="eyebrow">Comunidade SST</span>
+    <div class="title">Morning Call · Abertura</div>
+    <div class="meta"><span>Equipe Trading Plan</span><span class="ticker">09:15 BRT</span></div>
+  </div>
+  <div class="card">
+    <span class="eyebrow">E-book gratuito</span>
+    <div class="title">Trading in the Zone — edição BR</div>
+    <div class="meta"><span>Mark Douglas</span><span class="ticker">PDF · 4,2 MB</span></div>
+  </div>
+  <div class="card">
+    <span class="eyebrow">Ferramenta</span>
+    <div class="title">Calculadora Risco / Retorno</div>
+    <div class="meta"><span>Avaliação abrangente das proporções</span></div>
+  </div>
+</body>
+</html>

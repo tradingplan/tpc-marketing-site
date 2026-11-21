@@ -1,0 +1,103 @@
+<!doctype html>
+<!-- @dsCard group="Components" name="Dark mode — toggle demo" subtitle="Live [data-theme] toggle — validates the same markup repaints correctly both ways" viewport="700x420" -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Dark mode — toggle demo</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<style>
+  html, body { height: 100%; }
+  body { margin: 0; padding: 20px; box-sizing: border-box; }
+  .frame {
+    height: calc(100% - 40px);
+    border-radius: var(--r-lg);
+    border: 1px solid var(--graphite-4);
+    overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 16px;
+    background: var(--bg-2);
+    border-bottom: 1px solid var(--border);
+    flex: none;
+  }
+  .bar__label { font-family: var(--font-mono); font-size: 11px; color: var(--fg-muted); }
+  .toggle {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: "Open Sans", sans-serif; font-weight: 700; font-size: 12px;
+    padding: 7px 12px; border-radius: var(--r-md);
+    border: 1px solid var(--border-ink);
+    background: var(--bg-1); color: var(--fg-1);
+    box-shadow: var(--shadow-press);
+    cursor: pointer;
+  }
+  .stage {
+    flex: 1;
+    padding: 28px;
+    background: var(--bg-1);
+    color: var(--fg-1);
+    display: flex; flex-direction: column; gap: 16px;
+    transition: background-color 200ms, color 200ms;
+  }
+  .stage h2 {
+    font-family: var(--font-display); font-weight: 700; font-size: 28px;
+    margin: 0; letter-spacing: -0.01em; color: var(--fg-1);
+  }
+  .stage p { font-family: "Open Sans", sans-serif; font-size: 14px; color: var(--fg-2); margin: 0; max-width: 420px; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: "Open Sans", sans-serif; font-weight: 700; font-size: 13px;
+    padding: 9px 16px; border-radius: var(--r-md);
+    border: 1px solid var(--border-ink);
+    background: var(--bg-2); color: var(--fg-1);
+    box-shadow: var(--shadow-tape);
+  }
+  .btn.bull { background: var(--bull); color: var(--ink); border-color: var(--ink); }
+  .card {
+    width: 260px;
+    background: var(--bg-2);
+    border: 1px solid var(--border-ink);
+    border-radius: var(--r-md);
+    box-shadow: var(--shadow-tape);
+    padding: 14px 16px;
+  }
+  .card .eyebrow { font-family: "Open Sans", sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-3); }
+  .card .title { font-family: var(--font-display); font-weight: 700; font-size: 18px; color: var(--fg-1); margin-top: 4px; }
+  a.link { color: var(--link); }
+  a.link:hover { color: var(--link-hover); }
+</style>
+</head>
+<body>
+  <div class="frame">
+    <div class="bar">
+      <span class="bar__label">data-theme="light" | "dark" — mesma marcação, tokens repintam</span>
+      <button class="toggle" id="toggleBtn">🌓 Alternar tema</button>
+    </div>
+    <div class="stage" id="stage">
+      <h2>Trading Plan <span style="color: var(--bull-deep);">Club</span></h2>
+      <p>Não existe fórmula mágica — o único caminho é através do conhecimento, disciplina e gestão de risco.</p>
+      <div class="row">
+        <button class="btn">Ver módulos</button>
+        <button class="btn bull">Aliste-se</button>
+        <a class="link" href="#">Link de exemplo →</a>
+      </div>
+      <div class="card">
+        <span class="eyebrow">Curso · Mapa do Trade</span>
+        <div class="title">Aula 07 · Candlesticks, pernas e ciclos</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    var stage = document.getElementById('stage');
+    var btn = document.getElementById('toggleBtn');
+    var dark = false;
+    btn.addEventListener('click', function () {
+      dark = !dark;
+      if (dark) { stage.setAttribute('data-theme', 'dark'); }
+      else { stage.removeAttribute('data-theme'); }
+    });
+  </script>
+</body>
+</html>

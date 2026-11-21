@@ -1,0 +1,55 @@
+<!doctype html>
+<!-- @dsCard group="Brand" name="Motif — candle chart" subtitle="Signature candlestick treatment" viewport="700x260" -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Candlestick — signature motif</title>
+<link rel="stylesheet" href="_card.css" />
+<style>
+  body { padding: 18px 24px; background: var(--paper); height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+  svg { width: 100%; height: 100%; display: block; max-height: 220px; }
+  .label { font-family: var(--font-mono); font-size: 10px; color: var(--graphite-2); text-transform: uppercase; letter-spacing: 0.04em; }
+</style>
+</head>
+<body>
+  <div class="label">brand motif · 1.5px ink stroke · bull #1FA938 · bear #E22A22</div>
+  <svg viewBox="0 0 480 200" xmlns="http://www.w3.org/2000/svg">
+    <!-- gridlines -->
+    <g stroke="#D6D2C9" stroke-width="1" stroke-dasharray="2 4">
+      <line x1="0" y1="50" x2="480" y2="50"/>
+      <line x1="0" y1="100" x2="480" y2="100"/>
+      <line x1="0" y1="150" x2="480" y2="150"/>
+    </g>
+    <!-- candles: wick (ink) + body (fill, ink stroke) -->
+    <g stroke="#0E0E0E" stroke-width="2" stroke-linecap="square">
+      <!-- 1 bull -->
+      <line x1="40" y1="40" x2="40" y2="160"/>
+      <rect x="28" y="70" width="24" height="80" fill="#1FA938"/>
+      <!-- 2 bear -->
+      <line x1="92" y1="20" x2="92" y2="170"/>
+      <rect x="80" y="55" width="24" height="95" fill="#E22A22"/>
+      <!-- 3 bull -->
+      <line x1="144" y1="60" x2="144" y2="150"/>
+      <rect x="132" y="80" width="24" height="50" fill="#1FA938"/>
+      <!-- 4 doji-ish bear -->
+      <line x1="196" y1="48" x2="196" y2="140"/>
+      <rect x="184" y="90" width="24" height="20" fill="#E22A22"/>
+      <!-- 5 bull strong -->
+      <line x1="248" y1="30" x2="248" y2="160"/>
+      <rect x="236" y="45" width="24" height="90" fill="#1FA938"/>
+      <!-- 6 small bear -->
+      <line x1="300" y1="50" x2="300" y2="130"/>
+      <rect x="288" y="60" width="24" height="40" fill="#E22A22"/>
+      <!-- 7 bull -->
+      <line x1="352" y1="20" x2="352" y2="120"/>
+      <rect x="340" y="30" width="24" height="70" fill="#1FA938"/>
+      <!-- 8 bull -->
+      <line x1="404" y1="10" x2="404" y2="90"/>
+      <rect x="392" y="18" width="24" height="55" fill="#1FA938"/>
+      <!-- 9 bear small -->
+      <line x1="456" y1="20" x2="456" y2="80"/>
+      <rect x="444" y="30" width="24" height="30" fill="#E22A22"/>
+    </g>
+  </svg>
+</body>
+</html>

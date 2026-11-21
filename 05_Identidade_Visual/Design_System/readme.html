@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentação do Sistema — Trading Plan Design System</title>
+  <link rel="icon" href="assets/favicon.ico" />
+  <link rel="stylesheet" href="colors_and_type.css" />
+  <style>
+    /* Document Reader styling */
+    .doc-container {
+      max-width: var(--reading-max);
+      margin: 0 auto;
+      padding: var(--sp-48) var(--sp-24) var(--sp-96);
+    }
+    
+    /* Navigation Bar */
+    .doc-nav {
+      margin-bottom: var(--sp-48);
+    }
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sp-8);
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: var(--fs-14);
+      padding: var(--sp-8) var(--sp-16);
+      background: var(--bg-2);
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      border-radius: var(--r-md);
+      text-decoration: none;
+      box-shadow: var(--shadow-tape);
+      transition: all var(--dur-fast) var(--ease-tick);
+    }
+    .btn-back:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 4px 4px 0 var(--ink);
+      color: var(--ink);
+    }
+    .btn-back:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    /* Content Typography & Layout */
+    h1 {
+      margin-bottom: var(--sp-8);
+    }
+    .doc-intro {
+      font-size: var(--fs-18);
+      color: var(--fg-2);
+      line-height: var(--lh-loose);
+      margin-bottom: var(--sp-32);
+      padding-bottom: var(--sp-24);
+      border-bottom: 2px solid var(--ink);
+    }
+    .quote-box {
+      font-family: var(--font-display);
+      font-size: var(--fs-20);
+      font-style: italic;
+      color: var(--graphite-1);
+      border-left: 3px solid var(--ink);
+      padding-left: var(--sp-16);
+      margin-bottom: var(--sp-24);
+    }
+    
+    h2 {
+      margin-top: var(--sp-48);
+      margin-bottom: var(--sp-16);
+      border-bottom: 1px solid var(--graphite-4);
+      padding-bottom: var(--sp-4);
+    }
+
+    h3 {
+      margin-top: var(--sp-24);
+      margin-bottom: var(--sp-12);
+    }
+
+    ul, ol {
+      margin-bottom: var(--sp-24);
+      padding-left: var(--sp-24);
+    }
+
+    li {
+      margin-bottom: var(--sp-8);
+      line-height: var(--lh-normal);
+    }
+
+    strong {
+      color: var(--ink);
+    }
+
+    /* Code Blocks */
+    pre {
+      background: var(--ink);
+      color: var(--paper);
+      padding: var(--sp-16) var(--sp-24);
+      border-radius: var(--r-md);
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: var(--fs-13);
+      line-height: var(--lh-snug);
+      margin-bottom: var(--sp-24);
+      border: 1px solid var(--ink);
+    }
+
+    code {
+      background: var(--graphite-5);
+      color: var(--ink);
+      padding: 2px 6px;
+      border-radius: var(--r-sm);
+      font-size: 0.9em;
+      border: 1px solid var(--graphite-4);
+    }
+
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      border-radius: 0;
+      border: 0;
+      font-size: inherit;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: var(--sp-32);
+      margin-top: var(--sp-12);
+    }
+    th, td {
+      border: 1px solid var(--graphite-3);
+      padding: var(--sp-12) var(--sp-16);
+      text-align: left;
+      font-size: var(--fs-14);
+    }
+    th {
+      background: var(--graphite-5);
+      font-weight: 700;
+      color: var(--ink);
+      border-bottom: 2px solid var(--ink);
+    }
+    tr:nth-child(even) {
+      background: rgba(236, 233, 226, 0.3);
+    }
+
+    /* Color Previews */
+    .color-specimen {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: var(--fs-13);
+      background: var(--graphite-5);
+      padding: 4px 8px;
+      border: 1px solid var(--graphite-4);
+      border-radius: var(--r-sm);
+      margin-top: 4px;
+    }
+    .color-specimen__dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid var(--ink);
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="doc-container">
+    
+    <!-- NAVIGATION -->
+    <nav class="doc-nav">
+      <a href="index.html" class="btn-back">← Voltar ao Portal</a>
+    </nav>
+
+    <!-- CONTENT -->
+    <main>
+      <h1>Trading Plan — Design System</h1>
+      <div class="quote-box">
+        "Pra trader sério. Pra quem quer ficar entre os 10%."
+      </div>
+      <p class="doc-intro">
+        Este é o sistema de design visual do <strong>Trading Plan Club</strong> (<code>tradingplan.com.br</code>), uma marca brasileira de educação e referência no mercado financeiro que compila e distribui cursos online, mentorias, cheat sheets, e-books e ferramentas para traders sérios.
+      </p>
+
+      <p>A identidade visual localiza-se na interseção entre a precisão do <strong>mercado financeiro</strong> (gráficos de candlestick, oscilação de preços, P&L) e a disciplina de um <strong>ofício técnico</strong> (planejamento, controle de risco, registro de trades). O sistema foi desenhado para soar sóbrio, direto, com um chassi monocromático clássico e referências a tabelas impressas e jornais, utilizando o verde e o vermelho de candle como os únicos acentos cromáticos.</p>
+
+      <h2>Fontes de Referência Utilizadas</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Origem</th>
+            <th>Tipo de Recurso</th>
+            <th>Acesso</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>logos trading plan/</code></td>
+            <td>Logotipos Oficiais</td>
+            <td>Pasta montada no sistema de arquivos local (11 arquivos PNG/ICO contendo favicons, logomarca horizontal em branco e preto e avatar social).</td>
+          </tr>
+          <tr>
+            <td><code>tradingplan.com.br</code></td>
+            <td>Site de Produção</td>
+            <td>Cópia e textos extraídos do site real de vendas, catálogo de cursos e blog da empresa (construídos em WordPress com tema LMS WPLMS).</td>
+          </tr>
+        </tbody>
+      </table>
+      <p><strong>Nota:</strong> Este sistema de design é uma reconstrução visual e conceitual detalhada a partir das marcas e do comportamento do site ativo para servir de guia limpo e estético, não um espelho de figma original.</p>
+
+      <h2>Produtos Cobertos</h2>
+      <p>O Trading Plan Club distribui seu conteúdo através de múltiplas superfícies web:</p>
+      <ol>
+        <li><strong>Site de Marketing (Institucional)</strong> — Página inicial, catálogo de cursos, postagens de blog e formulários de download de materiais gratuitos.</li>
+        <li><strong>Área de Membros (LMS / EAD)</strong> — Player de lições do curso WPLMS contendo a árvore de módulos e conteúdos.</li>
+        <li><strong>Trader Tools (Utilitários)</strong> — Calculadora de risco/retorno, conversor de pontos e calendário econômico.</li>
+        <li><strong>Materiais de Apoio (PDFs/Cheat Sheets)</strong> — PDFs e tabelas impressas de padrões de candles para referência rápida na mesa de operações.</li>
+        <li><strong>Redes Sociais</strong> — Stories diários de pré-pregão (briefing matinal), postagens do feed do Instagram, miniaturas do YouTube e banners de redes sociais.</li>
+      </ol>
+
+      <h2>Estrutura do Diretório</h2>
+      <pre><code>.
+├── README.md                       ← visão geral e manual (este arquivo)
+├── SKILL.md                        ← Skill de integração com Claude Code
+├── colors_and_type.css             ← variáveis CSS globais e tipografia
+├── fonts/                          ← arquivo da fonte display da marca (eras-bold)
+│   └── eras-bold-itc.ttf
+├── assets/                         ← logotipos em alta resolução e favicons
+│   ├── tp-logo-430x102.png         ← logo horizontal principal (fundo claro)
+│   ├── tp-logo-430x102-white.png   ← logo horizontal principal (fundo escuro)
+│   ├── tp-logo-300x71.png          ← versão reduzida do logo (headers)
+│   ├── tp-logo-300x71-white.png
+│   ├── perfil-social.png           ← avatar circular do pictograma de velas
+│   └── favicon.ico
+├── preview/                        ← visualizador individual de cada token de design
+├── ui_kits/
+│   ├── marketing/                  ← protótipo da landing page institucional
+│   └── lms/                        ← protótipo da área de membros/player de lições
+└── templates-redes-sociais-png/    ← arquivos PNG de referência das 21 artes de redes</code></pre>
+
+      <h2>Diretrizes de Conteúdo & Linguagem</h2>
+      
+      <h3>Idioma e Terminologia</h3>
+      <ul>
+        <li><strong>Língua Oficial:</strong> Português do Brasil (pt-BR).</li>
+        <li><strong>Termos Técnicos do Mercado:</strong> Palavras nativas da cultura de trading devem permanecer em inglês e <strong>não devem ser italicizadas</strong> (exemplos: <em>trade, day trade, swing trade, scalp, stop, setup, candlestick, trading plan, payroll, gap, input</em>).</li>
+      </ul>
+
+      <h3>Tom de Voz</h3>
+      <p>Sério, austero e professoral. O Trading Plan Club se posiciona formalmente contra promessas rápidas de enriquecimento ou "fórmulas mágicas". O tom deve parecer o de um trader veterano ensinando sobre controle de risco: direto, calmo e rígido com a disciplina. Evite termos comerciais apelativos em excesso.</p>
+
+      <h3>Regras de Escrita</h3>
+      <ul>
+        <li><strong>Pessoa:</strong> Segunda pessoa do singular de forma levemente formal ("você"). CTAs diretos no imperativo ("Aprenda", "Baixe o PDF", "Aliste-se").</li>
+        <li><strong>Formatação de Números:</strong> Padrão brasileiro. Vírgula para decimais e ponto para milhares (ex: <code>R$ 1.250,00</code> ou cotações como <code>5,1791</code>). Timestamps e taxas do mercado devem usar fonte monospace.</li>
+        <li><strong>Emojis:</strong> <strong>Não.</strong> A marca não utiliza emojis em seus materiais visuais, páginas de curso ou redes sociais para manter o tom estritamente profissional e maduro. Apenas pictogramas de velas e glifos geométricos são permitidos.</li>
+      </ul>
+
+      <h2>Fundamentos Visuais (Design System)</h2>
+
+      <h3>Cores e Semântica</h3>
+      <p>O chassi visual é puramente monocromático (papel creme e tinta preta) com acentos estritamente baseados na semântica de negociação (velas de alta e baixa):</p>
+      <ul>
+        <li>
+          <strong>Tinta (Ink):</strong> <code>#0E0E0E</code> — Próximo do preto, com tom levemente aquecido. Usado em textos, botões e bordas.
+          <br><span class="color-specimen"><span class="color-specimen__dot" style="background:#0E0E0E"></span>#0E0E0E</span>
+        </li>
+        <li>
+          <strong>Papel (Paper):</strong> <code>#F7F5F0</code> — Creme aquecido que simula papel envelhecido ou livro de registros. Fundo principal de leitura.
+          <br><span class="color-specimen"><span class="color-specimen__dot" style="background:#F7F5F0"></span>#F7F5F0</span>
+        </li>
+        <li>
+          <strong>Vela de Alta (Bull Green):</strong> <code>#1FA938</code> — Verde vibrante de candle. Usado unicamente para demonstrar lucro, sucesso, valorização ou botões de destaque positivos.
+          <br><span class="color-specimen"><span class="color-specimen__dot" style="background:#1FA938"></span>#1FA938</span>
+        </li>
+        <li>
+          <strong>Vela de Baixa (Bear Red):</strong> <code>#E22A22</code> — Vermelho vibrante de candle. Usado unicamente para demonstrar perdas, perigo, desvalorização ou ações destrutivas.
+          <br><span class="color-specimen"><span class="color-specimen__dot" style="background:#E22A22"></span>#E22A22</span>
+        </li>
+        <li>
+          <strong>Marcador (Tape Gold):</strong> <code>#FFD84D</code> — Amarelo marca-texto usado de forma muito pontual para pips e badges que precisam chamar atenção imediata.
+          <br><span class="color-specimen"><span class="color-specimen__dot" style="background:#FFD84D"></span>#FFD84D</span>
+        </li>
+      </ul>
+      <div class="alert-box alert-box--note">
+        <p><strong>Atenção:</strong> O verde e o vermelho nunca devem ser usados de forma puramente decorativa (ex: um botão de "download gratuito" em verde), pois o cérebro do trader lê estas cores de forma semântica e direcional imediata.</p>
+      </div>
+
+      <h3>Tipografia</h3>
+      <ul>
+        <li><strong>Display / Destaques:</strong> <code>ITC Eras Bold 700</code>. A fonte display padrão da marca. Possui uma inclinação nativa (slanted) que lhe confere um aspecto dinâmico. Usada em títulos grandes de banners, números estatísticos e no próprio logotipo.</li>
+        <li><strong>Corpo de Texto:</strong> <code>Open Sans</code> (regular 400 / semi-bold 600). Altamente legível para textos explicativos de cursos, e-books e artigos.</li>
+        <li><strong>Dados e Tickers:</strong> <code>JetBrains Mono 500</code>. Fonte monoespacada perfeita para cotações de preços, tickers do mercado, taxas estatísticas e horários de notícias.</li>
+      </ul>
+
+      <h3>Profundidade e Bordas</h3>
+      <p>O sistema de design é essencialmente <strong>plano (flat)</strong>. Não há sombras suaves com desfoque gaussianos (blur shadows). A profundidade e elevação são alcançadas através do estilo <strong>ledger</strong>, utilizando uma borda preta fina (1px) com um deslocamento de sombra rígida sólida de 2px ou 4px:</p>
+      <ul>
+        <li>Sombra Ledger Padrão: <code>box-shadow: 2px 2px 0 var(--ink);</code></li>
+        <li>Botão Pressionado (Active State): <code>transform: translate(2px, 2px); box-shadow: 0 0 0;</code></li>
+      </ul>
+      <p><strong>Arredondamento (Corner Radii):</strong></p>
+      <ul>
+        <li><code>--r-0 (0px)</code> — Tabelas, fitas e faixas de tickers.</li>
+        <li><code>--r-md (6px)</code> — Botões principais, inputs e cartões gerais.</li>
+        <li><code>--r-lg (12px)</code> — Cartões grandes de destaque e banners da página inicial.</li>
+      </ul>
+
+      <h3>Movimento e Interação</h3>
+      <ul>
+        <li><strong>Duração:</strong> Transições rápidas e secas de 120ms (ease-in-out). Evite animações elásticas ou prolongadas.</li>
+        <li><strong>Botões:</strong> Devem reagir ao clique simulando um botão físico de teclado mecânico ou terminal, abaixando e limpando a sombra ao ser pressionado (:active).</li>
+        <li><strong>Links:</strong> No estado hover, adiciona-se uma linha sublinhada com deslocamento (<code>text-underline-offset: 3px</code>), mantendo a cor intacta.</li>
+      </ul>
+
+      <h2>Iconografia e Símbolos</h2>
+      <ul>
+        <li><strong>Sistema de Ícones:</strong> Ícones baseados em traço (line icons) como os da biblioteca Lucide. Espessura de traço ideal de 1.5px a 2px.</li>
+        <li><strong>Marca da Velas:</strong> O pictograma contendo três velas (duas verdes e uma vermelha central) é a marca oficial da Trading Plan. Não tente redesenhá-la ou usar outras variações.</li>
+        <li><strong>Glifos Unicode Permitidos:</strong> Em tabelas de cotação e dados do mercado, é recomendado usar setas e indicadores geométricos clássicos como <code>▲</code> para valorização, <code>▼</code> para desvalorização e <code>▮</code> <code>▯</code> para barras inline.</li>
+      </ul>
+
+      <h2>Ressalvas Importantes (Caveats)</h2>
+      <ol>
+        <li>A fonte Display da marca é a **ITC Eras Bold**, disponibilizada localmente. Certifique-se de carregar e usar fallbacks adequados caso a fonte do sistema operacional não seja instalada pelo usuário.</li>
+        <li>As cores hexadecimais foram calibradas com base nos logotipos oficiais fornecidos. Caso precise atualizar os tons das velas, altere os tokens diretamente no arquivo central <code>colors_and_type.css</code>.</li>
+      </ol>
+    </main>
+
+    <!-- FOOTER LINK -->
+    <hr class="hr-ledger" style="margin-top: var(--sp-64);">
+    <div style="text-align: center; font-size: var(--fs-13); color: var(--graphite-2);">
+      Trading Plan Club · Design System Document Reader
+    </div>
+
+  </div>
+
+</body>
+</html>

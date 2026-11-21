@@ -1,0 +1,58 @@
+<!doctype html>
+<!-- @dsCard group="Colors" name="Colors — tints & tape" subtitle="Deep/tint variants of bull/bear, plus tape highlight" viewport="700x220" -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Colors — Semantic tints &amp; tape</title>
+<link rel="stylesheet" href="_card.css" />
+<style>
+  body { padding: 24px; background: var(--paper); }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    height: calc(100vh - 48px);
+  }
+  .swatch {
+    border: 1px solid var(--ink);
+    border-radius: var(--r-md);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .fill { flex: 1; }
+  .meta {
+    border-top: 1px solid var(--ink);
+    padding: 8px 10px;
+    background: var(--paper-pure);
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  .name { font-family: var(--font-sans); font-size: 12px; font-weight: 700; }
+  .hex  { font-family: var(--font-mono); font-size: 10px; color: var(--graphite-2); }
+</style>
+</head>
+<body>
+  <div class="grid">
+    <div class="swatch">
+      <div class="fill" style="background: var(--bull-deep);"></div>
+      <div class="meta"><span class="name">bull-deep</span><span class="hex">#167A28</span></div>
+    </div>
+    <div class="swatch">
+      <div class="fill" style="background: var(--bull-tint);"></div>
+      <div class="meta"><span class="name">bull-tint</span><span class="hex">#E6F6E9</span></div>
+    </div>
+    <div class="swatch">
+      <div class="fill" style="background: var(--bear-deep);"></div>
+      <div class="meta"><span class="name">bear-deep</span><span class="hex">#A21C16</span></div>
+    </div>
+    <div class="swatch">
+      <div class="fill" style="background: var(--bear-tint);"></div>
+      <div class="meta"><span class="name">bear-tint</span><span class="hex">#FCE5E3</span></div>
+    </div>
+    <div class="swatch">
+      <div class="fill" style="background: var(--tape);"></div>
+      <div class="meta"><span class="name">tape</span><span class="hex">#FFD84D</span></div>
+    </div>
+  </div>
+</body>
+</html>

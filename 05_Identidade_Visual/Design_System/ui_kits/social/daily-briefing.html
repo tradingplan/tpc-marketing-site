@@ -1,0 +1,573 @@
+<!doctype html>
+<!-- @dsCard group="UI Kit — Social" name="Pré-pregão · Story (editor + IA)" subtitle="Template diário 1080×1920 com dados editáveis + sugestão IA + export PNG" viewport="1280x800" -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Trading Plan — Pré-pregão · Story</title>
+<link rel="icon" href="../../assets/favicon.ico" />
+<link rel="stylesheet" href="../../colors_and_type.css" />
+<link rel="stylesheet" href="social.css" />
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/html-to-image@1.11.13/dist/html-to-image.js"></script>
+
+<!-- Resources referenced from JSX (lifted so the standalone bundler can find them) -->
+<meta name="ext-resource-dependency" content="../../assets/tp-logo-300x71-white.png" data-resource-id="logoWhite" />
+
+<!-- Splash thumbnail — shown while the bundled file unpacks, and as no-JS fallback. -->
+<template id="__bundler_thumbnail" data-bg-color="#0E0E0E">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#0E0E0E"/>
+    <g stroke="#F7F5F0" stroke-width="6" stroke-linecap="square">
+      <line x1="360" y1="260" x2="360" y2="540"/>
+      <rect x="328" y="310" width="64" height="180" fill="#1FA938"/>
+      <line x1="510" y1="210" x2="510" y2="590"/>
+      <rect x="478" y="260" width="64" height="240" fill="#E22A22"/>
+      <line x1="660" y1="290" x2="660" y2="510"/>
+      <rect x="628" y="340" width="64" height="130" fill="#1FA938"/>
+      <line x1="810" y1="180" x2="810" y2="560"/>
+      <rect x="778" y="220" width="64" height="240" fill="#1FA938"/>
+    </g>
+    <text x="600" y="700" text-anchor="middle"
+          font-family="Helvetica, Arial, sans-serif"
+          font-weight="900" font-style="italic" font-size="56"
+          fill="#F7F5F0" letter-spacing="-1">
+      Pré-pregão
+    </text>
+  </svg>
+</template>
+<style>
+  html, body { margin: 0; height: 100%; background: var(--graphite-5); font-family: "Open Sans", sans-serif; color: var(--ink); overflow: hidden; }
+  .app { display: grid; grid-template-columns: 400px 1fr; height: 100vh; }
+
+  /* ---- Editor ---- */
+  .editor { background: var(--paper-pure); border-right: 1px solid var(--ink); padding: 22px 26px 28px; overflow-y: auto; }
+  .editor__head { display: flex; flex-direction: column; gap: 4px; padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid var(--graphite-4); }
+  .editor__title { font-family: var(--font-display); font-weight: 700; font-size: 26px; letter-spacing: -0.01em; line-height: 1; }
+  .editor__sub   { font-size: 12px; color: var(--graphite-2); }
+  .editor__actions { display: flex; gap: 8px; margin-bottom: 18px; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; font-family: "Open Sans"; font-weight: 700; font-size: 13px; padding: 8px 12px; border: 1px solid var(--ink); border-radius: 6px; background: var(--paper-pure); color: var(--ink); box-shadow: 2px 2px 0 var(--ink); cursor: pointer; transition: transform 120ms cubic-bezier(.2,0,.2,1); }
+  .btn:hover { background: var(--graphite-5); }
+  .btn:active { transform: translate(2px,2px); box-shadow: 0 0 0 var(--ink); }
+  .btn--primary { background: var(--ink); color: var(--paper); }
+  .btn--bull { background: var(--bull); color: var(--ink); }
+  .btn[disabled] { opacity: .5; cursor: progress; }
+
+  .sect { margin-bottom: 18px; }
+  .sect__h {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 10px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--graphite-2); margin-bottom: 8px;
+  }
+  .sect__h .pip { width: 6px; height: 6px; border-radius: 50%; background: var(--bull); }
+  .row  { display: grid; gap: 8px; }
+  .row.r-3 { grid-template-columns: 1fr 1fr 70px; }
+  .row.r-2 { grid-template-columns: 100px 1fr; }
+  .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
+  .field label { font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--graphite-2); }
+  .field input, .field select, .field textarea {
+    font: 13px "Open Sans", sans-serif;
+    padding: 7px 10px;
+    border: 1px solid var(--graphite-3);
+    border-radius: 5px;
+    background: var(--paper);
+    color: var(--ink);
+    outline: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--ink); box-shadow: 0 0 0 2px var(--bull-tint); }
+  .field--mono input { font-family: var(--font-mono); font-weight: 600; }
+
+  .ticker-row { display: grid; grid-template-columns: 80px 1fr 90px 60px; gap: 6px; align-items: center; margin-bottom: 6px; }
+  .ticker-row input { padding: 6px 8px; font-size: 12px; }
+  .ticker-row .sym input { font-weight: 700; }
+  .ticker-row .dir { display: inline-flex; border: 1px solid var(--graphite-3); border-radius: 5px; overflow: hidden; background: var(--paper); }
+  .ticker-row .dir button { flex: 1; border: 0; background: transparent; font-weight: 700; padding: 6px 0; cursor: pointer; font-family: var(--font-mono); }
+  .ticker-row .dir button.on.up { background: var(--bull); color: var(--ink); }
+  .ticker-row .dir button.on.dn { background: var(--bear); color: var(--paper); }
+
+  .focus-row { display: flex; gap: 6px; align-items: center; margin-bottom: 6px; }
+  .focus-row input { flex: 1; }
+  .focus-row .del { width: 24px; height: 24px; border: 1px solid var(--graphite-3); background: var(--paper); border-radius: 4px; cursor: pointer; font-family: var(--font-mono); color: var(--graphite-2); }
+
+  .status { font-size: 11px; color: var(--graphite-2); padding: 6px 0; min-height: 18px; }
+  .status.ok { color: var(--bull-deep); }
+  .status.err { color: var(--bear-deep); }
+
+  /* ---- Stage ---- */
+  .stage { position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; background:
+      linear-gradient(45deg, var(--graphite-5) 25%, transparent 25%) 0 0,
+      linear-gradient(-45deg, var(--graphite-5) 25%, transparent 25%) 0 0,
+      linear-gradient(45deg, transparent 75%, var(--graphite-5) 75%) 0 0,
+      linear-gradient(-45deg, transparent 75%, var(--graphite-5) 75%) 0 0;
+    background-color: var(--paper);
+    background-size: 28px 28px;
+  }
+  .stage__wrap { position: relative; }
+  .stage__hint { position: absolute; bottom: 14px; left: 14px; font-size: 11px; color: var(--graphite-2); font-family: var(--font-mono); }
+  .stage__size { position: absolute; top: 14px; right: 14px; font-size: 11px; color: var(--graphite-2); font-family: var(--font-mono); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+const STORAGE_KEY = "tp_daily_briefing_v3";
+const LOGO_WHITE = (typeof window !== "undefined" && window.__resources && window.__resources.logoWhite)
+  || "../../assets/tp-logo-300x71-white.png";
+
+function todayBR() {
+  const d = new Date();
+  const m = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+  return `${String(d.getDate()).padStart(2,"0")} ${m[d.getMonth()]} ${d.getFullYear()}`;
+}
+function nowHM() {
+  const d = new Date();
+  return `${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
+}
+
+const DEFAULT = {
+  date: todayBR(),
+  time: nowHM(),
+  greeting: "Bom dia, trader.",
+  primary: { sym: "DOLFUT", px: "5.182,50", delta: "+0,42%", dir: "up", prev: "fechou 5.165,80 ontem" },
+  secondary: [
+    { sym: "IBOV",   px: "128.940",  delta: "+0,21%", dir: "up" },
+    { sym: "WINFUT", px: "137.420",  delta: "-1,18%", dir: "dn" },
+    { sym: "USDBRL", px: "5,1791",   delta: "+1,44%", dir: "up" },
+    { sym: "BTC",    px: "547.020",  delta: "+2,11%", dir: "up" },
+  ],
+  focus: [
+    "FOMC às 15h — projeção 5,25%",
+    "Payroll EUA às 09h30 — consenso 180k",
+    "PETR4 fechou +1,8% ontem",
+  ],
+  reading: "Mercado em compasso de espera; viés vendedor no dólar caso payroll venha forte.",
+  cta: "Análise completa às 09:15 · Comunidade SST",
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return { ...DEFAULT, ...parsed, date: todayBR(), time: nowHM() };
+    }
+  } catch {}
+  return DEFAULT;
+}
+function saveState(s) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch {}
+}
+
+// ────────────────────────────────────────────────────────────────
+// Artboard — 1080×1920 vertical Story
+// ────────────────────────────────────────────────────────────────
+function StoryArtboard({ data, innerRef }) {
+  return (
+    <div
+      ref={innerRef}
+      className="post post--ink"
+      style={{ width: 1080, height: 1920, position: "relative", overflow: "hidden" }}
+    >
+      {/* faint candle pattern bottom-left */}
+      <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, opacity: 0.12, pointerEvents: "none" }}>
+        <CandleStrip count={28} height={460}/>
+      </div>
+
+      <div className="post__safe" style={{ padding: "150px 80px 110px", position: "relative", height: "100%" }}>
+        {/* HEADER */}
+        <div className="meta-row">
+          <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+            <span className="post__eyebrow" style={{ fontSize: 18, color: "var(--bull)" }}>Pré-pregão</span>
+            <span className="post__mono" style={{ fontSize: 20, color: "rgba(247,245,240,0.7)" }}>
+              {data.date} · {data.time} BRT
+            </span>
+          </div>
+          <img src={LOGO_WHITE} alt="Trading Plan" style={{ height: 36 }}/>
+        </div>
+
+        {/* GREETING */}
+        <h1 className="post__title" style={{
+          fontSize: 96, color: "var(--paper)", lineHeight: 1, marginTop: 40, letterSpacing: "-0.02em"
+        }}>
+          {data.greeting}
+        </h1>
+
+        {/* PRIMARY TICKER CARD */}
+        <div style={{
+          marginTop: 36,
+          background: "rgba(247,245,240,0.05)",
+          border: "3px solid var(--paper)",
+          borderRadius: 14,
+          padding: "32px 36px",
+          boxShadow: data.primary.dir === "up" ? "10px 10px 0 var(--bull)" : "10px 10px 0 var(--bear)",
+        }}>
+          <div className="meta-row" style={{ alignItems: "baseline" }}>
+            <span className="post__mono" style={{ fontSize: 34, fontWeight: 700, color: "var(--paper)", letterSpacing: "0.04em" }}>
+              {data.primary.sym}
+            </span>
+            <span className="post__eyebrow" style={{ fontSize: 14, color: "rgba(247,245,240,0.55)" }}>destaque do dia</span>
+          </div>
+          <div className="meta-row" style={{ alignItems: "baseline", marginTop: 12 }}>
+            <span className="post__mono" style={{ fontSize: 110, fontWeight: 700, color: "var(--paper)", letterSpacing: "0.01em" }}>
+              {data.primary.px}
+            </span>
+            <span className="post__mono" style={{
+              fontSize: 38, fontWeight: 700,
+              color: data.primary.dir === "up" ? "var(--bull)" : "var(--bear)"
+            }}>
+              {data.primary.dir === "up" ? "▲" : "▼"} {data.primary.delta}
+            </span>
+          </div>
+          {data.primary.prev && (
+            <div className="post__mono" style={{ fontSize: 18, color: "rgba(247,245,240,0.55)", marginTop: 6 }}>
+              {data.primary.prev}
+            </div>
+          )}
+        </div>
+
+        {/* SECONDARY TICKERS */}
+        <div style={{ marginTop: 24, display: "flex", flexDirection: "column", gap: 2 }}>
+          {data.secondary.map((t, i) => (
+            <div key={i} style={{
+              display: "grid",
+              gridTemplateColumns: "180px 1fr 200px",
+              alignItems: "center",
+              padding: "16px 4px",
+              borderBottom: i < data.secondary.length - 1 ? "1px solid rgba(247,245,240,0.12)" : "0",
+            }}>
+              <span className="post__mono" style={{ fontSize: 26, fontWeight: 700, color: "var(--paper)", letterSpacing: "0.04em" }}>
+                {t.sym}
+              </span>
+              <span className="post__mono" style={{ fontSize: 32, fontWeight: 600, color: "rgba(247,245,240,0.85)" }}>
+                {t.px}
+              </span>
+              <span className="post__mono" style={{
+                fontSize: 24, fontWeight: 700, textAlign: "right",
+                color: t.dir === "up" ? "var(--bull)" : "var(--bear)"
+              }}>
+                {t.dir === "up" ? "▲" : "▼"} {t.delta}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        {/* FOCUS */}
+        <div style={{ marginTop: 32 }}>
+          <span className="post__eyebrow" style={{ fontSize: 16, color: "rgba(247,245,240,0.55)" }}>
+            Foco do dia
+          </span>
+          <ul style={{ listStyle: "none", padding: 0, margin: "14px 0 0", display: "flex", flexDirection: "column", gap: 10 }}>
+            {data.focus.filter(Boolean).slice(0, 3).map((f, i) => (
+              <li key={i} style={{ display: "flex", gap: 14, alignItems: "baseline" }}>
+                <span style={{ color: "var(--bull)", fontFamily: "var(--font-mono)", fontWeight: 700, fontSize: 22 }}>▮</span>
+                <span style={{ color: "var(--paper)", fontSize: 24, fontWeight: 500, lineHeight: 1.35 }}>{f}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* SPACER */}
+        <div style={{ flex: 1 }}/>
+
+        {/* READING */}
+        {data.reading && (
+          <p className="post__lead" style={{
+            fontSize: 22, color: "rgba(247,245,240,0.7)", marginTop: 24, lineHeight: 1.45,
+            borderLeft: "3px solid var(--bull)", paddingLeft: 18
+          }}>
+            {data.reading}
+          </p>
+        )}
+
+        {/* CTA */}
+        <div style={{
+          marginTop: 28,
+          padding: "20px 26px",
+          background: "var(--paper)", color: "var(--ink)",
+          borderRadius: 10,
+          display: "flex", justifyContent: "space-between", alignItems: "center"
+        }}>
+          <div>
+            <div className="post__eyebrow" style={{ fontSize: 12, color: "var(--graphite-2)" }}>ao vivo</div>
+            <div style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 26, marginTop: 2 }}>{data.cta}</div>
+          </div>
+          <span className="post__pill post__pill--bull" style={{ fontSize: 14 }}>▲ deslize</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ────────────────────────────────────────────────────────────────
+// Atoms used by the artboard
+// ────────────────────────────────────────────────────────────────
+function CandleStrip({ count = 22, height = 80 }) {
+  const candles = React.useMemo(() => {
+    let y = 50; const out = [];
+    for (let i = 0; i < count; i++) {
+      const dir = Math.sin(i * 1.7) > 0 ? 1 : -1;
+      const size = 8 + (Math.abs(Math.cos(i * 0.9)) * 28);
+      const wickT = 4 + (Math.abs(Math.sin(i * 1.3)) * 10);
+      const wickB = 4 + (Math.abs(Math.cos(i * 0.6)) * 10);
+      const open = y;
+      const close = y + dir * size;
+      y = close + (Math.sin(i * 2.1) * 4);
+      out.push({ open, close, wickT, wickB, dir });
+    }
+    return out;
+  }, [count]);
+  const w = 1000, h = 100, step = w / count;
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} className="candle-strip" preserveAspectRatio="none" style={{height}}>
+      <g stroke="#F7F5F0" strokeWidth="3" strokeLinecap="square">
+        {candles.map((c, i) => {
+          const cx = step * i + step/2;
+          const bodyTop = Math.min(c.open, c.close);
+          const bodyBot = Math.max(c.open, c.close);
+          return (
+            <g key={i}>
+              <line x1={cx} y1={bodyTop - c.wickT} x2={cx} y2={bodyBot + c.wickB}/>
+              <rect x={cx - step*0.32} y={bodyTop} width={step*0.64}
+                    height={Math.max(2, bodyBot - bodyTop)}
+                    fill={c.dir > 0 ? "#1FA938" : "#E22A22"}/>
+            </g>
+          );
+        })}
+      </g>
+    </svg>
+  );
+}
+
+// ────────────────────────────────────────────────────────────────
+// Editor + Stage
+// ────────────────────────────────────────────────────────────────
+function App() {
+  const [data, setData] = React.useState(loadState);
+  const [scale, setScale] = React.useState(1);
+  const [status, setStatus] = React.useState({ msg: "Restaurado do último uso.", level: "" });
+  const [busy, setBusy] = React.useState(false);
+  const artRef = React.useRef(null);
+
+  React.useEffect(() => { saveState(data); }, [data]);
+
+  // Fit-to-stage scale
+  React.useEffect(() => {
+    function fit() {
+      const stage = document.getElementById("stage");
+      if (!stage) return;
+      const pad = 64;
+      const s = Math.min((stage.clientWidth - pad) / 1080, (stage.clientHeight - pad) / 1920);
+      setScale(s);
+    }
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, []);
+
+  function patch(p) { setData(d => ({ ...d, ...p })); }
+  function patchPrimary(p) { setData(d => ({ ...d, primary: { ...d.primary, ...p } })); }
+  function patchSec(i, p) {
+    setData(d => ({ ...d, secondary: d.secondary.map((t,j) => j===i ? {...t, ...p} : t) }));
+  }
+  function patchFocus(i, v) {
+    setData(d => ({ ...d, focus: d.focus.map((f,j) => j===i ? v : f) }));
+  }
+  function addFocus() {
+    if (data.focus.length >= 3) return;
+    setData(d => ({ ...d, focus: [...d.focus, ""] }));
+  }
+  function delFocus(i) {
+    setData(d => ({ ...d, focus: d.focus.filter((_,j)=>j!==i) }));
+  }
+  function reset() {
+    if (!confirm("Restaurar valores padrão? Suas edições serão perdidas.")) return;
+    setData({ ...DEFAULT, date: todayBR(), time: nowHM() });
+    setStatus({ msg: "Valores restaurados.", level: "" });
+  }
+
+  // ── Suggest values via Claude
+  async function aiSuggest() {
+    setBusy(true);
+    setStatus({ msg: "Sugerindo dados…", level: "" });
+    const prompt = `Você é um analista de mercado financeiro brasileiro escrevendo um briefing pré-pregão para o Instagram da Trading Plan Club.
+Gere DADOS PLAUSÍVEIS de pré-pregão para HOJE (assuma uma sessão típica de mercado no Brasil).
+
+Retorne APENAS um objeto JSON válido, sem código de cerca (sem \`\`\`json), sem comentários, com este formato exato:
+
+{
+  "primary":  { "sym": "DOLFUT", "px": "5.XXX,XX", "delta": "±X,XX%", "dir": "up|dn", "prev": "fechou 5.XXX,XX ontem" },
+  "secondary": [
+    { "sym": "IBOV",   "px": "XXX.XXX",  "delta": "±X,XX%", "dir": "up|dn" },
+    { "sym": "WINFUT", "px": "XXX.XXX",  "delta": "±X,XX%", "dir": "up|dn" },
+    { "sym": "USDBRL", "px": "X,XXXX",   "delta": "±X,XX%", "dir": "up|dn" },
+    { "sym": "BTC",    "px": "XX.XXX",   "delta": "±X,XX%", "dir": "up|dn" }
+  ],
+  "focus": [
+    "evento curto e específico, ex: 'FOMC às 15h — projeção 5,25%'",
+    "segundo evento",
+    "terceiro evento"
+  ],
+  "reading": "Uma linha de leitura de mercado em português, sóbria, sem hype. Sem emoji."
+}
+
+Use vírgula como separador decimal e ponto para milhares (formato brasileiro).
+Cada item de "focus" deve ter no máximo 60 caracteres.
+"reading" deve ter no máximo 140 caracteres.
+"dir" SEMPRE igual ao sinal do delta (delta começa com + → "up"; começa com − ou - → "dn").
+NÃO inclua nenhum texto fora do JSON.`;
+    try {
+      const text = await window.claude.complete(prompt);
+      // Try to find a JSON object
+      const m = text.match(/\{[\s\S]*\}/);
+      if (!m) throw new Error("Sem JSON na resposta.");
+      const parsed = JSON.parse(m[0]);
+      // sanity: keep our date/time + greeting/cta
+      setData(d => ({
+        ...d,
+        primary: { ...d.primary, ...(parsed.primary || {}) },
+        secondary: Array.isArray(parsed.secondary) && parsed.secondary.length === 4
+          ? parsed.secondary.map((t, i) => ({ ...d.secondary[i], ...t }))
+          : d.secondary,
+        focus: Array.isArray(parsed.focus) ? parsed.focus.slice(0, 3) : d.focus,
+        reading: parsed.reading || d.reading,
+      }));
+      setStatus({ msg: "Dados sugeridos · ajuste e exporte.", level: "ok" });
+    } catch (e) {
+      console.error(e);
+      setStatus({ msg: "Não consegui interpretar. Tente de novo.", level: "err" });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  // ── Export PNG at full 1080×1920
+  async function exportPNG() {
+    if (!artRef.current || !window.htmlToImage) return;
+    setBusy(true);
+    setStatus({ msg: "Gerando PNG 1080×1920…", level: "" });
+    try {
+      const node = artRef.current;
+      // wait for fonts to be ready so Eras renders
+      try { await document.fonts.ready; } catch {}
+      const dataUrl = await window.htmlToImage.toPng(node, {
+        width: 1080,
+        height: 1920,
+        pixelRatio: 1,
+        cacheBust: true,
+        backgroundColor: "#0E0E0E",
+        style: { transform: "none" },
+      });
+      const a = document.createElement("a");
+      a.download = `tradingplan-pre-pregao-${data.date.replace(/ /g,"-")}.png`;
+      a.href = dataUrl;
+      a.click();
+      setStatus({ msg: "PNG baixado.", level: "ok" });
+    } catch (e) {
+      console.error(e);
+      setStatus({ msg: "Falha ao exportar PNG.", level: "err" });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="app">
+      {/* ───── EDITOR ───── */}
+      <aside className="editor">
+        <div className="editor__head">
+          <div className="editor__title">Pré-pregão · Story</div>
+          <div className="editor__sub">Edite os campos abaixo. As mudanças aparecem ao vivo na pré-visualização.</div>
+        </div>
+
+        <div className="editor__actions">
+          <button className="btn btn--bull" onClick={aiSuggest} disabled={busy}>Sugerir dados (IA)</button>
+          <button className="btn btn--primary" onClick={exportPNG} disabled={busy}>Baixar PNG</button>
+          <button className="btn" onClick={reset} disabled={busy} title="Restaurar padrão">↺</button>
+        </div>
+        <div className={"status " + status.level}>{status.msg}</div>
+
+        <div className="sect">
+          <div className="sect__h"><span>Cabeçalho</span></div>
+          <div className="row r-2">
+            <div className="field field--mono"><label>Data</label><input value={data.date} onChange={e => patch({ date: e.target.value })}/></div>
+            <div className="field field--mono"><label>Horário</label><input value={data.time} onChange={e => patch({ time: e.target.value })}/></div>
+          </div>
+          <div className="field"><label>Saudação</label><input value={data.greeting} onChange={e => patch({ greeting: e.target.value })}/></div>
+        </div>
+
+        <div className="sect">
+          <div className="sect__h"><span>Destaque do dia</span><span className="pip"/></div>
+          <div className="ticker-row">
+            <div className="sym"><input value={data.primary.sym} onChange={e=>patchPrimary({sym: e.target.value})}/></div>
+            <input value={data.primary.px}    onChange={e=>patchPrimary({px:    e.target.value})} style={{fontFamily:"var(--font-mono)"}}/>
+            <input value={data.primary.delta} onChange={e=>patchPrimary({delta: e.target.value})} style={{fontFamily:"var(--font-mono)"}}/>
+            <div className="dir">
+              <button className={"up " + (data.primary.dir==="up"?"on":"")} onClick={()=>patchPrimary({dir:"up"})}>▲</button>
+              <button className={"dn " + (data.primary.dir==="dn"?"on":"")} onClick={()=>patchPrimary({dir:"dn"})}>▼</button>
+            </div>
+          </div>
+          <div className="field"><label>Nota (fechamento anterior, contexto…)</label><input value={data.primary.prev || ""} onChange={e=>patchPrimary({prev: e.target.value})}/></div>
+        </div>
+
+        <div className="sect">
+          <div className="sect__h"><span>Tickers secundários</span><span className="pip"/></div>
+          {data.secondary.map((t, i) => (
+            <div className="ticker-row" key={i}>
+              <div className="sym"><input value={t.sym}   onChange={e=>patchSec(i,{sym: e.target.value})}/></div>
+              <input value={t.px}    onChange={e=>patchSec(i,{px:    e.target.value})} style={{fontFamily:"var(--font-mono)"}}/>
+              <input value={t.delta} onChange={e=>patchSec(i,{delta: e.target.value})} style={{fontFamily:"var(--font-mono)"}}/>
+              <div className="dir">
+                <button className={"up " + (t.dir==="up"?"on":"")} onClick={()=>patchSec(i,{dir:"up"})}>▲</button>
+                <button className={"dn " + (t.dir==="dn"?"on":"")} onClick={()=>patchSec(i,{dir:"dn"})}>▼</button>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="sect">
+          <div className="sect__h">
+            <span>Foco do dia (máx 3)</span>
+            <button className="btn" style={{padding:"2px 8px", fontSize:11, boxShadow:"1px 1px 0 var(--ink)"}} onClick={addFocus} disabled={data.focus.length >= 3}>+ item</button>
+          </div>
+          {data.focus.map((f,i) => (
+            <div className="focus-row" key={i}>
+              <input value={f} onChange={e=>patchFocus(i, e.target.value)}/>
+              <button className="del" onClick={()=>delFocus(i)} title="Remover">×</button>
+            </div>
+          ))}
+        </div>
+
+        <div className="sect">
+          <div className="sect__h"><span>Leitura · CTA</span></div>
+          <div className="field"><label>Leitura de mercado (1 linha)</label><textarea rows={2} value={data.reading} onChange={e=>patch({reading: e.target.value})}/></div>
+          <div className="field"><label>CTA inferior</label><input value={data.cta} onChange={e=>patch({cta: e.target.value})}/></div>
+        </div>
+      </aside>
+
+      {/* ───── STAGE ───── */}
+      <main id="stage" className="stage">
+        <div className="stage__size">1080 × 1920 · Stories / Reels</div>
+        <div className="stage__wrap" style={{
+          width: 1080 * scale, height: 1920 * scale,
+        }}>
+          <div style={{
+            transform: `scale(${scale})`, transformOrigin: "top left",
+            width: 1080, height: 1920
+          }}>
+            <StoryArtboard data={data} innerRef={artRef}/>
+          </div>
+        </div>
+        <div className="stage__hint">edite à esquerda · use "Sugerir dados" para preencher com IA · "Baixar PNG" exporta em 1080×1920</div>
+      </main>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>

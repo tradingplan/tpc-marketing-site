@@ -1,0 +1,51 @@
+<!doctype html>
+<!-- @dsCard group="Components" name="Interaction states" subtitle="Hover, focus, press, disabled — and motion notes" viewport="700x220" -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>States — hover, focus, press</title>
+<link rel="stylesheet" href="_card.css" />
+<style>
+  body { padding: 24px 32px; background: var(--paper); height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; justify-content: center; font-family: "Open Sans", sans-serif; }
+  .row { display: flex; gap: 12px; align-items: center; }
+  .label { font-family: var(--font-mono); font-size: 10px; color: var(--graphite-2); text-transform: uppercase; letter-spacing: 0.04em; width: 96px; flex: none; }
+  .btn {
+    display: inline-flex; align-items: center;
+    font-size: 13px; font-weight: 700; padding: 8px 14px;
+    border: 1px solid var(--ink); border-radius: 6px;
+    background: var(--paper-pure); color: var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+  .btn.hover { background: var(--graphite-5); }
+  .btn.focus { box-shadow: 2px 2px 0 var(--ink), 0 0 0 3px var(--bull); }
+  .btn.press { transform: translate(2px,2px); box-shadow: 0 0 0 var(--ink); }
+  .btn.disabled { opacity: 0.35; }
+
+  .link { font-size: 14px; color: var(--ink); text-decoration: none; }
+  .link.hover { text-decoration: underline; text-underline-offset: 3px; color: var(--bull-deep); }
+  .link.visited { color: var(--graphite-2); }
+</style>
+</head>
+<body>
+  <div class="row">
+    <span class="label">btn states</span>
+    <span class="btn">default</span>
+    <span class="btn hover">hover</span>
+    <span class="btn focus">focus</span>
+    <span class="btn press">:active</span>
+    <span class="btn disabled">disabled</span>
+  </div>
+  <div class="row">
+    <span class="label">link states</span>
+    <a class="link">Ver módulo</a>
+    <a class="link hover">Ver módulo</a>
+    <a class="link visited">Ver módulo</a>
+  </div>
+  <div class="row">
+    <span class="label">motion</span>
+    <span style="font-family: var(--font-mono); font-size: 11px; color: var(--graphite-1);">
+      120ms cubic-bezier(.2,0,.2,1) · tick-press translates (2px,2px) on :active · no springs, no parallax
+    </span>
+  </div>
+</body>
+</html>

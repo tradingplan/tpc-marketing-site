@@ -1,0 +1,54 @@
+@font-face {
+    font-family: 'ITC Eras Std';
+    src: url('ITCErasStd-Bold.woff2') format('woff2'),
+        url('ITCErasStd-Bold.woff') format('woff');
+    font-weight: bold;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'ITC Eras Std Book';
+    src: url('ITCErasStd-Book.woff2') format('woff2'),
+        url('ITCErasStd-Book.woff') format('woff');
+    font-weight: normal;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'ITC Eras Std Demi';
+    src: url('ITCErasStd-Demi.woff2') format('woff2'),
+        url('ITCErasStd-Demi.woff') format('woff');
+    font-weight: normal;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'ITC Eras Std';
+    src: url('ITCErasStd-Light.woff2') format('woff2'),
+        url('ITCErasStd-Light.woff') format('woff');
+    font-weight: 300;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'ITC Eras Std';
+    src: url('ITCErasStd-Medium.woff2') format('woff2'),
+        url('ITCErasStd-Medium.woff') format('woff');
+    font-weight: 500;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'ITC Eras Std Ultra';
+    src: url('ITCErasStd-Ultra.woff2') format('woff2'),
+        url('ITCErasStd-Ultra.woff') format('woff');
+    font-weight: 900;
+    font-style: italic;
+    font-display: swap;
+}
+

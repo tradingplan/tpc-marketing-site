@@ -1,0 +1,346 @@
+/* ===============================================================
+   Trading Plan — Colors & Type
+   ---------------------------------------------------------------
+   Drop into any page with:
+     <link rel="stylesheet" href="../colors_and_type.css" />
+   Then write to tokens (e.g. var(--ink), var(--bull)) or use the
+   semantic helpers at the bottom (.h1, .h2, .body, .mono, etc).
+   =============================================================== */
+
+/* ---- Type: brand font (ITC Eras Std, self-hosted) + Google Fonts ---- */
+/* Full weight ramp: Light 300 · Book 400 · Medium 500 · Demi 600 · Bold 700 · Ultra 800 */
+@font-face {
+  font-family: "ITC Eras";
+  src: url("./fonts/ITCErasStd-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ITC Eras";
+  src: url("./fonts/ITCErasStd-Book.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ITC Eras";
+  src: url("./fonts/ITCErasStd-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ITC Eras";
+  src: url("./fonts/ITCErasStd-Demi.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ITC Eras";
+  src: url("./fonts/ITCErasStd-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ITC Eras";
+  src: url("./fonts/ITCErasStd-Ultra.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Open+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap");
+
+:root {
+  /* ---------- Color tokens ---------- */
+  /* Brand semantics — candle colors. */
+  --bull:        #1FA938; /* Bullish green — up, profit, primary success */
+  --bull-deep:   #167A28;
+  --bull-tint:   #E6F6E9;
+  --bear:        #E22A22; /* Bearish red — down, loss, destructive */
+  --bear-deep:   #A21C16;
+  --bear-tint:   #FCE5E3;
+
+  /* Ink + paper. Slightly warm; not pure #000 / #FFF. */
+  --ink:         #0E0E0E;
+  --paper:       #F7F5F0;
+  --paper-pure:  #FFFFFF;
+
+  /* Graphite neutral scale (warm-leaning). */
+  --graphite-1:  #2A2A2A;
+  --graphite-2:  #5A5A5A;
+  --graphite-3:  #9C9C9C;
+  --graphite-4:  #D6D2C9; /* rules, dividers */
+  --graphite-5:  #ECE9E2; /* subtle fill */
+
+  /* Tape highlighter — used sparingly. */
+  --tape:        #FFD84D;
+  --tape-deep:   #C9A300;
+
+  /* Alpha helpers */
+  --ink-10:      rgba(14, 14, 14, 0.10);
+  --ink-20:      rgba(14, 14, 14, 0.20);
+  --ink-60:      rgba(14, 14, 14, 0.60);
+  --ink-80:      rgba(14, 14, 14, 0.80);
+
+  /* Dark-theme-only primitives (brand-consistent, used by the [data-theme="dark"] / .dark
+     scope below — kept as real tokens rather than inline hex so a Next.js app can read
+     them directly if it needs the raw value). */
+  --bull-bright: #4FE066; /* bright bull for text-on-dark — already precedented in the marketing ticker strip */
+  --bear-bright: #FF6359; /* bright bear for text-on-dark — same precedent */
+  --surface-1:   #1B1A18; /* dark-mode card / raised surface, one step above --ink */
+  --surface-2:   #242220; /* dark-mode hover / active surface, two steps above --ink */
+  --edge-1:      rgba(247, 245, 240, 0.14); /* dark-mode hairline border */
+  --edge-2:      rgba(247, 245, 240, 0.24); /* dark-mode stronger border */
+  --fog-1:       #EDEAE2; /* dark-mode fg-2 — soft off-white */
+  --fog-2:       #B9B5AC; /* dark-mode fg-3 */
+  --fog-3:       #858177; /* dark-mode fg-muted */
+
+  /* ---------- Semantic color slots ---------- */
+  /* These are the ONLY slots that change meaning between themes — components should
+     always read fg-*/bg-*/border*/link*/stamp, never --ink or --paper directly, so
+     they repaint correctly under [data-theme="dark"] / .dark. */
+  --fg-1:        var(--ink);
+  --fg-2:        var(--graphite-1);
+  --fg-3:        var(--graphite-2);
+  --fg-muted:    var(--graphite-3);
+  --bg-1:        var(--paper);
+  --bg-2:        var(--paper-pure);
+  --bg-dark:     var(--ink);
+  --border:      var(--graphite-4);
+  --border-ink:  var(--ink);
+  --link:        var(--ink);
+  --link-hover:  var(--bull-deep);
+  --stamp:       var(--ink);    /* offset color for the "ledger" shadow system */
+  --hairline:    var(--ink-10); /* separator shadow color */
+
+  color-scheme: light;
+
+  /* ---------- Type tokens ---------- */
+  --font-display: "ITC Eras", "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --font-sans:    "Open Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono:    "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* Modular scale (1.250 — major third). */
+  --fs-12: 12px;
+  --fs-13: 13px;
+  --fs-14: 14px;
+  --fs-16: 16px;
+  --fs-18: 18px;
+  --fs-20: 20px;
+  --fs-24: 24px;
+  --fs-30: 30px;
+  --fs-36: 36px;
+  --fs-48: 48px;
+  --fs-60: 60px;
+  --fs-72: 72px;
+  --fs-96: 96px;
+
+  /* Line heights */
+  --lh-tight:  1.05; /* @kind font */
+  --lh-snug:   1.2; /* @kind font */
+  --lh-normal: 1.5; /* @kind font */
+  --lh-loose:  1.7; /* @kind font */
+
+  /* Letter spacing */
+  --tr-tight:   -0.02em;
+  --tr-normal:   0; /* @kind font */
+  --tr-eyebrow:  0.12em;
+
+  /* ---------- Spacing ---------- */
+  --sp-0:  0; /* @kind spacing */
+  --sp-2:  2px;
+  --sp-4:  4px;
+  --sp-8:  8px;
+  --sp-12: 12px;
+  --sp-16: 16px;
+  --sp-24: 24px;
+  --sp-32: 32px;
+  --sp-48: 48px;
+  --sp-64: 64px;
+  --sp-96: 96px;
+
+  /* ---------- Radii ---------- */
+  --r-0:  0; /* @kind radius */
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 12px;
+  --r-pill: 999px;
+
+  /* ---------- Shadows / elevation ---------- */
+  /* Reference --stamp/--hairline (not --ink) so the whole shadow system flips for free
+     under the dark theme below. */
+  --shadow-tape:  2px 2px 0 var(--stamp);
+  --shadow-press: 1px 1px 0 var(--stamp);
+  --shadow-soft:  0 1px 0 var(--hairline);
+
+  /* ---------- Motion ---------- */
+  --ease-tick:    cubic-bezier(.2,.0,.2,1); /* @kind other */
+  --dur-fast:     120ms; /* @kind other */
+  --dur-base:     200ms; /* @kind other */
+
+  /* ---------- Layout ---------- */
+  --content-max: 1200px;
+  --reading-max:  720px;
+  --gutter:        96px;
+}
+
+/* ---------- Base ---------- */
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-16);
+  line-height: var(--lh-normal);
+  color: var(--fg-1);
+  background: var(--bg-1);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color var(--dur-base) var(--ease-tick),
+              color var(--dur-base) var(--ease-tick);
+}
+
+/* ---------- Semantic type ---------- */
+.h-display, h1.display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(48px, 8vw, var(--fs-96));
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tr-tight);
+  color: var(--fg-1);
+}
+
+h1, .h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(36px, 5vw, var(--fs-60));
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tr-tight);
+  margin: 0 0 var(--sp-16);
+}
+
+h2, .h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(28px, 3.5vw, var(--fs-36));
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tr-tight);
+  margin: 0 0 var(--sp-12);
+}
+
+h3, .h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-24);
+  line-height: var(--lh-snug);
+  margin: 0 0 var(--sp-8);
+}
+
+h4, .h4 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: var(--fs-18);
+  line-height: var(--lh-snug);
+  margin: 0 0 var(--sp-8);
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: var(--fs-12);
+  letter-spacing: var(--tr-eyebrow);
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+
+p, .body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-16);
+  line-height: var(--lh-normal);
+  color: var(--fg-2);
+  margin: 0 0 var(--sp-16);
+  text-wrap: pretty;
+}
+
+.body-lg { font-size: var(--fs-18); line-height: var(--lh-normal); }
+.body-sm { font-size: var(--fs-14); line-height: var(--lh-normal); }
+.caption { font-size: var(--fs-12); color: var(--fg-muted); }
+
+code, .mono, kbd, samp {
+  font-family: var(--font-mono);
+  font-size: 0.95em;
+  font-weight: 500;
+}
+
+.ticker {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Links ---------- */
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color var(--dur-fast) var(--ease-tick);
+}
+a:hover { color: var(--link-hover); }
+
+/* ---------- Selection ---------- */
+::selection { background: var(--tape); color: var(--ink); }
+
+/* ---------- Util ---------- */
+.bull { color: var(--bull); }
+.bear { color: var(--bear); }
+.hr-ledger { border: 0; border-top: 1px solid var(--border); margin: var(--sp-24) 0; }
+
+/* ===============================================================
+   Dark theme
+   ---------------------------------------------------------------
+   Manual toggle only (no @media prefers-color-scheme auto-switch) —
+   activate by setting EITHER of these on <html> (or any ancestor):
+     <html data-theme="dark">   ← next-themes: attribute="data-theme"
+     <html class="dark">        ← next-themes: attribute="class" (default)
+   Both selectors are wired below so either strategy works out of the box.
+   See NEXTJS-DARK-MODE.md for the full next-themes recipe.
+
+   Design rationale — "chalk on a blackboard", not "trading terminal":
+   the brand's light mode is an ink stamp pressed into cream paper
+   (--stamp: var(--ink), a hard 2px/1px offset shadow). Flip the paper
+   for a blackboard and the same gesture becomes a chalk mark — so this
+   theme swaps --stamp to var(--paper) rather than inventing a new
+   glow/blur elevation system. Bull/bear swap to the brighter tints
+   already used in the marketing ticker strip on dark backgrounds
+   (--bull-bright / --bear-bright) to hold contrast on near-black.
+   =============================================================== */
+:root[data-theme="dark"],
+.dark {
+  color-scheme: dark;
+
+  /* base surfaces — --bg-1 reuses brand --ink directly */
+  --fg-1:        var(--paper);
+  --fg-2:        var(--fog-1);
+  --fg-3:        var(--fog-2);
+  --fg-muted:    var(--fog-3);
+  --bg-1:        var(--ink);
+  --bg-2:        var(--surface-1);
+  --bg-dark:     var(--surface-2); /* the "always-contrast" slot becomes the raised block */
+  --border:      var(--edge-1);
+  --border-ink:  var(--paper);
+  --link:        var(--paper);
+  --link-hover:  var(--bull-bright);
+  --stamp:       var(--paper);     /* ink stamp → chalk mark */
+  --hairline:    var(--edge-1);
+
+  /* text-on-dark variants of the semantic (not raw) brand accents */
+  --bull-deep:   var(--bull-bright);
+  --bear-deep:   var(--bear-bright);
+  --bull-tint:   rgba(31, 169, 56, 0.16);
+  --bear-tint:   rgba(226, 42, 34, 0.16);
+  --tape-deep:   #FFDD70;
+}

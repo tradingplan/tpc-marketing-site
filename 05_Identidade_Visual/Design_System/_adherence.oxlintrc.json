@@ -1,0 +1,295 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "rules": {
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": []
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": [
+          {
+            "group": [
+              "components/**",
+              "ui_kits/lms/**",
+              "ui_kits/marketing/**",
+              "ui_kits/social/**"
+            ],
+            "message": "Import design-system components from 'index.js', not component internals."
+          }
+        ]
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+        "message": "Raw hex color — use a design-system color token via var()."
+      },
+      {
+        "selector": "Literal[value=/\\b\\d+px\\b/]",
+        "message": "Raw px value — use a design-system spacing token via var()."
+      },
+      {
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:ITC Eras|Montserrat|Open Sans|JetBrains Mono))/i]",
+        "message": "Font not provided by the design system. Available: ITC Eras, Montserrat, Open Sans, JetBrains Mono."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='LmsHeader'] > JSXAttribute > JSXIdentifier[name!=/^(?:courseTitle|key|ref|className|style|children)$/]",
+        "message": "<LmsHeader> doesn't accept that prop. Declared props: courseTitle."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='LmsPlayerLesson'] > JSXAttribute > JSXIdentifier[name!=/^(?:mod|title|author|time|num|key|ref|className|style|children)$/]",
+        "message": "<LmsPlayerLesson> doesn't accept that prop. Declared props: mod, title, author, time, num."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='LmsLesson'] > JSXAttribute > JSXIdentifier[name!=/^(?:id|num|title|time|state|key|ref|className|style|children)$/]",
+        "message": "<LmsLesson> doesn't accept that prop. Declared props: id, num, title, time, state."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='LmsLesson'] > JSXAttribute[name.name='state'] > Literal[value!=/^(?:done|playing|locked)$/]",
+        "message": "<LmsLesson> state must be one of 'done' | 'playing' | 'locked'."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/index.js"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "x-omelette": {
+    "components": {
+      "LmsHeader": {
+        "replaces": []
+      },
+      "LmsPlayerLesson": {
+        "replaces": []
+      },
+      "LmsLesson": {
+        "replaces": []
+      },
+      "MktCatalogue": {
+        "replaces": []
+      },
+      "MktEbooks": {
+        "replaces": []
+      },
+      "MktFooter": {
+        "replaces": []
+      },
+      "MktHeader": {
+        "replaces": []
+      },
+      "MktHero": {
+        "replaces": []
+      },
+      "MktQuotes": {
+        "replaces": []
+      },
+      "MktTools": {
+        "replaces": []
+      }
+    },
+    "tokens": [
+      "--bear",
+      "--bear-bright",
+      "--bear-deep",
+      "--bear-tint",
+      "--bg-1",
+      "--bg-2",
+      "--bg-dark",
+      "--border",
+      "--border-ink",
+      "--bull",
+      "--bull-bright",
+      "--bull-deep",
+      "--bull-tint",
+      "--content-max",
+      "--dur-base",
+      "--dur-fast",
+      "--ease-tick",
+      "--edge-1",
+      "--edge-2",
+      "--fg-1",
+      "--fg-2",
+      "--fg-3",
+      "--fg-muted",
+      "--fog-1",
+      "--fog-2",
+      "--fog-3",
+      "--font-display",
+      "--font-mono",
+      "--font-sans",
+      "--fs-12",
+      "--fs-13",
+      "--fs-14",
+      "--fs-16",
+      "--fs-18",
+      "--fs-20",
+      "--fs-24",
+      "--fs-30",
+      "--fs-36",
+      "--fs-48",
+      "--fs-60",
+      "--fs-72",
+      "--fs-96",
+      "--graphite-1",
+      "--graphite-2",
+      "--graphite-3",
+      "--graphite-4",
+      "--graphite-5",
+      "--gutter",
+      "--hairline",
+      "--ink",
+      "--ink-10",
+      "--ink-20",
+      "--ink-60",
+      "--ink-80",
+      "--lh-loose",
+      "--lh-normal",
+      "--lh-snug",
+      "--lh-tight",
+      "--link",
+      "--link-hover",
+      "--paper",
+      "--paper-pure",
+      "--r-0",
+      "--r-lg",
+      "--r-md",
+      "--r-pill",
+      "--r-sm",
+      "--reading-max",
+      "--shadow-press",
+      "--shadow-soft",
+      "--shadow-tape",
+      "--sp-0",
+      "--sp-12",
+      "--sp-16",
+      "--sp-2",
+      "--sp-24",
+      "--sp-32",
+      "--sp-4",
+      "--sp-48",
+      "--sp-64",
+      "--sp-8",
+      "--sp-96",
+      "--stamp",
+      "--surface-1",
+      "--surface-2",
+      "--tape",
+      "--tape-deep",
+      "--tr-eyebrow",
+      "--tr-normal",
+      "--tr-tight"
+    ],
+    "tokenKinds": {
+      "--bull": "color",
+      "--bull-deep": "color",
+      "--bull-tint": "color",
+      "--bear": "color",
+      "--bear-deep": "color",
+      "--bear-tint": "color",
+      "--ink": "color",
+      "--paper": "color",
+      "--paper-pure": "color",
+      "--graphite-1": "color",
+      "--graphite-2": "color",
+      "--graphite-3": "color",
+      "--graphite-4": "color",
+      "--graphite-5": "color",
+      "--tape": "color",
+      "--tape-deep": "color",
+      "--ink-10": "color",
+      "--ink-20": "color",
+      "--ink-60": "color",
+      "--ink-80": "color",
+      "--bull-bright": "color",
+      "--bear-bright": "color",
+      "--surface-1": "color",
+      "--surface-2": "color",
+      "--edge-1": "color",
+      "--edge-2": "color",
+      "--fog-1": "color",
+      "--fog-2": "color",
+      "--fog-3": "color",
+      "--fg-1": "color",
+      "--fg-2": "color",
+      "--fg-3": "color",
+      "--fg-muted": "color",
+      "--bg-1": "color",
+      "--bg-2": "color",
+      "--bg-dark": "color",
+      "--border": "color",
+      "--border-ink": "color",
+      "--link": "color",
+      "--link-hover": "color",
+      "--stamp": "color",
+      "--hairline": "color",
+      "--font-display": "font",
+      "--font-sans": "font",
+      "--font-mono": "font",
+      "--fs-12": "spacing",
+      "--fs-13": "spacing",
+      "--fs-14": "spacing",
+      "--fs-16": "spacing",
+      "--fs-18": "spacing",
+      "--fs-20": "spacing",
+      "--fs-24": "spacing",
+      "--fs-30": "spacing",
+      "--fs-36": "spacing",
+      "--fs-48": "spacing",
+      "--fs-60": "spacing",
+      "--fs-72": "spacing",
+      "--fs-96": "spacing",
+      "--lh-tight": "font",
+      "--lh-snug": "font",
+      "--lh-normal": "font",
+      "--lh-loose": "font",
+      "--tr-tight": "spacing",
+      "--tr-normal": "font",
+      "--tr-eyebrow": "spacing",
+      "--sp-0": "spacing",
+      "--sp-2": "spacing",
+      "--sp-4": "spacing",
+      "--sp-8": "spacing",
+      "--sp-12": "spacing",
+      "--sp-16": "spacing",
+      "--sp-24": "spacing",
+      "--sp-32": "spacing",
+      "--sp-48": "spacing",
+      "--sp-64": "spacing",
+      "--sp-96": "spacing",
+      "--r-0": "radius",
+      "--r-sm": "spacing",
+      "--r-md": "spacing",
+      "--r-lg": "spacing",
+      "--r-pill": "spacing",
+      "--shadow-tape": "shadow",
+      "--shadow-press": "shadow",
+      "--shadow-soft": "shadow",
+      "--ease-tick": "other",
+      "--dur-fast": "other",
+      "--dur-base": "other",
+      "--content-max": "spacing",
+      "--reading-max": "spacing",
+      "--gutter": "spacing"
+    },
+    "fontFamilies": [
+      "ITC Eras",
+      "JetBrains Mono",
+      "Montserrat",
+      "Open Sans"
+    ]
+  }
+}

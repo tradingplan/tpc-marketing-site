@@ -1,0 +1,68 @@
+<!doctype html>
+<!-- @dsCard group="Colors" name="Colors — Bull & Bear" subtitle="Brand semantics — the only chromatic accents" viewport="700x200" -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Colors — Brand semantics</title>
+<link rel="stylesheet" href="_card.css" />
+<style>
+  body { padding: 24px; }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    height: calc(100vh - 48px);
+  }
+  .swatch {
+    border: 1px solid var(--ink);
+    border-radius: var(--r-md);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .fill {
+    flex: 1;
+    display: flex;
+    align-items: flex-start;
+    padding: 14px 16px;
+  }
+  .fill .arrow {
+    color: white;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 56px;
+    line-height: 1;
+  }
+  .meta {
+    background: var(--paper-pure);
+    border-top: 1px solid var(--ink);
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 18px;
+  }
+  .hex {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--graphite-1);
+  }
+</style>
+</head>
+<body>
+  <div class="grid">
+    <div class="swatch">
+      <div class="fill" style="background: var(--bull);"><span class="arrow">▲</span></div>
+      <div class="meta"><span class="name">Bull / Alta</span><span class="hex">#1FA938</span></div>
+    </div>
+    <div class="swatch">
+      <div class="fill" style="background: var(--bear);"><span class="arrow">▼</span></div>
+      <div class="meta"><span class="name">Bear / Baixa</span><span class="hex">#E22A22</span></div>
+    </div>
+  </div>
+</body>
+</html>

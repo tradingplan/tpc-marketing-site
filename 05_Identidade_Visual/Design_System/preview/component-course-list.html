@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- @dsCard group="Components" name="Components — Course module list" subtitle="Module header + lesson rows with progress pips" viewport="700x260" -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Course list row</title>
+<link rel="stylesheet" href="_card.css" />
+<style>
+  body { padding: 24px; background: var(--paper); height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; gap: 0; justify-content: center; font-family: "Open Sans", sans-serif; }
+  .module {
+    border: 1px solid var(--ink); border-radius: 6px;
+    background: var(--paper-pure);
+    box-shadow: 2px 2px 0 var(--ink);
+    overflow: hidden;
+  }
+  .mod-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px;
+    background: var(--ink); color: var(--paper);
+  }
+  .mod-head .mod-name { font-family: var(--font-display); font-weight: 700; font-size: 15px; letter-spacing: 0.02em; }
+  .mod-head .mod-meta { font-family: var(--font-mono); font-size: 11px; opacity: 0.7; }
+  .lesson {
+    display: flex; align-items: center; gap: 14px;
+    padding: 10px 14px;
+    border-top: 1px solid var(--graphite-4);
+    font-size: 13px;
+  }
+  .lesson:first-of-type { border-top: 0; }
+  .num { font-family: var(--font-mono); font-size: 11px; color: var(--graphite-3); width: 56px; }
+  .title { flex: 1; color: var(--ink); }
+  .time { font-family: var(--font-mono); font-size: 11px; color: var(--graphite-2); }
+  .pip { width: 8px; height: 8px; border-radius: 50%; background: var(--graphite-3); }
+  .pip.done { background: var(--bull); }
+  .pip.playing { background: var(--bear); box-shadow: 0 0 0 3px var(--bear-tint); }
+</style>
+</head>
+<body>
+  <div class="module">
+    <div class="mod-head">
+      <span class="mod-name">Módulo 02 — Microestrutura</span>
+      <span class="mod-meta">4 aulas · 38 min</span>
+    </div>
+    <div class="lesson">
+      <span class="pip done"></span><span class="num">Aula 05</span>
+      <span class="title">Microestrutura de mercado</span>
+      <span class="time">08:42</span>
+    </div>
+    <div class="lesson">
+      <span class="pip done"></span><span class="num">Aula 06</span>
+      <span class="title">Por quê Mercado Futuro · DolFut</span>
+      <span class="time">11:20</span>
+    </div>
+    <div class="lesson">
+      <span class="pip playing"></span><span class="num">Aula 07</span>
+      <span class="title">Por quê Daytrade</span>
+      <span class="time">10:05</span>
+    </div>
+    <div class="lesson">
+      <span class="pip"></span><span class="num">Aula 08</span>
+      <span class="title">Ativo ideal para daytrade</span>
+      <span class="time">07:53</span>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,386 @@
+<!doctype html>
+<!-- @dsCard group="Brand" name="Home — Variation A — Chalkboard" subtitle="Dark hero with candlestick chart — closest to existing site" -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Trading Plan Club — Pra trader sério</title>
+<link rel="icon" href="assets/images/favicon.ico" />
+<link rel="stylesheet" href="assets/css/marketing.css" />
+<link rel="stylesheet" href="assets/css/home-variations.css" />
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<style>
+  /* tiny extras for this page */
+  .blog-strip { background: var(--paper-pure); border-top: 1px solid var(--graphite-4); border-bottom: 1px solid var(--graphite-4); }
+  .blog-strip .mkt-section { padding-top: 64px; padding-bottom: 64px; }
+  .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .blog-card {
+    border: 1px solid var(--ink); border-radius: 6px; background: var(--paper-pure);
+    overflow: hidden; display: flex; flex-direction: column;
+  }
+  .blog-card .cover { aspect-ratio: 16/10; background: var(--ink); position: relative; display: flex; align-items: center; justify-content: center; }
+  .blog-card .cover svg { width: 60%; height: 60%; }
+  .blog-card__body { padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .blog-card__meta { font-family: var(--font-mono); font-size: 11px; color: var(--graphite-2); display: flex; gap: 8px; align-items: center; }
+  .blog-card__meta .tag { background: var(--ink); color: var(--paper); padding: 2px 7px; border-radius: 3px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; font-size: 10px; }
+  .blog-card h3 { font-family: var(--font-display); font-weight: 700; font-size: 20px; line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+  .blog-card p { font-family: var(--font-sans); font-size: 14px; color: var(--graphite-2); margin: 0; line-height: 1.5; }
+</style>
+</head>
+<body class="v-a">
+
+<!-- ============== HEADER ============== -->
+<header class="mkt-header">
+  <div class="mkt-header__inner">
+    <a href="#" class="mkt-header__logo">
+      <img src="assets/images/tp-logo-300x71.png" alt="Trading Plan" />
+    </a>
+    <nav class="mkt-nav">
+      <a href="#cursos">Cursos &amp; Treinamentos</a>
+      <a href="#ebooks">E-books</a>
+      <a href="#ferramentas">Ferramentas</a>
+      <a href="#blog">Blog</a>
+      <a href="#sobre">Quem Somos</a>
+    </nav>
+    <div class="mkt-header__cta">
+      <a href="#" class="link">Entrar</a>
+      <a href="#" class="btn btn--primary">Aliste-se</a>
+    </div>
+    <button class="mkt-header__burger" aria-label="Menu">
+      <i data-lucide="menu"></i>
+    </button>
+  </div>
+  <div class="ticker-strip">
+    <div class="ticker-strip__inner">
+      <span class="ticker-item"><span class="ticker-item__sym">DOLFUT</span><span>5.182,50</span><span class="ticker-item__d bull">▲ +0,42%</span></span>
+      <span class="ticker-item"><span class="ticker-item__sym">WINFUT</span><span>137.420</span><span class="ticker-item__d bear">▼ -1,18%</span></span>
+      <span class="ticker-item"><span class="ticker-item__sym">IBOV</span><span>128.940</span><span class="ticker-item__d bull">▲ +0,21%</span></span>
+      <span class="ticker-item"><span class="ticker-item__sym">PETR4</span><span>38,21</span><span class="ticker-item__d bull">▲ +0,08%</span></span>
+      <span class="ticker-item"><span class="ticker-item__sym">VALE3</span><span>62,77</span><span class="ticker-item__d bear">▼ -0,55%</span></span>
+      <span class="ticker-item"><span class="ticker-item__sym">BTC</span><span>97.420</span><span class="ticker-item__d bull">▲ +2,11%</span></span>
+      <span class="ticker-item"><span class="ticker-item__sym">EURUSD</span><span>1,0842</span><span class="ticker-item__d bear">▼ -0,04%</span></span>
+      <!-- duplicate for seamless scroll -->
+      <span class="ticker-item"><span class="ticker-item__sym">DOLFUT</span><span>5.182,50</span><span class="ticker-item__d bull">▲ +0,42%</span></span>
+      <span class="ticker-item"><span class="ticker-item__sym">WINFUT</span><span>137.420</span><span class="ticker-item__d bear">▼ -1,18%</span></span>
+      <span class="ticker-item"><span class="ticker-item__sym">IBOV</span><span>128.940</span><span class="ticker-item__d bull">▲ +0,21%</span></span>
+      <span class="ticker-item"><span class="ticker-item__sym">PETR4</span><span>38,21</span><span class="ticker-item__d bull">▲ +0,08%</span></span>
+      <span class="ticker-item"><span class="ticker-item__sym">VALE3</span><span>62,77</span><span class="ticker-item__d bear">▼ -0,55%</span></span>
+      <span class="ticker-item"><span class="ticker-item__sym">BTC</span><span>97.420</span><span class="ticker-item__d bull">▲ +2,11%</span></span>
+      <span class="ticker-item"><span class="ticker-item__sym">EURUSD</span><span>1,0842</span><span class="ticker-item__d bear">▼ -0,04%</span></span>
+    </div>
+  </div>
+</header>
+
+<!-- ============== HERO ============== -->
+<section class="mkt-hero">
+  <div class="mkt-hero__inner">
+    <div class="mkt-hero__left">
+      <span class="eyebrow eyebrow--inv">Trading Plan Club · desde 2018</span>
+      <h1 class="mkt-hero__title">
+        Para <em>trader sério.</em><br/>
+        Para quem quer <em>ficar entre os 10%.</em>
+      </h1>
+      <p class="mkt-hero__lead">
+        Não é possível vencer como operador individual nos mercados financeiros
+        sem conhecimento, sem disciplina e sem aceitar perdas com gestão de risco.
+        Tudo isso deve estar no seu Trading Plan — e é por isso que ele é essencial.
+      </p>
+      <div class="mkt-hero__ctas">
+        <a href="#cursos" class="btn btn--primary btn--lg">
+          <i data-lucide="graduation-cap" style="width:18px;height:18px"></i>
+          Ver cursos
+        </a>
+        <a href="#ebooks" class="btn btn--ghost-inv btn--lg">
+          <i data-lucide="download" style="width:18px;height:18px"></i>
+          Baixar e-book grátis
+        </a>
+      </div>
+      <div class="mkt-hero__stats">
+        <div class="stat"><span class="stat__n">300 mil+</span><span class="stat__l">Traders na comunidade</span></div>
+        <div class="stat"><span class="stat__n">40+</span><span class="stat__l">Aulas gratuitas</span></div>
+        <div class="stat"><span class="stat__n">6 anos</span><span class="stat__l">Formando profissionais</span></div>
+      </div>
+    </div>
+    <div class="mkt-hero__chart" aria-hidden="true">
+      <svg viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="rgba(247,245,240,0.18)" stroke-width="1" stroke-dasharray="2 4">
+          <line x1="0" y1="60" x2="480" y2="60"></line>
+          <line x1="0" y1="140" x2="480" y2="140"></line>
+          <line x1="0" y1="220" x2="480" y2="220"></line>
+        </g>
+        <g stroke="#F7F5F0" stroke-width="2" stroke-linecap="square">
+          <line x1="40" y1="56" x2="40" y2="226"></line><rect x="28" y="100" width="24" height="100" fill="#1FA938"></rect>
+          <line x1="92" y1="36" x2="92" y2="236"></line><rect x="80" y="80" width="24" height="130" fill="#E22A22"></rect>
+          <line x1="144" y1="86" x2="144" y2="216"></line><rect x="132" y="118" width="24" height="64" fill="#1FA938"></rect>
+          <line x1="196" y1="70" x2="196" y2="200"></line><rect x="184" y="128" width="24" height="30" fill="#E22A22"></rect>
+          <line x1="248" y1="44" x2="248" y2="226"></line><rect x="236" y="60" width="24" height="124" fill="#1FA938"></rect>
+          <line x1="300" y1="70" x2="300" y2="180"></line><rect x="288" y="86" width="24" height="58" fill="#E22A22"></rect>
+          <line x1="352" y1="30" x2="352" y2="170"></line><rect x="340" y="44" width="24" height="94" fill="#1FA938"></rect>
+          <line x1="404" y1="14" x2="404" y2="130"></line><rect x="392" y="26" width="24" height="76" fill="#1FA938"></rect>
+          <line x1="456" y1="28" x2="456" y2="112"></line><rect x="444" y="40" width="24" height="44" fill="#E22A22"></rect>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============== CATALOGUE ============== -->
+<section id="cursos" class="mkt-section">
+  <div class="mkt-section__head">
+    <span class="eyebrow">Catálogo</span>
+    <h2>Cursos &amp; Treinamentos</h2>
+    <p class="mkt-section__lead">Livros, manuais, guias de estratégia e demais literatura para a formação e aperfeiçoamento de traders iniciantes e veteranos.</p>
+  </div>
+  <div class="mkt-section__filters">
+    <span class="chip chip--active">Todos</span>
+    <span class="chip">Day trade</span>
+    <span class="chip">Swing</span>
+    <span class="chip">Scalp</span>
+    <span class="chip">Price action</span>
+    <span class="chip">Cripto</span>
+    <span class="chip">Forex</span>
+  </div>
+  <div class="course-grid">
+    <article class="course-card">
+      <span class="eyebrow">Curso</span>
+      <h3 class="course-card__title">Mapa do Trade</h3>
+      <div class="course-card__by"><span class="course-card__avatar"></span><span>Equipe TP</span></div>
+      <div class="course-card__meta">12 módulos · 38 aulas</div>
+      <div class="course-card__cta"><a class="link" href="#">Ver detalhes →</a></div>
+    </article>
+    <article class="course-card">
+      <span class="badge badge--ink">Popular</span>
+      <span class="eyebrow">Curso</span>
+      <h3 class="course-card__title">Padrões de Candlestick</h3>
+      <div class="course-card__by"><span class="course-card__avatar"></span><span>Marcos Moore</span></div>
+      <div class="course-card__meta">Análise técnica · 18 aulas</div>
+      <div class="course-card__cta"><a class="link" href="#">Ver detalhes →</a></div>
+    </article>
+    <article class="course-card">
+      <span class="badge badge--tape">Novo</span>
+      <span class="eyebrow">Comunidade</span>
+      <h3 class="course-card__title">Comunidade SST · Special Squad</h3>
+      <div class="course-card__by"><span class="course-card__avatar"></span><span>Trading Plan</span></div>
+      <div class="course-card__meta">Gratuito · Discord + Telegram</div>
+      <div class="course-card__cta"><a class="link" href="#">Aliste-se →</a></div>
+    </article>
+    <article class="course-card">
+      <span class="eyebrow">Mentoria</span>
+      <h3 class="course-card__title">OgroFlix — Projeto os 10%</h3>
+      <div class="course-card__by"><span class="course-card__avatar"></span><span>André Machado</span></div>
+      <div class="course-card__meta">Sala ao vivo · Morning Call</div>
+      <div class="course-card__cta"><a class="link" href="#">Ver detalhes →</a></div>
+    </article>
+    <article class="course-card">
+      <span class="eyebrow">Curso</span>
+      <h3 class="course-card__title">Price Action — fundamentos</h3>
+      <div class="course-card__by"><span class="course-card__avatar"></span><span>Eduardo Becker</span></div>
+      <div class="course-card__meta">Gratuito · 12 aulas</div>
+      <div class="course-card__cta"><a class="link" href="#">Ver detalhes →</a></div>
+    </article>
+    <article class="course-card">
+      <span class="eyebrow">Curso</span>
+      <h3 class="course-card__title">Robôs para Trade</h3>
+      <div class="course-card__by"><span class="course-card__avatar"></span><span>Caio Sasaki</span></div>
+      <div class="course-card__meta">Automação · 9 aulas</div>
+      <div class="course-card__cta"><a class="link" href="#">Ver detalhes →</a></div>
+    </article>
+  </div>
+</section>
+
+<!-- ============== EBOOKS ============== -->
+<section id="ebooks" class="mkt-section mkt-section--paper">
+  <div class="mkt-section__head">
+    <span class="eyebrow">Biblioteca</span>
+    <h2>E-books &amp; literatura</h2>
+  </div>
+  <div class="ebook-list">
+    <article class="ebook-row">
+      <div class="ebook-row__cover"><i data-lucide="book-open"></i></div>
+      <div class="ebook-row__body">
+        <h4>Trading in the Zone (edição BR)</h4>
+        <div class="ebook-row__meta"><span>Mark Douglas</span><span class="dot"></span><span class="mono">PDF · 4,2 MB</span></div>
+      </div>
+      <div class="ebook-row__price">R$ 49,90</div>
+      <a href="#" class="btn btn--primary btn--sm"><i data-lucide="download" style="width:14px;height:14px"></i> Baixar</a>
+    </article>
+    <article class="ebook-row">
+      <div class="ebook-row__cover"><i data-lucide="book-open"></i></div>
+      <div class="ebook-row__body">
+        <h4>Padrões de Candlestick</h4>
+        <div class="ebook-row__meta"><span>Equipe TP</span><span class="dot"></span><span class="mono">PDF · 2,8 MB</span></div>
+      </div>
+      <div class="ebook-row__price">Grátis</div>
+      <a href="#" class="btn btn--primary btn--sm"><i data-lucide="download" style="width:14px;height:14px"></i> Baixar</a>
+    </article>
+    <article class="ebook-row">
+      <div class="ebook-row__cover"><i data-lucide="book-open"></i></div>
+      <div class="ebook-row__body">
+        <h4>Magos do Mercado</h4>
+        <div class="ebook-row__meta"><span>Jack D. Schwager</span><span class="dot"></span><span class="mono">PDF · 6,1 MB</span></div>
+      </div>
+      <div class="ebook-row__price">R$ 39,90</div>
+      <a href="#" class="btn btn--primary btn--sm"><i data-lucide="download" style="width:14px;height:14px"></i> Baixar</a>
+    </article>
+  </div>
+</section>
+
+<!-- ============== TOOLS ============== -->
+<section id="ferramentas" class="mkt-section">
+  <div class="mkt-section__head">
+    <span class="eyebrow">Ferramentas</span>
+    <h2>Calculadoras &amp; utilidades</h2>
+  </div>
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-card__icon"><i data-lucide="calculator"></i></div>
+      <h4>Calculadora Risco / Retorno</h4>
+      <p>Avaliação abrangente de proporções e taxa de acerto.</p>
+      <a class="link" href="#">Abrir ferramenta →</a>
+    </div>
+    <div class="tool-card">
+      <div class="tool-card__icon"><i data-lucide="ruler"></i></div>
+      <h4>Calculadora de Pip</h4>
+      <p>Valor em dólares do pip por par e tamanho de lote.</p>
+      <a class="link" href="#">Abrir ferramenta →</a>
+    </div>
+    <div class="tool-card">
+      <div class="tool-card__icon"><i data-lucide="calendar-clock"></i></div>
+      <h4>Calendário Econômico</h4>
+      <p>Eventos do mercado financeiro mundial em tempo real.</p>
+      <a class="link" href="#">Abrir ferramenta →</a>
+    </div>
+    <div class="tool-card">
+      <div class="tool-card__icon"><i data-lucide="refresh-ccw"></i></div>
+      <h4>Conversor de Moedas</h4>
+      <p>Câmbio de moedas e criptomoedas em tempo real.</p>
+      <a class="link" href="#">Abrir ferramenta →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============== BLOG STRIP ============== -->
+<section id="blog" class="blog-strip">
+  <div class="mkt-section">
+    <div class="mkt-section__head">
+      <span class="eyebrow">Do Blog</span>
+      <h2>Últimas leituras</h2>
+    </div>
+    <div class="blog-grid">
+      <article class="blog-card">
+        <div class="cover">
+          <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+            <g stroke="#F7F5F0" stroke-width="3" stroke-linecap="square">
+              <line x1="40" y1="30" x2="40" y2="100"/><rect x="32" y="50" width="16" height="40" fill="#1FA938"/>
+              <line x1="80" y1="20" x2="80" y2="110"/><rect x="72" y="40" width="16" height="55" fill="#E22A22"/>
+              <line x1="120" y1="40" x2="120" y2="90"/><rect x="112" y="55" width="16" height="25" fill="#1FA938"/>
+              <line x1="160" y1="15" x2="160" y2="85"/><rect x="152" y="30" width="16" height="40" fill="#1FA938"/>
+            </g>
+          </svg>
+        </div>
+        <div class="blog-card__body">
+          <div class="blog-card__meta"><span class="tag">Análise</span><span>4 min</span></div>
+          <h3>Por que 90% dos traders perdem dinheiro (e como sair dessa estatística)</h3>
+          <p>Não é falta de sinal. Não é falta de plataforma. É falta de plano — e este artigo destrincha exatamente onde a maioria escorrega.</p>
+        </div>
+      </article>
+      <article class="blog-card">
+        <div class="cover">
+          <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+            <g stroke="#F7F5F0" stroke-width="3" stroke-linecap="square">
+              <line x1="50" y1="20" x2="50" y2="100"/><rect x="42" y="35" width="16" height="50" fill="#E22A22"/>
+              <line x1="100" y1="35" x2="100" y2="105"/><rect x="92" y="50" width="16" height="40" fill="#E22A22"/>
+              <line x1="150" y1="50" x2="150" y2="100"/><rect x="142" y="60" width="16" height="30" fill="#1FA938"/>
+            </g>
+          </svg>
+        </div>
+        <div class="blog-card__body">
+          <div class="blog-card__meta"><span class="tag">Setup</span><span>6 min</span></div>
+          <h3>Pullback no FECH — checklist para a abertura do mini índice</h3>
+          <p>Um setup operacional, com gestão de risco e regra clara de invalidação, para usar logo na primeira hora do pregão.</p>
+        </div>
+      </article>
+      <article class="blog-card">
+        <div class="cover">
+          <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+            <g stroke="#F7F5F0" stroke-width="3" stroke-linecap="square">
+              <line x1="40" y1="40" x2="40" y2="95"/><rect x="32" y="50" width="16" height="35" fill="#1FA938"/>
+              <line x1="80" y1="25" x2="80" y2="105"/><rect x="72" y="35" width="16" height="50" fill="#1FA938"/>
+              <line x1="120" y1="15" x2="120" y2="90"/><rect x="112" y="25" width="16" height="45" fill="#1FA938"/>
+              <line x1="160" y1="10" x2="160" y2="80"/><rect x="152" y="20" width="16" height="40" fill="#1FA938"/>
+            </g>
+          </svg>
+        </div>
+        <div class="blog-card__body">
+          <div class="blog-card__meta"><span class="tag">Mentalidade</span><span>5 min</span></div>
+          <h3>Stop é despesa operacional. Faça as pazes com ele.</h3>
+          <p>Como tratar perdas como o custo de fazer negócio, e parar de movimentar o stop "só dessa vez".</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============== QUOTES ============== -->
+<section class="mkt-quotes">
+  <div class="mkt-quotes__inner">
+    <span class="eyebrow eyebrow--inv">Magos do Mercado</span>
+    <div class="mkt-quotes__grid">
+      <figure class="quote">
+        <blockquote>"Em uma sequência perdedora, instintivamente opero menor e às vezes dou um tempo. É um bom hábito começar tudo de novo."</blockquote>
+        <figcaption>— Brian Gelber</figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote>"Alguns dos traders mais notáveis e interessantes operam visando mais do que lucro. Eles, possivelmente, o fazem também por diversão."</blockquote>
+        <figcaption>— Ed Seykota</figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote>"Não personalize o mercado. Ele é totalmente impessoal e não se importa se você ganha dinheiro ou não."</blockquote>
+        <figcaption>— Bruce Kovner</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============== FOOTER ============== -->
+<footer class="mkt-footer">
+  <div class="mkt-footer__inner">
+    <div class="mkt-footer__brand">
+      <img src="assets/images/tp-logo-300x71-white.png" alt="Trading Plan" />
+      <p>Trading Plan Club produz, compila e disponibiliza cursos online, mentorias, aplicativos, e-books, folhas de cola, calendários, wallpapers e demais material educativo para traders sérios e aspirantes.</p>
+    </div>
+    <div class="mkt-footer__cols">
+      <div>
+        <h5>Cursos</h5>
+        <a href="#">Mapa do Trade</a>
+        <a href="#">Padrões de Candlestick</a>
+        <a href="#">Price Action</a>
+        <a href="#">Robôs para Trade</a>
+      </div>
+      <div>
+        <h5>Recursos</h5>
+        <a href="#">Calculadora R/R</a>
+        <a href="#">Calendário Econômico</a>
+        <a href="#">E-books</a>
+        <a href="#">Blog</a>
+      </div>
+      <div>
+        <h5>Comunidade</h5>
+        <a href="#">SST · Discord</a>
+        <a href="#">SST · Telegram</a>
+        <a href="#">OgroFlix</a>
+        <a href="#">Quem Somos</a>
+      </div>
+    </div>
+  </div>
+  <div class="mkt-footer__base">
+    <span>© 2026 Trading Plan Club — tradingplan.com.br</span>
+    <span class="mono">CNPJ 00.000.000/0000-00 · Brasília, DF</span>
+  </div>
+</footer>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => { if (window.lucide) lucide.createIcons(); });
+</script>
+</body>
+</html>

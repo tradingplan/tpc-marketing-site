@@ -1,0 +1,98 @@
+<!doctype html>
+<!-- @dsCard group="UI Kit — Lms" name="UI kit — LMS course player" subtitle="Sidebar + player + lesson body" viewport="1280x900" -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Trading Plan — Mapa do Trade · Aula 07 (UI kit)</title>
+<link rel="icon" href="../../assets/favicon.ico" />
+<link rel="stylesheet" href="lms.css" />
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" src="LmsHeaderDemo.jsx"></script>
+<script type="text/babel" src="Sidebar.jsx"></script>
+<script type="text/babel" src="Player.jsx"></script>
+
+<script type="text/babel">
+const COURSE = {
+  title: "Mapa do Trade · Análise técnica",
+  modules: [
+    { id: "m1", name: "Módulo 01 — Mercados", lessons: [
+      { id: "l1", num: "Aula 01", title: "Introdução ao Trading Plan", time: "06:12", state: "done" },
+      { id: "l2", num: "Aula 02", title: "Tipos de mercados", time: "09:48", state: "done" },
+      { id: "l3", num: "Aula 03", title: "Regulação de mercado", time: "08:21", state: "done" },
+      { id: "l4", num: "Aula 04", title: "Para que serve o Mercado Futuro", time: "10:02", state: "done" },
+    ]},
+    { id: "m2", name: "Módulo 02 — Microestrutura", lessons: [
+      { id: "l5", num: "Aula 05", title: "Microestrutura de mercado", time: "08:42", state: "done" },
+      { id: "l6", num: "Aula 06", title: "Por quê Mercado Futuro · DolFut", time: "11:20", state: "done" },
+      { id: "l7", num: "Aula 07", title: "Candlesticks, pernas e ciclos", time: "12:35", state: "playing" },
+      { id: "l8", num: "Aula 08", title: "Ativo ideal para daytrade", time: "07:53", state: "locked" },
+      { id: "l9", num: "Aula 09", title: "Por quê daytrade", time: "10:05", state: "locked" },
+    ]},
+    { id: "m3", name: "Módulo 03 — Setups & gestão", lessons: [
+      { id: "l10", num: "Aula 10", title: "Setup Inside Bar",          time: "09:14", state: "locked" },
+      { id: "l11", num: "Aula 11", title: "Setup 9.1 · 9.2",            time: "11:48", state: "locked" },
+      { id: "l12", num: "Aula 12", title: "Gestão de risco no day trade", time: "14:22", state: "locked" },
+    ]},
+  ],
+};
+
+function findLesson(id) {
+  for (const m of COURSE.modules)
+    for (const l of m.lessons)
+      if (l.id === id) return { ...l, mod: m.name };
+  return null;
+}
+function neighbor(id, dir) {
+  const all = COURSE.modules.flatMap(m => m.lessons.map(l => ({...l, mod: m.name})));
+  const i = all.findIndex(l => l.id === id);
+  return all[Math.max(0, Math.min(all.length - 1, i + dir))];
+}
+
+function App() {
+  const [currentId, setCurrentId] = React.useState("l7");
+  const lesson = { ...findLesson(currentId), author: "Equipe Trading Plan" };
+
+  // re-render lucide icons whenever the rendered tree changes
+  React.useEffect(() => { lucide.createIcons(); });
+
+  function pick(id) {
+    setCurrentId(id);
+    // mark previous as done, this one as playing in the data so UI updates feel real
+    let switched = false;
+    for (const m of COURSE.modules) {
+      for (const l of m.lessons) {
+        if (l.id === id) { l.state = "playing"; switched = true; }
+        else if (l.state === "playing") l.state = "done";
+        else if (switched && l.state === "done") {} // keep done
+        else if (l.state === "locked" && switched) {} // keep locked
+      }
+    }
+  }
+
+  return (
+    <div data-screen-label="01 LMS course player">
+      <LmsHeaderDemo courseTitle="Mapa do Trade · Aula 07"/>
+      <div className="lms-shell">
+        <LmsSidebar modules={COURSE.modules} current={currentId} onPick={pick}/>
+        <LmsPlayer
+          lesson={lesson}
+          onNext={() => pick(neighbor(currentId, +1).id)}
+          onPrev={() => pick(neighbor(currentId, -1).id)}
+        />
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>

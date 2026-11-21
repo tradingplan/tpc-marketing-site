@@ -1,0 +1,176 @@
+/* ============================================================
+   Trading Plan — Social-media post styles
+   ------------------------------------------------------------
+   Each post is a real-pixel artboard (e.g. 1080×1080 for IG sq).
+   The design canvas scales it down to fit.
+   ============================================================ */
+@import url("../../colors_and_type.css");
+
+* { box-sizing: border-box; }
+
+.post {
+  position: relative;
+  overflow: hidden;
+  font-family: "Open Sans", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+.post--ink   { background: var(--ink); color: var(--paper); }
+.post--paper { background: var(--paper-pure); }
+.post--bull  { background: var(--bull); color: var(--ink); }
+.post--bear  { background: var(--bear); color: var(--paper); }
+
+/* Safe-area inner column. Set padding via inline style per format. */
+.post__safe { position: relative; height: 100%; display: flex; flex-direction: column; }
+
+/* ------ Type ------ */
+.post__eyebrow {
+  font-family: "Open Sans", sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+.post__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.post__lead {
+  font-family: "Open Sans", sans-serif;
+  line-height: 1.45;
+  font-weight: 400;
+  margin: 0;
+}
+.post__mono {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+/* Inline highlight — used like "Para [trader sério.]" */
+.hl-bull { color: var(--bull); }
+.hl-bear { color: var(--bear); }
+.hl-tape { background: var(--tape); color: var(--ink); padding: 0 4px; box-decoration-break: clone; }
+
+/* ------ Corner logo ------ */
+.corner-mark {
+  display: flex; align-items: center; gap: 10px;
+  font-family: "Open Sans", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.corner-mark img { display: block; height: 28px; }
+.post--ink  .corner-mark { color: rgba(247,245,240,0.85); }
+.corner-mark__url {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 14px;
+  opacity: 0.6;
+}
+
+/* ------ Pill / badge ------ */
+.post__pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-weight: 700; font-size: 14px;
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+.post__pill--solid {
+  background: var(--ink); color: var(--paper); border-color: var(--ink);
+}
+.post__pill--tape {
+  background: var(--tape); color: var(--ink); border-color: var(--ink);
+}
+.post__pill--bull {
+  background: var(--bull); color: var(--ink); border-color: var(--ink);
+}
+
+/* ------ Candle ribbon (decorative chart strip at bottom/top) ------ */
+.candle-strip { display: block; width: 100%; }
+
+/* ------ Ticker tape ------ */
+.ticker-bar {
+  background: var(--ink); color: var(--paper);
+  border-top: 2px solid var(--ink);
+  display: flex; gap: 28px;
+  padding: 10px 24px;
+  font-family: var(--font-mono); font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  overflow: hidden; white-space: nowrap;
+}
+.ticker-bar__item { display: inline-flex; align-items: baseline; gap: 8px; }
+.ticker-bar .bull { color: #4FE066; }
+.ticker-bar .bear { color: #FF6359; }
+
+/* ------ Stat tile ------ */
+.stat-tile { display: flex; flex-direction: column; }
+.stat-tile__n {
+  font-family: var(--font-display); font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.stat-tile__l {
+  font-family: "Open Sans", sans-serif; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  opacity: 0.7;
+}
+
+/* ------ Big "play" button (YouTube affordance) ------ */
+.play-blob {
+  display: flex; align-items: center; justify-content: center;
+  width: 110px; height: 110px;
+  border-radius: 50%;
+  background: var(--bull); color: var(--ink);
+  border: 5px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+  flex: none;
+}
+.play-blob svg { width: 56px; height: 56px; fill: var(--ink); }
+
+/* ------ Generic chart art container ------ */
+.chart-art { width: 100%; height: auto; display: block; }
+
+/* ------ Carousel arrow / index ------ */
+.carousel-step {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.06em;
+}
+
+/* ------ Reading-room dividers ------ */
+.rule-ink   { height: 4px; background: var(--ink); width: 100%; }
+.rule-paper { height: 4px; background: var(--paper); width: 100%; }
+.rule-bull  { height: 4px; background: var(--bull); width: 100%; }
+
+/* ------ Big quote ------ */
+.quote-glyph {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: 220px; line-height: 0.6;
+  color: var(--bull);
+  display: block;
+}
+
+/* ------ Two-column meta row ------ */
+.meta-row {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px;
+}
+
+/* ------ Face placeholder (avatar / portrait) ------ */
+.face-placeholder {
+  border-radius: 50%;
+  background: var(--graphite-4);
+  border: 4px solid var(--ink);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-weight: 700;
+  color: var(--ink);
+}
+.face-placeholder--inv {
+  background: var(--ink); color: var(--bull);
+  border-color: var(--paper);
+}

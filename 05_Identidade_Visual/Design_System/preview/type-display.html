@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- @dsCard group="Type" name="Type — Display wordmark" subtitle="Montserrat Black Italic — closest match to logo" viewport="700x220" -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Type — Display wordmark</title>
+<link rel="stylesheet" href="_card.css" />
+<style>
+  body { padding: 28px 32px; background: var(--paper); display: flex; flex-direction: column; gap: 8px; height: 100vh; box-sizing: border-box; justify-content: center; }
+  .specimen {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 84px;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .specimen .bull { color: var(--ink); }
+  .meta {
+    display: flex;
+    gap: 14px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--graphite-2);
+  }
+  .meta span:not(:last-child)::after { content: "·"; margin-left: 14px; color: var(--graphite-3); }
+</style>
+</head>
+<body>
+  <div class="specimen">Trading <span class="bull">Plan</span></div>
+  <div class="meta">
+    <span>ITC Eras Std · Bold 700</span>
+    <span>display + wordmark</span>
+    <span>self-hosted woff2 · 6 pesos</span>
+  </div>
+</body>
+</html>

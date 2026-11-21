@@ -1,0 +1,708 @@
+<!doctype html>
+<!-- @dsCard group="Brand" name="Trading Plan — WordPress Theme" subtitle="Launchpad — 3 variations preview + custom theme download + ready-theme recs" -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Trading Plan — Tema WordPress</title>
+<link rel="icon" href="assets/images/perfil-social.png" />
+<link rel="stylesheet" href="assets/css/marketing.css" />
+<link rel="stylesheet" href="assets/css/home-variations.css" />
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<style>
+    /* Page chrome */
+    body { background: var(--paper); }
+    .lp-shell { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+
+    /* ============ Top hero ============ */
+    .lp-top {
+        background: var(--ink); color: var(--paper);
+        border-bottom: 1px solid var(--ink);
+        padding: 80px 0 64px;
+        position: relative; overflow: hidden;
+    }
+    .lp-top .lp-shell { display: grid; grid-template-columns: 1.4fr 1fr; gap: 64px; align-items: center; }
+    .lp-top__brand { display: inline-flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+    .lp-top__brand img { height: 34px; display: block; }
+    .lp-top__brand .pill {
+        font-family: var(--font-mono); font-size: 11px;
+        padding: 4px 10px; border-radius: 4px;
+        background: rgba(247,245,240,0.08); color: rgba(247,245,240,0.7);
+        border: 1px solid rgba(247,245,240,0.18);
+    }
+    .lp-top h1 {
+        font-family: var(--font-display); font-weight: 700;
+        font-size: clamp(40px, 5.4vw, 76px);
+        line-height: 0.96; letter-spacing: -0.025em;
+        margin: 0 0 20px;
+    }
+    .lp-top h1 em { font-style: normal; color: var(--bull); }
+    .lp-top p {
+        font-family: var(--font-sans); font-size: 17px; line-height: 1.55;
+        color: rgba(247,245,240,0.72); max-width: 540px; margin: 0 0 32px;
+    }
+    .lp-top__ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+    .lp-top__chart svg { width: 100%; height: auto; max-height: 380px; }
+
+    /* ============ Section frame ============ */
+    .lp-section { padding: 96px 0; }
+    .lp-section--paper { background: var(--paper-pure); border-top: 1px solid var(--graphite-4); border-bottom: 1px solid var(--graphite-4); }
+    .lp-section--ink { background: var(--ink); color: var(--paper); }
+    .lp-section__head {
+        display: flex; align-items: end; justify-content: space-between;
+        gap: 32px; margin-bottom: 32px; flex-wrap: wrap;
+    }
+    .lp-section__head .l { max-width: 720px; }
+    .lp-section__head h2 {
+        font-family: var(--font-display); font-weight: 700;
+        font-size: clamp(32px, 4.2vw, 56px); line-height: 1; letter-spacing: -0.025em;
+        margin: 8px 0 0;
+    }
+    .lp-section__head p {
+        font-family: var(--font-sans); font-size: 16px; line-height: 1.55;
+        color: var(--graphite-1); margin: 12px 0 0;
+    }
+    .lp-section--ink .lp-section__head p { color: rgba(247,245,240,0.72); }
+
+    /* ============ Variations switcher ============ */
+    .lp-variations__tabs {
+        display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap;
+    }
+    .lp-variations__tab {
+        font-family: var(--font-sans); font-size: 13px; font-weight: 700;
+        padding: 12px 18px; border: 1px solid var(--ink); border-radius: 6px;
+        background-color: var(--paper-pure); color: var(--ink);
+        box-shadow: 2px 2px 0 var(--ink); cursor: pointer;
+        display: inline-flex; align-items: center; gap: 10px;
+        transition: transform var(--dur-fast) var(--ease-tick),
+                    box-shadow var(--dur-fast) var(--ease-tick),
+                    background-color var(--dur-fast) var(--ease-tick),
+                    color var(--dur-fast) var(--ease-tick);
+    }
+    .lp-variations__tab .k {
+        font-family: var(--font-display); font-weight: 700; font-size: 22px; line-height: 1; letter-spacing: -0.02em;
+    }
+    .lp-variations__tab .l { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.1; }
+    .lp-variations__tab .l small { font-size: 11px; font-weight: 600; color: var(--graphite-2); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 2px; }
+    .lp-variations__tab:hover:not(.is-active) { background-color: var(--graphite-5); }
+    .lp-variations__tab.is-active {
+        background-color: var(--ink); color: var(--paper);
+        box-shadow: 2px 2px 0 var(--bull);
+    }
+    .lp-variations__tab.is-active .l small { color: rgba(247,245,240,0.65); }
+
+    .lp-variations__frame-wrap {
+        position: relative;
+        border: 1px solid var(--ink); border-radius: 12px;
+        background: var(--ink);
+        box-shadow: 8px 8px 0 var(--ink);
+        overflow: hidden;
+    }
+    .lp-variations__bar {
+        display: flex; align-items: center; gap: 10px;
+        padding: 12px 16px; background: #0a0a0a;
+        border-bottom: 1px solid var(--graphite-1);
+    }
+    .lp-variations__bar .dots { display: inline-flex; gap: 6px; }
+    .lp-variations__bar .dots span { width: 10px; height: 10px; border-radius: 50%; background: var(--graphite-2); }
+    .lp-variations__bar .dots span:first-child { background: #FF6359; }
+    .lp-variations__bar .dots span:nth-child(2) { background: #FFD84D; }
+    .lp-variations__bar .dots span:last-child { background: #4FE066; }
+    .lp-variations__bar .url {
+        flex: 1;
+        font-family: var(--font-mono); font-size: 11px; color: rgba(247,245,240,0.6);
+        background: rgba(247,245,240,0.06);
+        padding: 5px 12px; border-radius: 4px;
+        text-align: center;
+    }
+    .lp-variations__bar .open-tab {
+        font-family: var(--font-sans); font-size: 11px; font-weight: 700;
+        text-transform: uppercase; letter-spacing: 0.1em;
+        color: rgba(247,245,240,0.7);
+        text-decoration: none; padding: 5px 10px;
+        border: 1px solid var(--graphite-1); border-radius: 4px;
+        display: inline-flex; gap: 6px; align-items: center;
+    }
+    .lp-variations__bar .open-tab:hover { color: var(--paper); border-color: var(--paper); }
+    .lp-variations__frame {
+        width: 100%; height: 720px;
+        border: 0; display: block; background: var(--paper);
+    }
+
+    .lp-variations__desc {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+        margin-top: 28px;
+    }
+    .lp-variations__card {
+        padding: 22px 22px 24px;
+        border: 1px solid var(--ink); border-radius: 6px;
+        background: var(--paper-pure);
+        font-family: var(--font-sans);
+    }
+    .lp-variations__card .k {
+        font-family: var(--font-display); font-weight: 700;
+        font-size: 28px; line-height: 1; letter-spacing: -0.02em;
+        color: var(--ink); margin: 0 0 4px;
+    }
+    .lp-variations__card .k em {
+        font-style: normal; color: var(--bull);
+        font-size: 14px; vertical-align: 0.4em; margin-left: 4px;
+        font-family: var(--font-mono); letter-spacing: 0.05em;
+    }
+    .lp-variations__card h4 {
+        font-family: var(--font-display); font-weight: 700;
+        font-size: 18px; margin: 0 0 8px; color: var(--ink); letter-spacing: -0.01em;
+    }
+    .lp-variations__card p {
+        font-size: 13px; line-height: 1.55; color: var(--graphite-1); margin: 0 0 12px;
+    }
+    .lp-variations__card ul { list-style: none; padding: 0; margin: 0; }
+    .lp-variations__card li {
+        font-size: 12px; font-family: var(--font-mono); color: var(--graphite-2);
+        padding: 4px 0; display: flex; gap: 8px; align-items: baseline;
+    }
+    .lp-variations__card li::before { content: "▮"; color: var(--bull); font-size: 10px; }
+    .lp-variations__card.is-active { background: var(--ink); color: var(--paper); }
+    .lp-variations__card.is-active .k,
+    .lp-variations__card.is-active h4 { color: var(--paper); }
+    .lp-variations__card.is-active p { color: rgba(247,245,240,0.75); }
+    .lp-variations__card.is-active li { color: rgba(247,245,240,0.75); }
+    .lp-variations__card.is-active li::before { color: var(--bull); }
+
+    /* ============ Download card ============ */
+    .lp-download {
+        display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px;
+        align-items: start;
+    }
+    .lp-download__card {
+        border: 1px solid var(--paper); border-radius: 12px;
+        background: rgba(247,245,240,0.04);
+        padding: 36px 36px 32px;
+        box-shadow: 6px 6px 0 var(--bull);
+        position: relative;
+    }
+    .lp-download__card .ribbon {
+        position: absolute; top: -10px; left: 24px;
+        background: var(--bull); color: var(--ink);
+        font-family: var(--font-sans); font-size: 10px; font-weight: 700;
+        text-transform: uppercase; letter-spacing: 0.14em;
+        padding: 5px 10px; border-radius: 3px;
+    }
+    .lp-download__card h3 {
+        font-family: var(--font-display); font-weight: 700;
+        font-size: 36px; line-height: 1; letter-spacing: -0.02em;
+        margin: 6px 0 8px; color: var(--paper);
+    }
+    .lp-download__card .filename {
+        font-family: var(--font-mono); font-size: 12px;
+        color: rgba(247,245,240,0.65); margin-bottom: 24px;
+        display: inline-flex; gap: 8px; align-items: center;
+    }
+    .lp-download__card .filename .size { color: var(--bull); }
+    .lp-download__card .specs {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px;
+        margin: 20px 0 24px;
+        padding: 20px 0;
+        border-top: 1px solid var(--graphite-1);
+        border-bottom: 1px solid var(--graphite-1);
+        font-family: var(--font-sans);
+    }
+    .lp-download__card .spec span { display: block; }
+    .lp-download__card .spec .k { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(247,245,240,0.55); margin-bottom: 2px; }
+    .lp-download__card .spec .v { font-size: 14px; font-weight: 600; color: var(--paper); }
+    .lp-download__card .cta-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .lp-download__card .btn--primary { background: var(--paper); color: var(--ink); border-color: var(--paper); box-shadow: 2px 2px 0 var(--bull); }
+    .lp-download__card .btn--primary:hover { background: var(--graphite-4); }
+
+    .lp-download__steps { color: rgba(247,245,240,0.88); }
+    .lp-download__steps h4 {
+        font-family: var(--font-display); font-weight: 700;
+        font-size: 22px; line-height: 1.1; color: var(--paper);
+        margin: 0 0 18px; letter-spacing: -0.01em;
+    }
+    .lp-download__steps ol { list-style: none; padding: 0; margin: 0; counter-reset: step; }
+    .lp-download__steps li {
+        counter-increment: step;
+        font-family: var(--font-sans); font-size: 14px; line-height: 1.55;
+        padding: 12px 0 12px 38px; position: relative;
+        border-bottom: 1px solid var(--graphite-1);
+        color: rgba(247,245,240,0.78);
+    }
+    .lp-download__steps li:last-child { border-bottom: 0; }
+    .lp-download__steps li::before {
+        content: counter(step, decimal-leading-zero);
+        position: absolute; left: 0; top: 12px;
+        font-family: var(--font-mono); font-weight: 700; font-size: 12px;
+        color: var(--bull);
+    }
+    .lp-download__steps li strong { color: var(--paper); font-weight: 700; }
+    .lp-download__steps code {
+        font-family: var(--font-mono); font-size: 12px;
+        background: rgba(247,245,240,0.08); padding: 2px 6px; border-radius: 3px;
+        color: var(--paper);
+    }
+
+    /* ============ Ready-theme recs ============ */
+    .lp-recs__grid {
+        display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
+        margin-top: 24px;
+    }
+    .lp-rec {
+        border: 1px solid var(--ink); border-radius: 6px;
+        background: var(--paper-pure); padding: 28px;
+        display: grid; grid-template-columns: 80px 1fr; gap: 20px;
+        align-items: start;
+        box-shadow: 2px 2px 0 var(--ink);
+        transition: transform var(--dur-fast) var(--ease-tick),
+                    box-shadow var(--dur-fast) var(--ease-tick);
+    }
+    .lp-rec:hover { transform: translate(-1px,-1px); box-shadow: 3px 3px 0 var(--ink); }
+    .lp-rec__icon {
+        width: 80px; height: 80px;
+        border: 1px solid var(--ink); border-radius: 6px;
+        background: var(--ink); color: var(--paper);
+        display: flex; align-items: center; justify-content: center;
+        font-family: var(--font-display); font-weight: 700;
+        font-size: 32px; line-height: 1; letter-spacing: -0.02em;
+    }
+    .lp-rec__body h3 {
+        font-family: var(--font-display); font-weight: 700;
+        font-size: 22px; line-height: 1.1; margin: 0 0 4px; letter-spacing: -0.01em;
+    }
+    .lp-rec__sub {
+        font-family: var(--font-mono); font-size: 11px; color: var(--graphite-2);
+        margin-bottom: 8px;
+        display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+    }
+    .lp-rec__sub .price { color: var(--bull-deep); font-weight: 700; }
+    .lp-rec__sub .free { color: var(--graphite-2); }
+    .lp-rec__body p {
+        font-family: var(--font-sans); font-size: 14px; line-height: 1.55;
+        color: var(--graphite-1); margin: 0 0 14px;
+    }
+    .lp-rec__match {
+        display: flex; gap: 8px; align-items: center;
+        margin-bottom: 12px;
+        font-family: var(--font-mono); font-size: 11px; color: var(--graphite-2);
+    }
+    .lp-rec__match .bar {
+        flex: 1; height: 6px; background: var(--graphite-5);
+        border-radius: 3px; overflow: hidden; max-width: 200px;
+    }
+    .lp-rec__match .bar i {
+        display: block; height: 100%; background: var(--bull); border-radius: 3px;
+    }
+    .lp-rec__cta { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    /* ============ Footer ============ */
+    .lp-footer {
+        background: var(--ink); color: rgba(247,245,240,0.6);
+        padding: 40px 0; font-family: var(--font-sans); font-size: 13px;
+        border-top: 1px solid var(--graphite-1);
+    }
+    .lp-footer .lp-shell { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .lp-footer img { height: 22px; display: block; }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+        .lp-top .lp-shell { grid-template-columns: 1fr; gap: 40px; }
+        .lp-top__chart { display: none; }
+        .lp-variations__desc { grid-template-columns: 1fr; }
+        .lp-download { grid-template-columns: 1fr; gap: 32px; }
+        .lp-recs__grid { grid-template-columns: 1fr; }
+        .lp-variations__frame { height: 600px; }
+    }
+</style>
+</head>
+<body>
+
+<!-- ============ TOP HERO ============ -->
+<section class="lp-top">
+    <div class="lp-shell">
+        <div>
+            <div class="lp-top__brand">
+                <img src="assets/images/tp-logo-300x71-white.png" alt="Trading Plan" />
+                <span class="pill">tema WordPress · v1.0</span>
+            </div>
+            <h1>O Trading Plan,<br/>agora como <em>tema WordPress.</em></h1>
+            <p>
+                Pacote completo: tema clássico em PHP, três variações de home pra
+                escolher no Customizer, fontes e cores da marca já registradas no Gutenberg,
+                compatibilidade com Elementor e suporte pra conviver com o WPLMS dos cursos.
+                Mais embaixo, três temas prontos da loja oficial que chegam perto — caso você
+                prefira esse caminho.
+            </p>
+            <div class="lp-top__ctas">
+                <a href="#download" class="btn btn--primary btn--lg">
+                    <i data-lucide="download" style="width:18px;height:18px"></i>
+                    Baixar o tema (.zip)
+                </a>
+                <a href="#variations" class="btn btn--ghost-inv btn--lg">
+                    <i data-lucide="eye" style="width:18px;height:18px"></i>
+                    Ver as três home
+                </a>
+                <a href="#recs" class="btn btn--ghost-inv btn--lg">
+                    <i data-lucide="layout-grid" style="width:18px;height:18px"></i>
+                    Temas prontos
+                </a>
+            </div>
+        </div>
+        <div class="lp-top__chart" aria-hidden="true">
+            <svg viewBox="0 0 480 320" xmlns="http://www.w3.org/2000/svg">
+                <g stroke="rgba(247,245,240,0.18)" stroke-width="1" stroke-dasharray="2 4">
+                    <line x1="0" y1="80" x2="480" y2="80"/>
+                    <line x1="0" y1="160" x2="480" y2="160"/>
+                    <line x1="0" y1="240" x2="480" y2="240"/>
+                </g>
+                <g stroke="#F7F5F0" stroke-width="2" stroke-linecap="square">
+                    <line x1="40" y1="60" x2="40" y2="260"/><rect x="28" y="110" width="24" height="120" fill="#1FA938"/>
+                    <line x1="92" y1="40" x2="92" y2="280"/><rect x="80" y="90" width="24" height="150" fill="#E22A22"/>
+                    <line x1="144" y1="90" x2="144" y2="240"/><rect x="132" y="130" width="24" height="80" fill="#1FA938"/>
+                    <line x1="196" y1="70" x2="196" y2="220"/><rect x="184" y="140" width="24" height="40" fill="#E22A22"/>
+                    <line x1="248" y1="50" x2="248" y2="260"/><rect x="236" y="70" width="24" height="150" fill="#1FA938"/>
+                    <line x1="300" y1="80" x2="300" y2="200"/><rect x="288" y="100" width="24" height="70" fill="#E22A22"/>
+                    <line x1="352" y1="30" x2="352" y2="190"/><rect x="340" y="50" width="24" height="110" fill="#1FA938"/>
+                    <line x1="404" y1="14" x2="404" y2="150"/><rect x="392" y="30" width="24" height="90" fill="#1FA938"/>
+                    <line x1="456" y1="28" x2="456" y2="130"/><rect x="444" y="44" width="24" height="50" fill="#E22A22"/>
+                </g>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<!-- ============ VARIATIONS ============ -->
+<section id="variations" class="lp-section">
+    <div class="lp-shell">
+        <div class="lp-section__head">
+            <div class="l">
+                <span class="eyebrow">Custom · Home</span>
+                <h2>Três variações pra escolher.</h2>
+                <p>A mesma marca, três caras. Clique nas abas pra trocar o preview. O tema vem com as três embutidas — você troca pela <strong>Aparência → Personalizar → Trading Plan</strong> sem mexer em código.</p>
+            </div>
+            <div class="mono" style="font-size: 12px; color: var(--graphite-2);">
+                <div>VARIAÇÃO ATIVA: <span id="v-active-label" style="color: var(--ink); font-weight: 700;">A · Chalkboard</span></div>
+                <div>ARQUIVO PHP: <span style="color: var(--ink);">/template-parts/home/hero-<span id="v-active-key">a</span>.php</span></div>
+            </div>
+        </div>
+
+        <div class="lp-variations__tabs" role="tablist">
+            <button class="lp-variations__tab is-active" data-variant="a" role="tab">
+                <span class="k">A</span>
+                <span class="l">Chalkboard<small>Hero escuro · gráfico</small></span>
+            </button>
+            <button class="lp-variations__tab" data-variant="b" role="tab">
+                <span class="k">B</span>
+                <span class="l">Editorial<small>Papel creme · italic grande</small></span>
+            </button>
+            <button class="lp-variations__tab" data-variant="c" role="tab">
+                <span class="k">C</span>
+                <span class="l">Curriculum<small>Split · módulos numerados</small></span>
+            </button>
+        </div>
+
+        <div class="lp-variations__frame-wrap">
+            <div class="lp-variations__bar">
+                <span class="dots"><span></span><span></span><span></span></span>
+                <span class="url" id="v-url">tradingplan.com.br/  ·  variação A — chalkboard</span>
+                <a class="open-tab" id="v-open" href="Home - Variation A - Chalkboard.html" target="_blank" rel="noopener">
+                    <i data-lucide="external-link" style="width:12px;height:12px"></i>
+                    Abrir em nova aba
+                </a>
+            </div>
+            <iframe id="v-frame" class="lp-variations__frame" src="Home - Variation A - Chalkboard.html" title="Trading Plan — Variação A"></iframe>
+        </div>
+
+        <div class="lp-variations__desc">
+            <article class="lp-variations__card is-active" data-variant="a">
+                <div class="k">A <em>chalkboard</em></div>
+                <h4>Hero escuro com gráfico de candles</h4>
+                <p>A versão canônica — espelha o look que o Trading Plan já carrega. Identidade instantaneamente reconhecível, com o gráfico de candlesticks ao lado do título.</p>
+                <ul>
+                    <li>Ticker scrollante no header</li>
+                    <li>Catálogo de 6 cursos</li>
+                    <li>Lista de e-books · ferramentas · blog · quotes</li>
+                </ul>
+            </article>
+            <article class="lp-variations__card" data-variant="b">
+                <div class="k">B <em>editorial</em></div>
+                <h4>Papel creme, italic enorme, vibe de livro</h4>
+                <p>Mais "veículo de imprensa séria" do que "broker terminal". Foca em peso tipográfico e um manifesto-band pra capturar a voz da marca.</p>
+                <ul>
+                    <li>Manifesto pull-quote em destaque</li>
+                    <li>Curso destaque (card 1:1 dominante)</li>
+                    <li>Grid editorial de blog · ferramentas em lista</li>
+                </ul>
+            </article>
+            <article class="lp-variations__card" data-variant="c">
+                <div class="k">C <em>curriculum</em></div>
+                <h4>Split-screen com módulos numerados</h4>
+                <p>Pra vender curso e mentoria diretamente da home. Carrega um card-curso no hero e dá protagonismo pro currículo do Mapa do Trade e pra OgroFlix.</p>
+                <ul>
+                    <li>Hero split: pitch + card de compra</li>
+                    <li>Band escura "OgroFlix · ao vivo"</li>
+                    <li>12 módulos numerados · depoimentos com P&amp;L</li>
+                </ul>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- ============ DOWNLOAD ============ -->
+<section id="download" class="lp-section lp-section--ink">
+    <div class="lp-shell">
+        <div class="lp-section__head">
+            <div class="l">
+                <span class="eyebrow eyebrow--inv">Custom · Download</span>
+                <h2>Tema pronto pra subir.</h2>
+                <p>Pacote completo, sem dependência de plugins pagos. Comprime em .zip, sobe pelo painel do WordPress e ativa — leva uns dois minutos.</p>
+            </div>
+        </div>
+
+        <div class="lp-download">
+            <div class="lp-download__card">
+                <span class="ribbon">Tema customizado</span>
+                <h3>Trading Plan</h3>
+                <div class="filename">
+                    <i data-lucide="package" style="width:14px;height:14px"></i>
+                    <span>tradingplan/</span>
+                    <span class="size">· ~ 320 KB descomprimido</span>
+                </div>
+
+                <div class="specs">
+                    <div class="spec"><span class="k">Tipo</span><span class="v">Clássico (PHP)</span></div>
+                    <div class="spec"><span class="k">Versão</span><span class="v">1.0.0</span></div>
+                    <div class="spec"><span class="k">WP</span><span class="v">6.x</span></div>
+                    <div class="spec"><span class="k">PHP</span><span class="v">7.4+</span></div>
+                    <div class="spec"><span class="k">Builder</span><span class="v">Elementor (free / Pro)</span></div>
+                    <div class="spec"><span class="k">Licença</span><span class="v">GPL v2</span></div>
+                </div>
+
+                <div class="cta-row">
+                    <button id="lp-download-btn" class="btn btn--primary btn--lg" type="button">
+                        <i data-lucide="download" style="width:18px;height:18px"></i>
+                        Baixar pasta do tema
+                    </button>
+                    <span style="font-family: var(--font-mono); font-size: 11px; color: rgba(247,245,240,0.6); display: inline-flex; align-items: center; gap: 6px;">
+                        <i data-lucide="info" style="width:12px;height:12px"></i>
+                        baixa a pasta `tradingplan/` num zip
+                    </span>
+                </div>
+            </div>
+
+            <div class="lp-download__steps">
+                <h4>Instalação em 5 passos</h4>
+                <ol>
+                    <li>Clique em <strong>Baixar pasta do tema</strong> aqui ao lado. Você recebe um <code>tradingplan.zip</code>.</li>
+                    <li>No WP admin, vá em <strong>Aparência → Temas → Adicionar novo tema → Enviar tema</strong>. Selecione o <code>.zip</code> → <strong>Instalar agora</strong>.</li>
+                    <li>Clique em <strong>Ativar</strong>. A home já aparece com a Variação A (chalkboard).</li>
+                    <li>Vá em <strong>Aparência → Personalizar → Trading Plan</strong> e (a) escolha A, B ou C; (b) edite textos do hero; (c) liga/desliga o ticker; (d) ajuste o rodapé.</li>
+                    <li>Em <strong>Aparência → Menus</strong>, crie e atribua os menus: <em>Menu principal (header)</em>, <em>Rodapé — Cursos</em>, <em>Rodapé — Recursos</em>, <em>Rodapé — Comunidade</em>. Sem menus, o tema usa fallbacks razoáveis.</li>
+                </ol>
+                <p style="margin-top: 20px; font-size: 13px; color: rgba(247,245,240,0.55); line-height: 1.55;">
+                    <strong style="color: rgba(247,245,240,0.8);">Sobre o WPLMS:</strong> recomendo instalar este tema em um WordPress separado (subdomínio
+                    <code style="font-family: var(--font-mono); background: rgba(247,245,240,0.08); padding: 1px 5px; border-radius: 3px; color: rgba(247,245,240,0.85);">marketing.tradingplan.com.br</code>)
+                    e manter o WPLMS no painel atual. Reduz conflito de templates, faz upgrade ficar tranquilo e segrega cache. Detalhes no <code style="font-family: var(--font-mono); background: rgba(247,245,240,0.08); padding: 1px 5px; border-radius: 3px; color: rgba(247,245,240,0.85);">README.md</code> dentro do zip.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ READY-THEME RECOMMENDATIONS ============ -->
+<section id="recs" class="lp-section lp-section--paper">
+    <div class="lp-shell">
+        <div class="lp-section__head">
+            <div class="l">
+                <span class="eyebrow">Caminho B · Tema pronto + child theme</span>
+                <h2>Ou: use um tema da loja oficial.</h2>
+                <p>Se preferir não manter um tema próprio, esses quatro temas WordPress chegam perto da estética do Trading Plan e dão pra trazer pro design da marca via child theme. Listados do mais próximo ao mais customizável.</p>
+            </div>
+        </div>
+
+        <div class="lp-recs__grid">
+            <!-- 1 -->
+            <article class="lp-rec">
+                <div class="lp-rec__icon">As</div>
+                <div class="lp-rec__body">
+                    <h3>Astra</h3>
+                    <div class="lp-rec__sub">
+                        <span class="free">Grátis · Pro disponível</span>
+                        <span>·</span><span>1M+ instalações</span>
+                        <span>·</span><span>Elementor: nativo</span>
+                    </div>
+                    <p>O mais flexível do mercado. Leve, performático, totalmente compatível com Elementor e com a maior biblioteca de starter templates. Estrutura limpa pro nosso CSS de marca dropar por cima.</p>
+                    <div class="lp-rec__match">
+                        <span>Proximidade visual:</span>
+                        <span class="bar"><i style="width: 68%"></i></span>
+                        <span style="color: var(--ink); font-weight: 700;">68%</span>
+                    </div>
+                    <div class="lp-rec__cta">
+                        <a href="https://wpastra.com" target="_blank" rel="noopener" class="btn btn--sm">
+                            <i data-lucide="external-link" style="width:12px;height:12px"></i>
+                            Site oficial
+                        </a>
+                        <a href="https://wordpress.org/themes/astra/" target="_blank" rel="noopener" class="btn btn--sm">
+                            <i data-lucide="download" style="width:12px;height:12px"></i>
+                            WP.org
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 2 -->
+            <article class="lp-rec">
+                <div class="lp-rec__icon">Bl</div>
+                <div class="lp-rec__body">
+                    <h3>Blocksy</h3>
+                    <div class="lp-rec__sub">
+                        <span class="free">Grátis · Pro disponível</span>
+                        <span>·</span><span>200k+ instalações</span>
+                        <span>·</span><span>Header builder</span>
+                    </div>
+                    <p>Header builder visual nativo, ótimo pra reproduzir o ticker + nav do Trading Plan sem código. WooCommerce integrado, dark mode fácil. O mais moderno desta lista.</p>
+                    <div class="lp-rec__match">
+                        <span>Proximidade visual:</span>
+                        <span class="bar"><i style="width: 72%"></i></span>
+                        <span style="color: var(--ink); font-weight: 700;">72%</span>
+                    </div>
+                    <div class="lp-rec__cta">
+                        <a href="https://creativethemes.com/blocksy/" target="_blank" rel="noopener" class="btn btn--sm">
+                            <i data-lucide="external-link" style="width:12px;height:12px"></i>
+                            Site oficial
+                        </a>
+                        <a href="https://wordpress.org/themes/blocksy/" target="_blank" rel="noopener" class="btn btn--sm">
+                            <i data-lucide="download" style="width:12px;height:12px"></i>
+                            WP.org
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 3 -->
+            <article class="lp-rec">
+                <div class="lp-rec__icon">Ge</div>
+                <div class="lp-rec__body">
+                    <h3>GeneratePress</h3>
+                    <div class="lp-rec__sub">
+                        <span class="free">Grátis · Premium $59/ano</span>
+                        <span>·</span><span>500k+ instalações</span>
+                        <span>·</span><span>15 KB CSS</span>
+                    </div>
+                    <p>O mais leve da categoria — 15 KB de CSS, perfeito pra Lighthouse. Estética sóbria já alinhada com a "sem hype" do Trading Plan. Curva de customização mais técnica que Astra/Blocksy.</p>
+                    <div class="lp-rec__match">
+                        <span>Proximidade visual:</span>
+                        <span class="bar"><i style="width: 64%"></i></span>
+                        <span style="color: var(--ink); font-weight: 700;">64%</span>
+                    </div>
+                    <div class="lp-rec__cta">
+                        <a href="https://generatepress.com" target="_blank" rel="noopener" class="btn btn--sm">
+                            <i data-lucide="external-link" style="width:12px;height:12px"></i>
+                            Site oficial
+                        </a>
+                        <a href="https://wordpress.org/themes/generatepress/" target="_blank" rel="noopener" class="btn btn--sm">
+                            <i data-lucide="download" style="width:12px;height:12px"></i>
+                            WP.org
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 4 -->
+            <article class="lp-rec">
+                <div class="lp-rec__icon">Ka</div>
+                <div class="lp-rec__body">
+                    <h3>Kadence</h3>
+                    <div class="lp-rec__sub">
+                        <span class="free">Grátis · Pro disponível</span>
+                        <span>·</span><span>500k+ instalações</span>
+                        <span>·</span><span>Kadence Blocks</span>
+                    </div>
+                    <p>Pacote forte se você quiser ir 100% em blocos do Gutenberg (sem Elementor). Vem com um sistema próprio de blocos avançados e starter templates limpos.</p>
+                    <div class="lp-rec__match">
+                        <span>Proximidade visual:</span>
+                        <span class="bar"><i style="width: 58%"></i></span>
+                        <span style="color: var(--ink); font-weight: 700;">58%</span>
+                    </div>
+                    <div class="lp-rec__cta">
+                        <a href="https://kadencewp.com" target="_blank" rel="noopener" class="btn btn--sm">
+                            <i data-lucide="external-link" style="width:12px;height:12px"></i>
+                            Site oficial
+                        </a>
+                        <a href="https://wordpress.org/themes/kadence/" target="_blank" rel="noopener" class="btn btn--sm">
+                            <i data-lucide="download" style="width:12px;height:12px"></i>
+                            WP.org
+                        </a>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <div style="margin-top: 32px; padding: 24px 28px; background: var(--paper); border: 1px solid var(--ink); border-radius: 6px; box-shadow: 2px 2px 0 var(--ink); display: grid; grid-template-columns: 32px 1fr; gap: 16px; align-items: start;">
+            <i data-lucide="info" style="width: 22px; height: 22px; color: var(--ink); margin-top: 2px;"></i>
+            <div>
+                <strong style="font-family: var(--font-display); font-size: 16px; color: var(--ink);">Nenhum tema da WP.org já vem "Trading Plan na cara".</strong>
+                <p style="font-family: var(--font-sans); font-size: 14px; line-height: 1.55; color: var(--graphite-1); margin: 6px 0 0;">
+                    A combinação ITC Eras italic + verde/vermelho de candle + estética ledger/broker é distintiva o bastante pra que qualquer tema de prateleira ainda precise de <strong>~30–40 % de trabalho</strong> em child theme ou Customizer. Por isso o caminho A (tema custom) costuma sair mais limpo e barato no médio prazo do que comprar Astra Pro + Elementor Pro + horas de customização.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="lp-footer">
+    <div class="lp-shell">
+        <img src="assets/images/tp-logo-300x71-white.png" alt="Trading Plan" />
+        <span>© <span id="lp-year">2026</span> Trading Plan Club · tema WordPress v1.0</span>
+        <span class="mono" style="color: rgba(247,245,240,0.45); font-size: 11px;">Pra trader sério. Pra quem quer ficar entre os 10%.</span>
+    </div>
+</footer>
+
+<script>
+    /* ----- Lucide icons ----- */
+    document.addEventListener('DOMContentLoaded', () => {
+        if (window.lucide) lucide.createIcons();
+        document.getElementById('lp-year').textContent = new Date().getFullYear();
+    });
+
+    /* ----- Variation switcher ----- */
+    const VARIANTS = {
+        a: { file: 'Home - Variation A - Chalkboard.html',     label: 'A · Chalkboard'    },
+        b: { file: 'Home - Variation B - Editorial.html',      label: 'B · Editorial'     },
+        c: { file: 'Home - Variation C - Curriculum-led.html', label: 'C · Curriculum'    }
+    };
+    const frame = document.getElementById('v-frame');
+    const url = document.getElementById('v-url');
+    const open = document.getElementById('v-open');
+    const activeLabel = document.getElementById('v-active-label');
+    const activeKey = document.getElementById('v-active-key');
+
+    document.querySelectorAll('.lp-variations__tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            const k = tab.dataset.variant;
+            const v = VARIANTS[k];
+            // Tabs
+            document.querySelectorAll('.lp-variations__tab').forEach(t => t.classList.toggle('is-active', t === tab));
+            // Description cards
+            document.querySelectorAll('.lp-variations__card').forEach(c => c.classList.toggle('is-active', c.dataset.variant === k));
+            // Frame
+            frame.src = v.file;
+            open.href = v.file;
+            url.textContent = 'tradingplan.com.br/  ·  variação ' + k.toUpperCase() + ' — ' + v.label.split('·')[1].trim();
+            activeLabel.textContent = v.label;
+            activeKey.textContent = k;
+        });
+    });
+
+    /* ----- Download button: signal the host to package + present the theme folder ----- */
+    document.getElementById('lp-download-btn').addEventListener('click', () => {
+        try {
+            window.parent.postMessage({ type: 'present_for_download', path: 'wp-theme/tradingplan' }, '*');
+        } catch (e) { /* no-op */ }
+        // Fallback: open the README directly so user sees the structure even outside the studio
+        window.open('wp-theme/tradingplan/README.md', '_blank');
+    });
+</script>
+
+</body>
+</html>

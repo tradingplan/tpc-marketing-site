@@ -1,0 +1,318 @@
+<!doctype html>
+<!-- @dsCard group="UI Kit — Social" name="Exportar componentes (SVG zip)" subtitle="Badges, Buttons, Chips, Cards → SVG vetorial editável pra Canva" viewport="1280x900" -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Trading Plan — Exportar componentes (SVG vetorial)</title>
+<link rel="icon" href="../../assets/favicon.ico" />
+<link rel="stylesheet" href="../../colors_and_type.css" />
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/jszip@3.10.1/dist/jszip.min.js"></script>
+<style>
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Open Sans", sans-serif; padding: 48px 64px; }
+  .h { font-family: var(--font-display); font-weight: 700; font-size: 52px; line-height: 1; letter-spacing: -0.02em; margin: 0 0 8px; }
+  .sub { color: var(--graphite-1); font-size: 17px; margin: 0 0 28px; max-width: 760px; line-height: 1.5; }
+  .actions { display: flex; gap: 14px; margin-bottom: 12px; flex-wrap: wrap; }
+  .btnx { display: inline-flex; align-items: center; gap: 8px; font-family: "Open Sans"; font-weight: 700; font-size: 15px; padding: 12px 22px; border: 1px solid var(--ink); border-radius: 6px; background: var(--paper-pure); color: var(--ink); box-shadow: 3px 3px 0 var(--ink); cursor: pointer; transition: transform 120ms cubic-bezier(.2,0,.2,1); text-decoration: none; }
+  .btnx:hover { background: var(--graphite-5); }
+  .btnx:active { transform: translate(3px,3px); box-shadow: 0 0 0 var(--ink); }
+  .btnx--bull { background: var(--bull); color: var(--ink); }
+  .btnx[disabled] { opacity: .5; cursor: progress; }
+  .status { font-family: var(--font-mono); font-size: 13px; color: var(--graphite-2); margin: 12px 0 24px; min-height: 18px; }
+  .status.ok { color: var(--bull-deep); }
+  .status.err { color: var(--bear-deep); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; max-width: 1200px; }
+  .cell {
+    border: 1px solid var(--graphite-4); border-radius: 8px;
+    background:
+      linear-gradient(45deg, #ECE9E2 25%, transparent 25%) 0 0 / 16px 16px,
+      linear-gradient(-45deg, #ECE9E2 25%, transparent 25%) 0 0 / 16px 16px,
+      linear-gradient(45deg, transparent 75%, #ECE9E2 75%) 0 0 / 16px 16px,
+      linear-gradient(-45deg, transparent 75%, #ECE9E2 75%) 0 0 / 16px 16px;
+    background-color: var(--paper-pure);
+    padding: 18px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start;
+  }
+  .cell .render { display: flex; align-items: center; min-height: 44px; }
+  .cell .render svg { display: block; }
+  .cell .fname { font-family: var(--font-mono); font-size: 10px; color: var(--graphite-2); }
+  .grp-title { font-family: var(--font-display); font-weight: 700; font-size: 24px; margin: 24px 0 12px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+// ───────────────────── SVG builders ─────────────────────
+const C = {
+  ink: "#0E0E0E", paper: "#F7F5F0", paperPure: "#FFFFFF",
+  bull: "#1FA938", bullTint: "#E6F6E9",
+  bear: "#E22A22", bearTint: "#FCE5E3", bearDeep: "#A21C16",
+  tape: "#FFD84D", graphite2: "#5A5A5A", graphite3: "#9C9C9C", graphite4: "#D6D2C9",
+};
+const FONT_SANS = '"Open Sans", sans-serif';
+const FONT_DISP = '"ITC Eras", "Montserrat", sans-serif';
+const FONT_MONO = '"JetBrains Mono", monospace';
+
+let _ctx;
+function ctx() { if (!_ctx) _ctx = document.createElement("canvas").getContext("2d"); return _ctx; }
+function measure(text, weight, size, family, letterSpacingEm = 0) {
+  ctx().font = `${weight} ${size}px ${family}`;
+  const w = ctx().measureText(text).width;
+  const ls = letterSpacingEm * size * Math.max(0, text.length - 1);
+  return w + ls;
+}
+function esc(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function svgDoc(w, h, inner) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none">${inner}</svg>`;
+}
+
+// ---- Button: pill with hard "ledger" shadow ----
+function buttonSVG({ text, bg, fg, border = C.ink, shadow = true, sm = false }) {
+  const fs = sm ? 12 : 14, padX = sm ? 12 : 18, h = sm ? 30 : 38, sh = sm ? 1 : 2, r = 6, ls = 0.01;
+  const tw = measure(text, 700, fs, FONT_SANS, ls);
+  const w = Math.ceil(tw + padX * 2);
+  const W = w + sh, H = h + sh;
+  let inner = "";
+  if (shadow) inner += `<rect x="${sh}" y="${sh}" width="${w}" height="${h}" rx="${r}" fill="${C.ink}"/>`;
+  inner += `<rect x="0" y="0" width="${w}" height="${h}" rx="${r}" fill="${bg}" stroke="${border}" stroke-width="1"/>`;
+  inner += `<text x="${w/2}" y="${h/2}" font-family='${FONT_SANS}' font-weight="700" font-size="${fs}" letter-spacing="${ls*fs}" fill="${fg}" text-anchor="middle" dominant-baseline="central">${esc(text)}</text>`;
+  return svgDoc(W, H, inner);
+}
+
+// ---- Badge: small rect tag, optional status pip ----
+function badgeSVG({ text, bg = C.paperPure, fg = C.ink, pip = null }) {
+  const fs = 11, padX = 8, padY = 4, h = fs + padY * 2 + 2, r = 4, ls = 0.08;
+  const pipR = 3, pipGap = pip ? (pipR * 2 + 6) : 0;
+  const tw = measure(text.toUpperCase(), 700, fs, FONT_SANS, ls);
+  const w = Math.ceil(tw + padX * 2 + pipGap);
+  let inner = `<rect x="0" y="0" width="${w}" height="${h}" rx="${r}" fill="${bg}" stroke="${C.ink}" stroke-width="1"/>`;
+  let tx = padX;
+  if (pip) { inner += `<circle cx="${padX + pipR}" cy="${h/2}" r="${pipR}" fill="${pip}"/>`; tx = padX + pipR * 2 + 6; }
+  inner += `<text x="${tx}" y="${h/2 + 0.5}" font-family='${FONT_SANS}' font-weight="700" font-size="${fs}" letter-spacing="${ls*fs}" fill="${fg}" dominant-baseline="central">${esc(text.toUpperCase())}</text>`;
+  return svgDoc(w, h, inner);
+}
+
+// ---- Chip: rounded pill ----
+function chipSVG({ text, active = false }) {
+  const fs = 12, padX = 12, h = 26, ls = 0;
+  const tw = measure(text, 600, fs, FONT_SANS, ls);
+  const w = Math.ceil(tw + padX * 2);
+  const bg = active ? C.ink : "none", fg = active ? C.paper : "#2A2A2A", stroke = active ? C.ink : C.graphite3;
+  let inner = `<rect x="0.5" y="0.5" width="${w-1}" height="${h-1}" rx="${(h-1)/2}" fill="${active?C.ink:'#00000000'}" stroke="${stroke}" stroke-width="1"/>`;
+  inner += `<text x="${w/2}" y="${h/2}" font-family='${FONT_SANS}' font-weight="600" font-size="${fs}" fill="${fg}" text-anchor="middle" dominant-baseline="central">${esc(text)}</text>`;
+  return svgDoc(w, h, inner);
+}
+
+// ---- Card frame helper ----
+function cardFrame(h, inner) {
+  const w = 300, sh = 2, r = 6;
+  let s = `<rect x="${sh}" y="${sh}" width="${w}" height="${h}" rx="${r}" fill="${C.ink}"/>`;
+  s += `<rect x="0" y="0" width="${w}" height="${h}" rx="${r}" fill="${C.paperPure}" stroke="${C.ink}" stroke-width="1"/>`;
+  s += inner;
+  return svgDoc(w + sh, h + sh, s);
+}
+function eyebrow(x, y, text) {
+  return `<text x="${x}" y="${y}" font-family='${FONT_SANS}' font-weight="700" font-size="10" letter-spacing="1.4" fill="${C.graphite2}">${esc(text.toUpperCase())}</text>`;
+}
+function titleLine(x, y, text) {
+  return `<text x="${x}" y="${y}" font-family='${FONT_DISP}' font-weight="700" font-size="22" fill="${C.ink}">${esc(text)}</text>`;
+}
+function metaRow(x, yBase, w, left, right) {
+  let s = `<text x="${x}" y="${yBase}" font-family='${FONT_SANS}' font-weight="400" font-size="11" fill="${C.graphite2}">${esc(left)}</text>`;
+  if (right) s += `<text x="${x + w}" y="${yBase}" font-family='${FONT_MONO}' font-weight="700" font-size="11" fill="${C.graphite2}" text-anchor="end">${esc(right)}</text>`;
+  return s;
+}
+
+function cardCurso() {
+  const PX = 18, INW = 300 - PX*2;
+  let s = eyebrow(PX, 30, "Curso · Análise técnica");
+  s += titleLine(PX, 60, "Padrões de");
+  s += titleLine(PX, 86, "Candlesticks");
+  // progress
+  s += `<rect x="${PX}" y="100" width="${INW}" height="6" rx="3" fill="${C.graphite4}" stroke="${C.ink}" stroke-width="1"/>`;
+  s += `<rect x="${PX+1}" y="101" width="${(INW-2)*0.62}" height="4" rx="2" fill="${C.bull}"/>`;
+  s += metaRow(PX, 128, INW, "62% concluído", "8/13 aulas");
+  return cardFrame(144, s);
+}
+function cardLive() {
+  const PX = 18, INW = 300 - PX*2;
+  // bear badge
+  const bt = "LIVE AGORA", bfs = 11, bls = 0.08;
+  const btw = measure(bt, 700, bfs, FONT_SANS, bls), bpip = 3;
+  const bw = Math.ceil(btw + 16 + bpip*2 + 6), bh = 19;
+  let s = `<rect x="${PX}" y="14" width="${bw}" height="${bh}" rx="4" fill="${C.bearTint}" stroke="${C.ink}" stroke-width="1"/>`;
+  s += `<circle cx="${PX+8+bpip}" cy="${14+bh/2}" r="${bpip}" fill="${C.bear}"/>`;
+  s += `<text x="${PX+8+bpip*2+6}" y="${14+bh/2+0.5}" font-family='${FONT_SANS}' font-weight="700" font-size="${bfs}" letter-spacing="${bls*bfs}" fill="${C.bearDeep}" dominant-baseline="central">${bt}</text>`;
+  s += eyebrow(PX, 58, "Comunidade SST");
+  s += titleLine(PX, 88, "Morning Call");
+  s += titleLine(PX, 114, "· Abertura");
+  s += metaRow(PX, 142, INW, "Equipe Trading Plan", "09:15 BRT");
+  return cardFrame(158, s);
+}
+function cardEbook() {
+  const PX = 18, INW = 300 - PX*2;
+  let s = eyebrow(PX, 30, "E-book gratuito");
+  s += titleLine(PX, 60, "Trading in the");
+  s += titleLine(PX, 86, "Zone — ed. BR");
+  s += metaRow(PX, 116, INW, "Mark Douglas", "PDF · 4,2 MB");
+  return cardFrame(132, s);
+}
+function cardFerramenta() {
+  const PX = 18, INW = 300 - PX*2;
+  let s = eyebrow(PX, 30, "Ferramenta");
+  s += titleLine(PX, 60, "Calculadora");
+  s += titleLine(PX, 86, "Risco / Retorno");
+  s += metaRow(PX, 116, INW, "Avaliação das proporções", "");
+  return cardFrame(132, s);
+}
+
+// ───────────────────── Component registry ─────────────────────
+const COMPONENTS = [
+  { g: "buttons", file: "btn-primary",    build: () => buttonSVG({ text: "Aliste-se",       bg: C.ink,       fg: C.paper }) },
+  { g: "buttons", file: "btn-bull",       build: () => buttonSVG({ text: "Comprar curso",   bg: C.bull,      fg: C.ink }) },
+  { g: "buttons", file: "btn-bear",       build: () => buttonSVG({ text: "Encerrar trade",  bg: C.bear,      fg: C.paper }) },
+  { g: "buttons", file: "btn-tape",       build: () => buttonSVG({ text: "Baixar e-book",   bg: C.tape,      fg: C.ink }) },
+  { g: "buttons", file: "btn-paper",      build: () => buttonSVG({ text: "Ver detalhes",    bg: C.paperPure, fg: C.ink }) },
+  { g: "buttons", file: "btn-ghost",      build: () => buttonSVG({ text: "Ver módulos",     bg: "#00000000", fg: C.ink, shadow: false }) },
+  { g: "buttons", file: "btn-sm-primary", build: () => buttonSVG({ text: "Próxima aula →",  bg: C.ink,       fg: C.paper, sm: true }) },
+  { g: "buttons", file: "btn-sm-ghost",   build: () => buttonSVG({ text: "Cancelar",        bg: "#00000000", fg: C.ink, shadow: false, sm: true }) },
+
+  { g: "badges", file: "badge-novo",      build: () => badgeSVG({ text: "Novo",          bg: C.tape }) },
+  { g: "badges", file: "badge-operando",  build: () => badgeSVG({ text: "Operando",      bg: C.bullTint, pip: C.bull }) },
+  { g: "badges", file: "badge-stop",      build: () => badgeSVG({ text: "Stop atingido", bg: C.bearTint, fg: C.bearDeep, pip: C.bear }) },
+  { g: "badges", file: "badge-modulo",    build: () => badgeSVG({ text: "Módulo 03",     bg: C.ink, fg: C.paper }) },
+  { g: "badges", file: "badge-destaque",  build: () => badgeSVG({ text: "Em destaque",   bg: C.tape }) },
+  { g: "badges", file: "badge-gratis",    build: () => badgeSVG({ text: "Grátis",        bg: C.paperPure }) },
+  { g: "badges", file: "badge-live",      build: () => badgeSVG({ text: "Live agora",    bg: C.bearTint, fg: C.bearDeep, pip: C.bear }) },
+
+  { g: "chips", file: "chip-todos-active", build: () => chipSVG({ text: "Todos", active: true }) },
+  { g: "chips", file: "chip-daytrade",     build: () => chipSVG({ text: "Day trade" }) },
+  { g: "chips", file: "chip-swing",        build: () => chipSVG({ text: "Swing" }) },
+  { g: "chips", file: "chip-scalp",        build: () => chipSVG({ text: "Scalp" }) },
+  { g: "chips", file: "chip-cripto",       build: () => chipSVG({ text: "Cripto" }) },
+
+  { g: "cards", file: "card-curso",      build: cardCurso },
+  { g: "cards", file: "card-live",       build: cardLive },
+  { g: "cards", file: "card-ebook",      build: cardEbook },
+  { g: "cards", file: "card-ferramenta", build: cardFerramenta },
+];
+
+function App() {
+  const [ready, setReady] = React.useState(false);
+  const [busy, setBusy] = React.useState(false);
+  const [status, setStatus] = React.useState({ msg: "Carregando fontes…", level: "" });
+
+  React.useEffect(() => {
+    (async () => {
+      try {
+        await Promise.all([
+          document.fonts.load('700 22px "ITC Eras"'),
+          document.fonts.load('700 14px "Open Sans"'),
+          document.fonts.load('600 12px "Open Sans"'),
+          document.fonts.load('700 11px "JetBrains Mono"'),
+        ]);
+        await document.fonts.ready;
+      } catch {}
+      setReady(true);
+      setStatus({ msg: COMPONENTS.length + " componentes vetoriais prontos. Texto e cores editáveis no Canva.", level: "" });
+    })();
+  }, []);
+
+  async function exportAll() {
+    setBusy(true);
+    setStatus({ msg: "Empacotando SVGs…", level: "" });
+    const zip = new window.JSZip();
+    let ok = 0;
+    for (const c of COMPONENTS) {
+      try {
+        zip.file(`trading-plan-componentes-svg/${c.g}/${c.file}.svg`, c.build());
+        ok++;
+      } catch (e) { console.error(c.file, e); }
+    }
+    zip.file("trading-plan-componentes-svg/README.txt",
+`Trading Plan — Componentes vetoriais (SVG)
+==========================================
+
+${ok} elementos em SVG: texto e cores editáveis.
+
+Pastas: buttons / badges / chips / cards
+
+COMO USAR NO CANVA (Pro/Teams):
+ 1. Uploads → Upload files → selecione os .svg
+ 2. Arraste para o design. O SVG entra como elemento.
+ 3. Clique para selecionar partes; cores podem ser trocadas.
+ 4. Para o texto: o SVG usa a fonte ITC Eras / Open Sans / JetBrains Mono.
+    INSTALE essas fontes / adicione no Brand Kit para renderizar igual.
+    Sem a fonte instalada, o Canva substitui por uma genérica.
+
+Cores da marca: Ink #0E0E0E · Paper #F7F5F0 · Bull #1FA938 · Bear #E22A22 · Tape #FFD84D
+
+Obs.: SVG escala sem perder qualidade — melhor que PNG para reuso.
+`);
+    const zipBlob = await zip.generateAsync({ type: "blob", compression: "DEFLATE", compressionOptions: { level: 6 } });
+    const a = document.createElement("a");
+    a.download = "trading-plan-componentes-svg.zip";
+    a.href = URL.createObjectURL(zipBlob);
+    a.click();
+    setBusy(false);
+    setStatus({ msg: `Pronto! ${ok} SVGs em trading-plan-componentes-svg.zip`, level: "ok" });
+  }
+
+  function downloadOne(c) {
+    const blob = new Blob([c.build()], { type: "image/svg+xml" });
+    const a = document.createElement("a");
+    a.download = `${c.file}.svg`;
+    a.href = URL.createObjectURL(blob);
+    a.click();
+  }
+
+  const groups = COMPONENTS.reduce((a,c) => { (a[c.g]=a[c.g]||[]).push(c); return a; }, {});
+  const labels = { buttons: "Buttons", badges: "Badges", chips: "Filter chips", cards: "Cards" };
+
+  return (
+    <div>
+      <h1 className="h">Exportar componentes · SVG</h1>
+      <p className="sub">
+        Badges, Buttons, Chips e Cards como <strong>SVG vetorial</strong> — escalam sem perder qualidade e o
+        Canva (Pro/Teams) importa como elemento com <strong>texto e cores editáveis</strong>. Num único
+        <code> trading-plan-componentes-svg.zip</code>, organizado por pasta. Clique em qualquer card para baixar só ele.
+      </p>
+      <div className="actions">
+        <button className="btnx btnx--bull" onClick={exportAll} disabled={busy || !ready}>
+          {busy ? "Gerando…" : "Exportar componentes SVG (zip)"}
+        </button>
+        <a className="btnx" href="components-export.html">Versão PNG →</a>
+        <a className="btnx" href="index.html">← Voltar ao canvas</a>
+      </div>
+      <div className={"status " + status.level}>{status.msg}</div>
+
+      {ready && Object.keys(groups).map(g => (
+        <section key={g}>
+          <h3 className="grp-title">{labels[g]}</h3>
+          <div className="grid">
+            {groups[g].map(c => (
+              <div key={c.file} className="cell" onClick={() => downloadOne(c)} style={{cursor:"pointer"}} title="Baixar este SVG">
+                <div className="render" dangerouslySetInnerHTML={{ __html: c.build() }}/>
+                <span className="fname">{c.g}/{c.file}.svg</span>
+              </div>
+            ))}
+          </div>
+        </section>
+      ))}
+
+      <p style={{ fontSize: 13, color: "var(--graphite-2)", maxWidth: 760, marginTop: 32, lineHeight: 1.6 }}>
+        <strong>Pra o texto sair na fonte certa no Canva:</strong> instale ITC Eras + Open Sans + JetBrains Mono
+        (ou adicione no Brand Kit). Sem a fonte, o Canva substitui por uma genérica, mas as formas e cores
+        continuam corretas. SVG é a melhor opção pra reuso — escala infinito, recolorível, texto editável.
+      </p>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>
