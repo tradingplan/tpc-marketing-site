@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campanha Tarot Trader — Playbook TPC</title>
+  <link rel="icon" href="../../../05_Identidade_Visual/Logos/favicon.ico" />
+  <link rel="stylesheet" href="../../../05_Identidade_Visual/Design_System/colors_and_type.css" />
+  <link rel="stylesheet" href="../_shared/playbook.css" />
+</head>
+
+<body data-campaign-id="tarot-trader">
+  <div class="tpc-edit-banner">MODO REVISOR ATIVO — Clique em qualquer bloco tracejado para editar. As alterações são salvas no navegador; use "Baixar HTML" para exportar o arquivo atualizado.</div>
+
+  <header class="tpc-topbar">
+    <div class="tpc-topbar-inner">
+      <a href="../../../index.html" class="tpc-brand">
+        <img src="../../../05_Identidade_Visual/Logos/tpc-logo-430x102-white.png" alt="TradingPlan Club" class="tpc-brand-logo" />
+        <div class="tpc-brand-divider"></div>
+        <div class="tpc-brand-meta">
+          <span class="tpc-brand-eyebrow">Campanha 03 · Reflexão Comportamental</span>
+          <span class="tpc-brand-title">Tarot Trader — 22 Arquétipos &amp; Copy</span>
+        </div>
+      </a>
+      <div class="tpc-topbar-actions">
+        <a href="../../../index.html" class="tpc-btn tpc-btn-dark">Painel Central</a>
+        <button type="button" id="btnThemeToggle" class="tpc-btn tpc-btn-dark" onclick="toggleTpcTheme()">Tema Escuro</button>
+        <button type="button" id="btnEditToggle" class="tpc-btn tpc-btn-tape" onclick="toggleEditMode()">Editar Textos</button>
+        <button type="button" class="tpc-btn tpc-btn-dark" onclick="downloadEditedHtml()">Baixar HTML</button>
+        <button type="button" class="tpc-btn tpc-btn-dark" onclick="resetEdits()">Restaurar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="tpc-main" data-tab-group>
+    <nav class="tpc-tabs" aria-label="Seções da campanha">
+      <button type="button" class="tpc-tab-btn is-active" data-tab-target="tab-pos">Posicionamento &amp; Compliance</button>
+      <button type="button" class="tpc-tab-btn" data-tab-target="tab-ig">Carrossel IG, Reels &amp; Stories</button>
+      <button type="button" class="tpc-tab-btn" data-tab-target="tab-wpp">Scripts WhatsApp</button>
+      <button type="button" class="tpc-tab-btn" data-tab-target="tab-arcanos">Catálogo dos 22 Arcanos</button>
+      <button type="button" class="tpc-tab-btn" data-tab-target="tab-checklist">Checklist</button>
+    </nav>
+
+    <!-- ABA 1: POSICIONAMENTO -->
+    <section id="tab-pos" class="tpc-tab-panel is-active">
+      <div class="tpc-callout tpc-callout-bear">
+        <strong>Regra Inegociável de Compliance (Tarot Trader):</strong> Nunca apresentar o aplicativo como previsão de mercado ou de resultados, diagnóstico psicológico clínico, sinal de compra/venda, aconselhamento financeiro ou instrumento capaz de determinar desempenho futuro. Comunicar exclusivamente como <strong>ferramenta educativa, lúdica e de reflexão comportamental</strong>.
+      </div>
+
+      <div class="tpc-grid-2">
+        <div class="tpc-card">
+          <h2 class="tpc-card-title">Proposta do Produto</h2>
+          <ul style="margin:0;padding-left:18px;font-size:13.5px;color:var(--fg-2);line-height:1.7;">
+            <li><strong>22 Arquétipos Comportamentais:</strong> 16 armadilhas emocionais (Bear) e 6 hábitos disciplinados (Bull).</li>
+            <li><strong>Tiragem S.O.S Tilt:</strong> intervenção rápida após um stop inesperado antes da próxima ordem.</li>
+            <li><strong>Check-in de Carga Psicológica:</strong> autoavaliação antes da abertura do pregão (0 a 100%).</li>
+            <li><strong>100% Offline:</strong> sem login, sem anúncios, dados gravados localmente no dispositivo.</li>
+          </ul>
+        </div>
+        <div class="tpc-card">
+          <h2 class="tpc-card-title">Diretriz de Divulgação Atual</h2>
+          <p class="tpc-card-desc">Enquanto o link público definitivo não estiver definido, priorizar a apresentação do conceito (série <em>"O Trader e Seus Arquétipos"</em>) e a construção de interesse orgânico no perfil @tradingplanclub.</p>
+          <p class="tpc-card-desc">Oferta prevista nas peças: R$ 19,90 pagamento único vitalício (sem mensalidades), com degustação gratuita.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 2: INSTAGRAM -->
+    <section id="tab-ig" class="tpc-tab-panel">
+      <div class="tpc-copy-box">
+        <div class="tpc-copy-head">
+          <div class="tpc-copy-meta"><span class="tpc-pill">Carrossel 10 Slides</span><span class="tpc-copy-title">O Grande Vilão do Trader</span></div>
+          <button type="button" class="tpc-btn tpc-btn-sm" onclick="copyTextFrom(this, 'tt-carrossel')">Copiar Slides</button>
+        </div>
+        <div id="tt-carrossel" class="tpc-copy-body" data-editable="tt-carrossel">SLIDE 1 (CAPA): Por que você ganha a semana inteira no gráfico... e devolve tudo na sexta em 15 minutos? Não é o seu setup. O problema tem outro nome.
+SLIDE 2: A ilusão da técnica perfeita — No simulador você é consistente. Por que a conta real continua sofrendo?
+SLIDE 3: O cérebro primitivo em modo Tilt — Quando toma o primeiro stop: adrenalina dispara, córtex pré-frontal desliga, ego assume a boleta.
+SLIDE 4: Conheça "O Vingador do Mercado" — Você toma um stop de R$ 100, dobra o lote para recuperar e transforma perda controlada no maior prejuízo do mês.
+SLIDE 5: Os 22 Padrões da Mente do Trader — O Errático, O Vingador, O Caçador de Fantasmas (FOMO) vs O Planejador e O Observador Paciente.
+SLIDE 6: Apresentamos o Tarot Trader — Não é adivinhação. Não prevê o mercado. É uma ferramenta de reflexão psicológica operacional.
+SLIDE 7: Como funciona — Tiragem SOS Tilt, Check-in de Carga Psicológica, Testes de Autoavaliação e Diário de Disciplina.
+SLIDE 8: 100% Offline — Sem cadastros demorados, seus dados ficam exclusivamente no seu celular.
+SLIDE 9: Investimento na disciplina — Pagamento único de R$ 19,90 (acesso vitalício, sem assinaturas).
+SLIDE 10 (CTA): Blinde sua mente antes do próximo pregão. Salve este post para lembrar da sua disciplina amanhã.</div>
+      </div>
+
+      <div class="tpc-copy-box">
+        <div class="tpc-copy-head">
+          <div class="tpc-copy-meta"><span class="tpc-pill tpc-pill-ink">Reels / TikTok (60s)</span><span class="tpc-copy-title">Roteiro Completo</span></div>
+          <button type="button" class="tpc-btn tpc-btn-sm" onclick="copyTextFrom(this, 'tt-reels')">Copiar Roteiro</button>
+        </div>
+        <div id="tt-reels" class="tpc-copy-body" data-editable="tt-reels">[00:00 - 00:03] "Você já fechou o dia com raiva do mercado e se sentindo o pior trader do mundo?"
+[00:04 - 00:15] "Eu sei o que aconteceu: bateu a meta às 10h, inventou mais uma operação 'só pra arredondar', tomou stop, aumentou o lote para se vingar e devolveu o lucro de 15 dias em 20 minutos."
+[00:16 - 00:30] "O que falta não é análise técnica. É controle comportamental. Por isso criamos o Tarot Trader: 22 arquétipos entre hábitos de disciplina e armadilhas emocionais."
+[00:31 - 00:45] "Antes de operar, você faz o Check-in Diário. Se tomar um stop inesperado, aperta SOS Tilt para receber o antídoto prático antes da próxima ordem."
+[00:46 - 00:60] "100% offline, sem mensalidade, pagamento único de R$ 19,90 vitalício. Confira no link da bio."</div>
+      </div>
+
+      <div class="tpc-copy-box">
+        <div class="tpc-copy-head">
+          <div class="tpc-copy-meta"><span class="tpc-pill">Stories (5 Telas)</span><span class="tpc-copy-title">Sequência Interativa</span></div>
+          <button type="button" class="tpc-btn tpc-btn-sm" onclick="copyTextFrom(this, 'tt-stories')">Copiar Stories</button>
+        </div>
+        <div id="tt-stories" class="tpc-copy-body" data-editable="tt-stories">Story 1 (Enquete): "Qual desses já quebrou o seu gerenciamento? [Vingança após Stop] vs [Overtrading / Giro excessivo]"
+Story 2 (Conexão): "O nome disso é Carga Psicológica Descalibrada. O mercado pune decisões tomadas pelo ego."
+Story 3 (Demo): Vídeo mostrando a carta 'O Vingador do Mercado' e o botão SOS Tilt.
+Story 4 (Oferta): "Sem mensalidade. Sem login. 100% offline. Acesso vitalício com 22 arcanos por R$ 19,90."
+Story 5 (CTA): "Toque abaixo para conhecer o Tarot Trader:" + Sticker de Link.</div>
+      </div>
+    </section>
+
+    <!-- ABA 3: WHATSAPP -->
+    <section id="tab-wpp" class="tpc-tab-panel">
+      <div class="tpc-copy-box">
+        <div class="tpc-copy-head">
+          <div class="tpc-copy-meta"><span class="tpc-pill">WhatsApp 1</span><span class="tpc-copy-title">Grupos de Traders / Salas de Estudo</span></div>
+          <button type="button" class="tpc-btn tpc-btn-sm" onclick="copyTextFrom(this, 'tt-wpp1')">Copiar Script</button>
+        </div>
+        <div id="tt-wpp1" class="tpc-copy-body" data-editable="tt-wpp1">Pessoal, pergunta rápida: quantos de vocês já devolveram a meta do dia por puro overtrading ou raiva de stop?
+
+Grande parte das perdas no day trade não acontece por falta de técnica, mas pelo cérebro em modo Tilt. Desenvolvemos uma ferramenta prática para deixar ao lado do monitor durante o pregão: o Tarot Trader.
+
+O que o app faz:
+- 22 Arcanos Comportamentais: identifica se você está operando como O Planejador (disciplina) ou caindo nas armadilhas d'O Vingador do Mercado e O Errático.
+- Botão SOS Tilt: antídoto imediato para quando tomar stop e o ego quiser dobrar a mão.
+- Testes de Autoavaliação: tolerância ao risco, aderência ao plano e vieses cognitivos.
+- 100% Offline: sem assinatura recorrente (R$ 19,90 pagamento único vitalício).
+
+Quem quiser testar a versão gratuita: https://tradingplan.com.br/tarot-trader</div>
+      </div>
+
+      <div class="tpc-copy-box">
+        <div class="tpc-copy-head">
+          <div class="tpc-copy-meta"><span class="tpc-pill">WhatsApp 2</span><span class="tpc-copy-title">Mensagem Direta (1 a 1)</span></div>
+          <button type="button" class="tpc-btn tpc-btn-sm" onclick="copyTextFrom(this, 'tt-wpp2')">Copiar Script</button>
+        </div>
+        <div id="tt-wpp2" class="tpc-copy-body" data-editable="tt-wpp2">Fala, [Nome]! Tudo bem?
+Lembrei de você hoje enquanto testava um app novo que lançamos para a comunidade de trading: o Tarot Trader.
+A função SOS Tilt mostra qual armadilha comportamental está tentando assumir o clique após um stop e entrega um antídoto prático para evitar o loss generalizado.
+Tem versão gratuita para testar e o vitalício completo custa R$ 19,90: [Link]
+Depois me conta o que achou da tiragem do dia!</div>
+      </div>
+
+      <div class="tpc-copy-box">
+        <div class="tpc-copy-head">
+          <div class="tpc-copy-meta"><span class="tpc-pill">WhatsApp 3</span><span class="tpc-copy-title">Lista de Transmissão (Broadcast)</span></div>
+          <button type="button" class="tpc-btn tpc-btn-sm" onclick="copyTextFrom(this, 'tt-wpp3')">Copiar Script</button>
+        </div>
+        <div id="tt-wpp3" class="tpc-copy-body" data-editable="tt-wpp3">Blindagem Psicológica no Pregão: Conheça o Tarot Trader.
+O seu assistente de bolso para reflexão comportamental e controle emocional:
+- 22 Arcanos do Trader (Hábitos Bull vs Armadilhas Bear)
+- Tiragem SOS Tilt anti-overtrading
+- Testes de Perfil, Estilo e Tolerância ao Risco
+- Diário de Bordo 100% Offline
+- Pagamento único de R$ 19,90 (sem mensalidades)
+Acesse: https://tradingplan.com.br/tarot-trader</div>
+      </div>
+    </section>
+
+    <!-- ABA 4: 22 ARCANOS -->
+    <section id="tab-arcanos" class="tpc-tab-panel">
+      <div class="tpc-section-head" style="margin-top:0;">
+        <div>
+          <h2 class="tpc-section-title">Catálogo dos 22 Arcanos (tarot-trader-cartas.json)</h2>
+          <p class="tpc-section-sub">16 armadilhas comportamentais (Bear) e 6 hábitos disciplinados (Bull).</p>
+        </div>
+      </div>
+
+      <div class="tpc-filter-bar">
+        <input type="text" id="arcanoSearch" class="tpc-input" placeholder="Buscar por arquétipo ou viés..." oninput="filterArcanos()" />
+        <button type="button" class="tpc-filter-chip is-active" onclick="setArcanoPol(this, 'ALL')">Todos (22)</button>
+        <button type="button" class="tpc-filter-chip" onclick="setArcanoPol(this, 'bear')">Bear — Armadilhas (16)</button>
+        <button type="button" class="tpc-filter-chip" onclick="setArcanoPol(this, 'bull')">Bull — Disciplina (6)</button>
+      </div>
+
+      <div id="arcanosGrid" class="tpc-grid-3"></div>
+    </section>
+
+    <!-- ABA 5: CHECKLIST -->
+    <section id="tab-checklist" class="tpc-tab-panel">
+      <div class="tpc-section-head" style="margin-top:0;">
+        <div><h2 class="tpc-section-title">Checklist de Campanha — Tarot Trader</h2></div>
+        <span id="tpcCheckProgress" class="tpc-pill tpc-pill-tape">0 / 4 concluídos</span>
+      </div>
+      <ul class="tpc-checklist">
+        <li class="tpc-check-item"><input type="checkbox" data-check-id="tt_1"><span>Validar que nenhuma copy sugere previsão de mercado ou sinal operacional.</span></li>
+        <li class="tpc-check-item"><input type="checkbox" data-check-id="tt_2"><span>Definir link público de destino oficial antes de ativar CTAs de download.</span></li>
+        <li class="tpc-check-item"><input type="checkbox" data-check-id="tt_3"><span>Produzir carrossel "O Grande Vilão do Trader" (10 slides) nos templates oficiais TPC.</span></li>
+        <li class="tpc-check-item"><input type="checkbox" data-check-id="tt_4"><span>Iniciar série semanal "O Trader e Seus Arquétipos" usando o catálogo dos 22 arcanos.</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="tpc-footer">
+    <div class="tpc-footer-inner">
+      <span>Campanha: cp-tarot-trader — TradingPlan Club</span>
+      <span><a href="../../../index.html">Voltar ao Painel Central</a></span>
+    </div>
+  </footer>
+
+  <script src="../_shared/playbook.js"></script>
+  <script>
+    const ARCANOS = [
+      { n: 1, nome: 'O Vingador do Mercado', pol: 'bear', load: 75, vies: 'Revenge trading' },
+      { n: 2, nome: 'O Caçador de Fantasmas', pol: 'bear', load: 68, vies: 'Medo de ficar de fora (FOMO)' },
+      { n: 3, nome: 'A Mão de Alface', pol: 'bear', load: 52, vies: 'Aversão à perda' },
+      { n: 4, nome: 'O Violinado', pol: 'bear', load: 58, vies: 'Aversão à perda' },
+      { n: 5, nome: 'O Eterno Esperançoso', pol: 'bear', load: 82, vies: 'Efeito disposição / negação da perda' },
+      { n: 6, nome: 'O Invencível', pol: 'bear', load: 71, vies: 'Excesso de confiança' },
+      { n: 7, nome: 'O Confirmador', pol: 'bear', load: 55, vies: 'Viés de confirmação' },
+      { n: 8, nome: 'A Metralhadora', pol: 'bear', load: 66, vies: 'Overtrading' },
+      { n: 9, nome: 'O Navegador Sem Bússola', pol: 'bear', load: 63, vies: 'Ausência de plano de trading' },
+      { n: 10, nome: 'O Alavancado', pol: 'bear', load: 79, vies: 'Busca por lucro rápido' },
+      { n: 11, nome: 'O Trader Sem Stop', pol: 'bear', load: 88, vies: 'Pensamento de exceção' },
+      { n: 12, nome: 'O Devoto do Indicador', pol: 'bear', load: 45, vies: 'Simplificação excessiva' },
+      { n: 13, nome: 'O Seguidor de Sinais', pol: 'bear', load: 50, vies: 'Terceirização de decisão' },
+      { n: 14, nome: 'O Estudante Estagnado', pol: 'bear', load: 38, vies: 'Inércia metodológica' },
+      { n: 15, nome: 'O Errático', pol: 'bear', load: 72, vies: 'Inconsistência metodológica' },
+      { n: 16, nome: 'O Maratonista Exausto', pol: 'bear', load: 61, vies: 'Fadiga de decisão' },
+      { n: 17, nome: 'O Planejador', pol: 'bull', load: 18, vies: 'Decisão baseada em regras' },
+      { n: 18, nome: 'O Guardião do Capital', pol: 'bull', load: 15, vies: 'Risco calculado' },
+      { n: 19, nome: 'O Cronista', pol: 'bull', load: 22, vies: 'Registro e reflexão' },
+      { n: 20, nome: 'Aquele Que Sabe Parar', pol: 'bull', load: 20, vies: 'Limite de perda respeitado' },
+      { n: 21, nome: 'O Observador Paciente', pol: 'bull', load: 12, vies: 'Seletividade' },
+      { n: 22, nome: 'O Equânime', pol: 'bull', load: 10, vies: 'Independência entre trades' }
+    ];
+
+    let activePol = 'ALL';
+
+    function setArcanoPol(btn, pol) {
+      activePol = pol;
+      document.querySelectorAll('#tab-arcanos .tpc-filter-chip').forEach((c) => c.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      filterArcanos();
+    }
+
+    function filterArcanos() {
+      const q = (document.getElementById('arcanoSearch').value || '').toLowerCase().trim();
+      const grid = document.getElementById('arcanosGrid');
+      const list = ARCANOS.filter((a) => {
+        const matchPol = activePol === 'ALL' || a.pol === activePol;
+        const matchQ = !q || a.nome.toLowerCase().includes(q) || a.vies.toLowerCase().includes(q);
+        return matchPol && matchQ;
+      });
+      grid.innerHTML = list.map((a) => {
+        const gancho = `Arcano ${String(a.n).padStart(2, '0')} — ${a.nome} | Carga Psicológica: ${a.load}% | Foco: ${a.vies}`;
+        return `
+          <div class="tpc-card" style="padding:14px;">
+            <div class="tpc-card-header">
+              <span class="tpc-pill">Arcano ${String(a.n).padStart(2, '0')}</span>
+              <span class="tpc-pill ${a.pol === 'bull' ? 'tpc-pill-bull' : 'tpc-pill-bear'}">${a.pol.toUpperCase()} · Carga ${a.load}%</span>
+            </div>
+            <strong style="font-size:15px;color:var(--fg-1);">${a.nome}</strong>
+            <span style="font-size:12.5px;color:var(--fg-3);">${a.vies}</span>
+            <button type="button" class="tpc-btn tpc-btn-sm" style="align-self:flex-start;margin-top:auto;" onclick="copyRawText(this, '${gancho.replace(/'/g, "\\'")}')">Copiar Gancho</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', filterArcanos);
+  </script>
+</body>
+
+</html>

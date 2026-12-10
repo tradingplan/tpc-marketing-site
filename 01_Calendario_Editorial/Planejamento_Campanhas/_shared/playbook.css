@@ -1,0 +1,706 @@
+/* ==========================================================================
+   TradingPlan Club — Playbook de Marketing (Shared Ledger UI)
+   Baseado estritamente em 05_Identidade_Visual/Design_System/colors_and_type.css
+   Regras: Ink-on-Paper, sem gradientes, sem sombras desfocadas, sem emojis.
+   ========================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-1);
+  color: var(--fg-1);
+  font-family: var(--font-sans);
+  margin: 0;
+}
+
+/* ---------- Topbar Institucional ---------- */
+.tpc-topbar {
+  background: var(--ink);
+  color: var(--paper);
+  border-bottom: 2px solid var(--ink);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+:root[data-theme="dark"] .tpc-topbar {
+  background: var(--surface-1);
+  border-bottom: 1px solid var(--edge-2);
+}
+
+.tpc-topbar-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.tpc-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: var(--paper);
+}
+
+.tpc-brand-logo {
+  height: 32px;
+  width: auto;
+  display: block;
+}
+
+.tpc-brand-divider {
+  width: 1px;
+  height: 28px;
+  background: rgba(247, 245, 240, 0.22);
+}
+
+.tpc-brand-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.tpc-brand-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--tape);
+  line-height: 1.2;
+}
+
+.tpc-brand-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--paper);
+  line-height: 1.25;
+}
+
+.tpc-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ---------- Botões Ledger ---------- */
+.tpc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 7px 12px;
+  border-radius: var(--r-sm);
+  border: 1.5px solid var(--border-ink);
+  background: var(--bg-2);
+  color: var(--fg-1);
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: var(--shadow-press);
+  transition: transform var(--dur-fast) var(--ease-tick), background-color var(--dur-fast) var(--ease-tick);
+  line-height: 1.2;
+}
+
+.tpc-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-tape);
+  color: var(--fg-1);
+}
+
+.tpc-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: none;
+}
+
+.tpc-btn-dark {
+  background: var(--graphite-1);
+  color: var(--paper);
+  border-color: rgba(247, 245, 240, 0.35);
+  box-shadow: 2px 2px 0 rgba(247, 245, 240, 0.25);
+}
+
+.tpc-btn-dark:hover {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--paper);
+  box-shadow: 2px 2px 0 var(--paper);
+}
+
+.tpc-btn-tape {
+  background: var(--tape);
+  color: var(--ink);
+  border-color: var(--ink);
+  box-shadow: 2px 2px 0 rgba(247, 245, 240, 0.35);
+}
+
+.tpc-btn-tape:hover {
+  background: var(--tape-deep);
+  color: var(--ink);
+}
+
+.tpc-btn-primary {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.tpc-btn-primary:hover {
+  background: var(--graphite-1);
+  color: var(--paper);
+}
+
+.tpc-btn-sm {
+  font-size: 11.5px;
+  padding: 5px 9px;
+}
+
+.tpc-btn.is-active {
+  background: var(--tape);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.tpc-btn.is-copied {
+  background: var(--bull);
+  color: #FFFFFF;
+  border-color: var(--bull-deep);
+}
+
+/* ---------- Container Principal ---------- */
+.tpc-main {
+  max-width: 1360px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 28px 24px 64px;
+  flex: 1;
+}
+
+/* ---------- Faixa de Paleta Oficial ---------- */
+.tpc-palette-strip {
+  background: var(--bg-2);
+  border: 1.5px solid var(--border-ink);
+  border-radius: var(--r-md);
+  padding: 12px 16px;
+  margin-bottom: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: var(--shadow-tape);
+}
+
+.tpc-palette-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--fg-2);
+}
+
+.tpc-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.tpc-swatch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-1);
+  border: 1px solid var(--border-ink);
+  border-radius: var(--r-sm);
+  padding: 4px 9px 4px 6px;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--fg-1);
+  transition: transform var(--dur-fast) var(--ease-tick);
+}
+
+.tpc-swatch-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-press);
+}
+
+.tpc-swatch-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  border: 1px solid var(--border-ink);
+}
+
+/* ---------- Cabeçalhos de Seção ---------- */
+.tpc-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 32px 0 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border-ink);
+}
+
+.tpc-section-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--fg-1);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.tpc-section-sub {
+  font-size: 13px;
+  color: var(--fg-3);
+  margin: 2px 0 0;
+}
+
+/* ---------- Cards Ledger ---------- */
+.tpc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 18px;
+}
+
+.tpc-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 18px;
+}
+
+.tpc-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.tpc-card {
+  background: var(--bg-2);
+  border: 1.5px solid var(--border-ink);
+  border-radius: var(--r-md);
+  padding: 20px;
+  box-shadow: var(--shadow-tape);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tpc-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tpc-card-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--fg-1);
+  margin: 0;
+  line-height: 1.25;
+}
+
+.tpc-card-desc {
+  font-size: 13.5px;
+  color: var(--fg-2);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ---------- Badges & Pills ---------- */
+.tpc-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border-ink);
+  background: var(--bg-1);
+  color: var(--fg-1);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tpc-pill-bull {
+  background: var(--bull-tint);
+  color: var(--bull-deep);
+  border-color: var(--bull);
+}
+
+.tpc-pill-bear {
+  background: var(--bear-tint);
+  color: var(--bear-deep);
+  border-color: var(--bear);
+}
+
+.tpc-pill-tape {
+  background: var(--tape);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.tpc-pill-ink {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+/* ---------- Navegação por Abas (Campanhas) ---------- */
+.tpc-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--border-ink);
+}
+
+.tpc-tab-btn {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: var(--r-sm);
+  border: 1.5px solid var(--border-ink);
+  background: var(--bg-2);
+  color: var(--fg-2);
+  cursor: pointer;
+  transition: all var(--dur-fast) var(--ease-tick);
+}
+
+.tpc-tab-btn:hover {
+  background: var(--bg-1);
+  color: var(--fg-1);
+}
+
+.tpc-tab-btn.is-active {
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: var(--shadow-press);
+}
+
+:root[data-theme="dark"] .tpc-tab-btn.is-active {
+  background: var(--tape);
+  color: var(--ink);
+}
+
+.tpc-tab-panel {
+  display: none;
+}
+
+.tpc-tab-panel.is-active {
+  display: block;
+}
+
+/* ---------- Blocos Copia e Cola ---------- */
+.tpc-copy-box {
+  background: var(--bg-2);
+  border: 1.5px solid var(--border-ink);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-press);
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.tpc-copy-box.is-modified {
+  border-left: 5px solid var(--tape);
+}
+
+.tpc-copy-head {
+  background: var(--bg-1);
+  border-bottom: 1px solid var(--border);
+  padding: 9px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tpc-copy-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tpc-copy-title {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--fg-1);
+}
+
+.tpc-copy-body {
+  padding: 14px 16px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--fg-2);
+  white-space: pre-wrap;
+}
+
+.tpc-copy-body strong {
+  color: var(--fg-1);
+}
+
+/* ---------- Modo Revisor (contenteditable) ---------- */
+body.is-editing [data-editable] {
+  outline: 1.5px dashed var(--border-ink);
+  outline-offset: 2px;
+  background: rgba(255, 216, 77, 0.14);
+  cursor: text;
+}
+
+body.is-editing [data-editable]:focus {
+  outline: 2px solid var(--ink);
+  background: rgba(255, 216, 77, 0.24);
+}
+
+.tpc-edit-banner {
+  display: none;
+  background: var(--tape);
+  color: var(--ink);
+  border-bottom: 2px solid var(--ink);
+  padding: 8px 24px;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: center;
+}
+
+body.is-editing .tpc-edit-banner {
+  display: block;
+}
+
+/* ---------- Tabelas Ledger ---------- */
+.tpc-table-wrap {
+  overflow-x: auto;
+  background: var(--bg-2);
+  border: 1.5px solid var(--border-ink);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-tape);
+}
+
+.tpc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+}
+
+.tpc-table th {
+  background: var(--bg-1);
+  color: var(--fg-1);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 10px 14px;
+  border-bottom: 1.5px solid var(--border-ink);
+}
+
+.tpc-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--fg-2);
+  vertical-align: top;
+}
+
+.tpc-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* ---------- Checklists ---------- */
+.tpc-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tpc-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--bg-2);
+  border: 1px solid var(--border-ink);
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  font-size: 13.5px;
+  color: var(--fg-1);
+}
+
+.tpc-check-item input[type="checkbox"] {
+  margin-top: 3px;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--ink);
+  cursor: pointer;
+}
+
+.tpc-check-item.is-done {
+  opacity: 0.65;
+  text-decoration: line-through;
+}
+
+/* ---------- Filtros e Busca ---------- */
+.tpc-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.tpc-input {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  padding: 7px 12px;
+  border: 1.5px solid var(--border-ink);
+  border-radius: var(--r-sm);
+  background: var(--bg-2);
+  color: var(--fg-1);
+  min-width: 240px;
+}
+
+.tpc-filter-chip {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border: 1px solid var(--border-ink);
+  border-radius: var(--r-sm);
+  background: var(--bg-2);
+  color: var(--fg-2);
+  cursor: pointer;
+}
+
+.tpc-filter-chip.is-active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ---------- Callout / Alerta Editorial ---------- */
+.tpc-callout {
+  background: var(--bg-1);
+  border: 1.5px solid var(--border-ink);
+  border-left: 5px solid var(--ink);
+  border-radius: var(--r-sm);
+  padding: 14px 16px;
+  font-size: 13.5px;
+  color: var(--fg-2);
+  margin-bottom: 18px;
+}
+
+.tpc-callout-tape {
+  border-left-color: var(--tape-deep);
+  background: rgba(255, 216, 77, 0.14);
+}
+
+.tpc-callout-bear {
+  border-left-color: var(--bear);
+  background: var(--bear-tint);
+}
+
+/* ---------- Modal ---------- */
+.tpc-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(14, 14, 14, 0.68);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 999;
+}
+
+.tpc-modal-backdrop.is-open {
+  display: flex;
+}
+
+.tpc-modal {
+  background: var(--bg-2);
+  color: var(--fg-1);
+  border: 2px solid var(--border-ink);
+  border-radius: var(--r-md);
+  box-shadow: 4px 4px 0 var(--stamp);
+  max-width: 720px;
+  width: 100%;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.tpc-modal-head {
+  padding: 14px 18px;
+  background: var(--ink);
+  color: var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tpc-modal-body {
+  padding: 18px;
+  overflow-y: auto;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--fg-2);
+}
+
+/* ---------- Rodapé ---------- */
+.tpc-footer {
+  border-top: 2px solid var(--border-ink);
+  background: var(--bg-2);
+  padding: 18px 24px;
+  font-size: 12.5px;
+  color: var(--fg-3);
+}
+
+.tpc-footer-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+@media (max-width: 720px) {
+  .tpc-grid, .tpc-grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .tpc-topbar-inner {
+    padding: 12px 16px;
+  }
+  .tpc-main {
+    padding: 20px 16px 48px;
+  }
+}

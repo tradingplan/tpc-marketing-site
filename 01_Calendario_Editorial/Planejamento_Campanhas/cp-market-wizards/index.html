@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campanha Market Wizards (20 Carrosséis) — Playbook TPC</title>
+  <link rel="icon" href="../../../05_Identidade_Visual/Logos/favicon.ico" />
+  <link rel="stylesheet" href="../../../05_Identidade_Visual/Design_System/colors_and_type.css" />
+  <link rel="stylesheet" href="../_shared/playbook.css" />
+</head>
+
+<body data-campaign-id="market-wizards">
+  <div class="tpc-edit-banner">MODO REVISOR ATIVO — Clique em qualquer bloco tracejado para editar. As alterações são salvas no navegador; use "Baixar HTML" para exportar o arquivo atualizado.</div>
+
+  <header class="tpc-topbar">
+    <div class="tpc-topbar-inner">
+      <a href="../../../index.html" class="tpc-brand">
+        <img src="../../../05_Identidade_Visual/Logos/tpc-logo-430x102-white.png" alt="TradingPlan Club" class="tpc-brand-logo" />
+        <div class="tpc-brand-divider"></div>
+        <div class="tpc-brand-meta">
+          <span class="tpc-brand-eyebrow">Campanha 04 · Série Permanente</span>
+          <span class="tpc-brand-title">Acervo Market Wizards — 20 Carrosséis</span>
+        </div>
+      </a>
+      <div class="tpc-topbar-actions">
+        <a href="../../../index.html" class="tpc-btn tpc-btn-dark">Painel Central</a>
+        <button type="button" id="btnThemeToggle" class="tpc-btn tpc-btn-dark" onclick="toggleTpcTheme()">Tema Escuro</button>
+        <button type="button" id="btnEditToggle" class="tpc-btn tpc-btn-tape" onclick="toggleEditMode()">Editar Textos</button>
+        <button type="button" class="tpc-btn tpc-btn-dark" onclick="downloadEditedHtml()">Baixar HTML</button>
+        <button type="button" class="tpc-btn tpc-btn-dark" onclick="resetEdits()">Restaurar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="tpc-main" data-tab-group>
+    <nav class="tpc-tabs" aria-label="Seções da campanha">
+      <button type="button" class="tpc-tab-btn is-active" data-tab-target="tab-compliance">Regras Editoriais &amp; Série</button>
+      <button type="button" class="tpc-tab-btn" data-tab-target="tab-temas">20 Carrosséis (T01–T20)</button>
+      <button type="button" class="tpc-tab-btn" data-tab-target="tab-checklist">Checklist de Revisão</button>
+    </nav>
+
+    <!-- ABA 1: COMPLIANCE -->
+    <section id="tab-compliance" class="tpc-tab-panel is-active">
+      <div class="tpc-callout tpc-callout-tape">
+        <strong>Uso Estratégico do Acervo:</strong> A coleção Market Wizards é um acervo editorial permanente (série <em>"MARKET WIZARDS | Lições dos grandes traders"</em>), não uma sequência para ser publicada integralmente de forma seguida.
+      </div>
+
+      <div class="tpc-grid-2">
+        <div class="tpc-card">
+          <h2 class="tpc-card-title">5 Verificações Obrigatórias Antes de Publicar</h2>
+          <ol style="margin:0;padding-left:18px;font-size:13.5px;color:var(--fg-2);line-height:1.7;">
+            <li>Verificar a origem e a literalidade das frases.</li>
+            <li>Confirmar a atribuição exata ao autor citado.</li>
+            <li>Identificar paráfrases como paráfrases, sem apresentá-las como citações literais.</li>
+            <li>Revisar recomendações numéricas (ex.: percentuais de risco) e afirmações absolutas.</li>
+            <li>Contextualizar ideias individuais para que não sejam interpretadas como regras universais.</li>
+          </ol>
+        </div>
+
+        <div class="tpc-card">
+          <h2 class="tpc-card-title">Arquivos-Fonte no Repositório</h2>
+          <ul style="margin:0;padding-left:18px;font-size:13.5px;color:var(--fg-2);line-height:1.7;">
+            <li><code>03_Carrosseis/Market_Wizards/market-wizards-by-tema.md</code> (estrutura T01 a T20 para Canva).</li>
+            <li><code>03_Carrosseis/Market_Wizards/market-wizards-by-author.md</code> (organização por autor).</li>
+            <li><code>03_Carrosseis/Market_Wizards/planilha-mestre-market-wizards-by-tema.csv</code> (planilha mestre).</li>
+            <li><code>02_Artes_Canva/market wizards/market-wizards-citations.csv</code> (citações originais).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tpc-copy-box" style="margin-top:20px;">
+        <div class="tpc-copy-head">
+          <div class="tpc-copy-meta"><span class="tpc-pill">Padronização de Série</span><span class="tpc-copy-title">Título e Disclaimer Padrão para Legendas</span></div>
+          <button type="button" class="tpc-btn tpc-btn-sm" onclick="copyTextFrom(this, 'mw-padrao')">Copiar Padrão</button>
+        </div>
+        <div id="mw-padrao" class="tpc-copy-body" data-editable="mw-padrao">MARKET WIZARDS | Lições dos grandes traders
+
+[Resumo contextualizado do tema — sem apresentar opiniões individuais como regra universal.]
+
+Nota editorial: As reflexões acima refletem a experiência individual dos entrevistados na série Market Wizards e têm caráter exclusivamente educativo, não constituindo recomendação operacional ou garantia de resultado.
+
+Salve para revisar antes da próxima sessão.
+#TradingPlanClub #MarketWizards #Trading #GestaoDeRisco #DisciplinaOperacional</div>
+      </div>
+    </section>
+
+    <!-- ABA 2: 20 TEMAS -->
+    <section id="tab-temas" class="tpc-tab-panel">
+      <div class="tpc-section-head" style="margin-top:0;">
+        <div>
+          <h2 class="tpc-section-title">Índice dos 20 Carrosséis Temáticos (T01–T20)</h2>
+          <p class="tpc-section-sub">T01, T05 e T18 estão priorizados no primeiro ciclo de 30 dias.</p>
+        </div>
+      </div>
+
+      <div class="tpc-filter-bar">
+        <input type="text" id="mwSearch" class="tpc-input" placeholder="Buscar tema (ex.: stop, risco, paciência)..." oninput="filterMw()" />
+        <button type="button" class="tpc-filter-chip is-active" onclick="setMwFilter(this, 'ALL')">Todos (20)</button>
+        <button type="button" class="tpc-filter-chip" onclick="setMwFilter(this, 'CICLO1')">Ciclo 30 Dias (3)</button>
+        <button type="button" class="tpc-filter-chip" onclick="setMwFilter(this, 'FILA')">Fila Editorial (17)</button>
+      </div>
+
+      <div id="mwGrid" class="tpc-grid-3"></div>
+    </section>
+
+    <!-- ABA 3: CHECKLIST -->
+    <section id="tab-checklist" class="tpc-tab-panel">
+      <div class="tpc-section-head" style="margin-top:0;">
+        <div><h2 class="tpc-section-title">Checklist de Compliance — Market Wizards</h2></div>
+        <span id="tpcCheckProgress" class="tpc-pill tpc-pill-tape">0 / 5 concluídos</span>
+      </div>
+      <ul class="tpc-checklist">
+        <li class="tpc-check-item"><input type="checkbox" data-check-id="mw_1"><span>Conferir literalidade e autoria em <code>market-wizards-citations.csv</code> antes de publicar cada tema.</span></li>
+        <li class="tpc-check-item"><input type="checkbox" data-check-id="mw_2"><span>Substituir percentuais numéricos absolutos por contextualização educativa.</span></li>
+        <li class="tpc-check-item"><input type="checkbox" data-check-id="mw_3"><span>Revisar T01 (Corte as perdas) — publicação 02 do calendário (25/11).</span></li>
+        <li class="tpc-check-item"><input type="checkbox" data-check-id="mw_4"><span>Revisar T05 (Paciência e espera) — publicação 04 do calendário (30/11).</span></li>
+        <li class="tpc-check-item"><input type="checkbox" data-check-id="mw_5"><span>Revisar T18 (O papel do stop) — publicação 09 do calendário (11/12).</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="tpc-footer">
+    <div class="tpc-footer-inner">
+      <span>Campanha: cp-market-wizards — TradingPlan Club</span>
+      <span><a href="../../../index.html">Voltar ao Painel Central</a></span>
+    </div>
+  </footer>
+
+  <script src="../_shared/playbook.js"></script>
+  <script>
+    const MW_THEMES = [
+      { id: 'T01', titulo: 'Corte as Perdas (O Mandamento N. 1)', status: 'CICLO1' },
+      { id: 'T02', titulo: 'Gestão de Risco (Proteja seu Capital)', status: 'FILA' },
+      { id: 'T03', titulo: 'Psicologia do Trader (Controle Emocional)', status: 'FILA' },
+      { id: 'T04', titulo: 'Disciplina (O Pilar do Sucesso)', status: 'FILA' },
+      { id: 'T05', titulo: 'Paciência e Espera (A Arte de Não Operar)', status: 'CICLO1' },
+      { id: 'T06', titulo: 'Convicção e Posição (Mantenha o que Funciona)', status: 'FILA' },
+      { id: 'T07', titulo: 'Ego e Humildade (O Inimigo Interno)', status: 'FILA' },
+      { id: 'T08', titulo: 'Aprendizado com Erros (A Escola do Mercado)', status: 'FILA' },
+      { id: 'T09', titulo: 'Contrarianismo (Pense Contra a Turba)', status: 'FILA' },
+      { id: 'T10', titulo: 'Tendência e Sistema (Siga o Fluxo)', status: 'FILA' },
+      { id: 'T11', titulo: 'Adaptação e Flexibilidade (Mude Quando Precisar)', status: 'FILA' },
+      { id: 'T12', titulo: 'Trabalho Duro e Dever de Casa', status: 'FILA' },
+      { id: 'T13', titulo: 'Intuição e Instinto (Leitura de Experiência)', status: 'FILA' },
+      { id: 'T14', titulo: 'Ganância e Excesso (O que Destrói Traders)', status: 'FILA' },
+      { id: 'T15', titulo: 'Vida Equilibrada (Além do Mercado)', status: 'FILA' },
+      { id: 'T16', titulo: 'Survivalismo (Longevidade no Mercado)', status: 'FILA' },
+      { id: 'T17', titulo: 'Tamanho de Posição (O Equilíbrio Certo)', status: 'FILA' },
+      { id: 'T18', titulo: 'O Papel do Stop (A Regra de Ouro)', status: 'CICLO1' },
+      { id: 'T19', titulo: 'Simplicidade e Senso Comum', status: 'FILA' },
+      { id: 'T20', titulo: 'Coragem (O que Separa os que Ficam)', status: 'FILA' }
+    ];
+
+    let mwFilter = 'ALL';
+
+    function setMwFilter(btn, f) {
+      mwFilter = f;
+      document.querySelectorAll('#tab-temas .tpc-filter-chip').forEach((c) => c.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      filterMw();
+    }
+
+    function filterMw() {
+      const q = (document.getElementById('mwSearch').value || '').toLowerCase().trim();
+      const grid = document.getElementById('mwGrid');
+      const list = MW_THEMES.filter((t) => {
+        const matchF = mwFilter === 'ALL' || t.status === mwFilter;
+        const matchQ = !q || t.titulo.toLowerCase().includes(q) || t.id.toLowerCase().includes(q);
+        return matchF && matchQ;
+      });
+      grid.innerHTML = list.map((t) => {
+        const headerText = `MARKET WIZARDS | ${t.id} — ${t.titulo}`;
+        return `
+          <div class="tpc-card" style="padding:14px;">
+            <div class="tpc-card-header">
+              <span class="tpc-pill">${t.id}</span>
+              <span class="tpc-pill ${t.status === 'CICLO1' ? 'tpc-pill-bull' : ''}">${t.status === 'CICLO1' ? 'Ciclo 30D' : 'Fila Editorial'}</span>
+            </div>
+            <strong style="font-size:14.5px;color:var(--fg-1);">${t.titulo}</strong>
+            <button type="button" class="tpc-btn tpc-btn-sm" style="align-self:flex-start;margin-top:auto;" onclick="copyRawText(this, '${headerText.replace(/'/g, "\\'")}')">Copiar Título</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', filterMw);
+  </script>
+</body>
+
+</html>

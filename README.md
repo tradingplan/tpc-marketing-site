@@ -20,7 +20,7 @@ A métrica central não é o crescimento isolado de seguidores. O trabalho deve 
 |---|---|---|
 | **MyTrading.Life** | SaaS para gestão da atividade do trader, acompanhamento operacional e análise comportamental com IA. | https://pro.tradingplan.com.br/ |
 | **MyQuant Trader** | SaaS de inteligência quantitativa de mercado, com recursos relacionados a GEX, opções, fluxo institucional e correlações macro. | https://myquant.pro/ |
-| **Guia de Futuros dos EUA** | E-book educativo sobre mercados futuros americanos, incluindo índices, moedas e commodities. | https://tradingplan.com.br/guia-futuros/ |
+| **Guia de Futuros dos EUA** | E-book educativo sobre mercados futuros americanos, incluindo índices, moedas e commodities. | https://tradingplan.com.br/pv/guia-do-trader-de-futuros-dos-eua/ |
 | **Price Action Master** | Aplicativo Android educacional sobre Price Action. | https://play.google.com/store/apps/details?id=br.com.tradingplan.priceactionmaster |
 | **Trading Mindset & Discipline** | Aplicativo Android voltado à disciplina operacional, controle emocional, proteção de capital e execução de planos. | https://play.google.com/store/apps/details?id=br.com.tradingplan.tradingmindset |
 | **Tarot Trader** | Aplicativo de reflexão comportamental que utiliza arquétipos e exercícios de autoavaliação para estimular a observação de padrões do trader. | Link público de divulgação ainda não definido. |
@@ -232,3 +232,17 @@ Curtidas e seguidores podem ser observados, mas não devem ser tratados isoladam
 Este arquivo descreve as diretrizes gerais do projeto. Quando houver mudança aprovada de posicionamento, produtos, identidade visual, cadência ou fluxo de trabalho, atualizar este documento para manter o repositório como referência confiável.
 
 Não registrar como concluídas atividades que ainda estejam em planejamento ou produção. Calendários, pautas e materiais devem refletir o estado real do trabalho.
+
+---
+
+## Playbook Interativo de Campanhas (`index.html`)
+
+O repositório conta com um **Playbook Central Interativo** em [`./index.html`](./index.html) (100% offline, alinhado ao Design System oficial do TradingPlan Club) com cópia em 1 clique, checklists persistentes em `localStorage` e **Modo Revisor** (`Editar Textos` + `Baixar HTML`).
+
+| Pasta | Campanha | Visualizador |
+|---|---|---|
+| `cp-ecossistema-30d/` | Ecossistema TPC & Calendário 30 Dias (MyTrading.Life) | [`index.html`](./01_Calendario_Editorial/Planejamento_Campanhas/cp-ecossistema-30d/index.html) |
+| `cp-trading-mindset/` | Trading Mindset & Discipline (Trader PRO + 20 Setups) | [`index.html`](./01_Calendario_Editorial/Planejamento_Campanhas/cp-trading-mindset/index.html) |
+| `cp-tarot-trader/` | Tarot Trader — 22 Arquétipos & Copy IG/WhatsApp | [`index.html`](./01_Calendario_Editorial/Planejamento_Campanhas/cp-tarot-trader/index.html) |
+| `cp-market-wizards/` | Acervo Market Wizards — 20 Carrosséis & Compliance | [`index.html`](./01_Calendario_Editorial/Planejamento_Campanhas/cp-market-wizards/index.html) |
+| `cp-educativos-quant/` | Educativos, MyQuant Trader & Guia de Futuros dos EUA | [`index.html`](./01_Calendario_Editorial/Planejamento_Campanhas/cp-educativos-quant/index.html) |

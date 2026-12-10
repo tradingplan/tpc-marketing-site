@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TradingPlan Club — Painel Central de Campanhas de Marketing</title>
+  <link rel="icon" href="./05_Identidade_Visual/Logos/favicon.ico" />
+  <link rel="stylesheet" href="./05_Identidade_Visual/Design_System/colors_and_type.css" />
+  <link rel="stylesheet" href="./01_Calendario_Editorial/Planejamento_Campanhas/_shared/playbook.css" />
+</head>
+
+<body data-campaign-id="central">
+  <header class="tpc-topbar">
+    <div class="tpc-topbar-inner">
+      <a href="./index.html" class="tpc-brand">
+        <img src="./05_Identidade_Visual/Logos/tpc-logo-430x102-white.png" alt="TradingPlan Club" class="tpc-brand-logo" />
+        <div class="tpc-brand-divider"></div>
+        <div class="tpc-brand-meta">
+          <span class="tpc-brand-eyebrow">Playbook de Marketing e Aquisição</span>
+          <span class="tpc-brand-title">Painel Central de Campanhas</span>
+        </div>
+      </a>
+      <div class="tpc-topbar-actions">
+        <a href="./05_Identidade_Visual/Design_System/index.html" target="_blank" class="tpc-btn tpc-btn-dark">Design System</a>
+        <a href="./05_Identidade_Visual/Design_System/ui_kits/social/index.html" target="_blank" class="tpc-btn tpc-btn-dark">UI Kit Social</a>
+        <button type="button" id="btnThemeToggle" class="tpc-btn tpc-btn-dark" onclick="toggleTpcTheme()">Tema Escuro</button>
+        <button type="button" class="tpc-btn tpc-btn-tape" onclick="openModal('modalGuiaCentral')">Guia do Playbook</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="tpc-main">
+    <!-- Paleta Oficial -->
+    <section class="tpc-palette-strip" aria-label="Paleta Oficial TradingPlan">
+      <div class="tpc-palette-label">Paleta Oficial TradingPlan (Clique para copiar HEX)</div>
+      <div class="tpc-swatches">
+        <button type="button" class="tpc-swatch-btn" onclick="copyHex(this, '#0E0E0E')"><span class="tpc-swatch-dot" style="background:#0E0E0E"></span>Ink #0E0E0E</button>
+        <button type="button" class="tpc-swatch-btn" onclick="copyHex(this, '#F7F5F0')"><span class="tpc-swatch-dot" style="background:#F7F5F0"></span>Paper #F7F5F0</button>
+        <button type="button" class="tpc-swatch-btn" onclick="copyHex(this, '#FFFFFF')"><span class="tpc-swatch-dot" style="background:#FFFFFF"></span>Pure #FFFFFF</button>
+        <button type="button" class="tpc-swatch-btn" onclick="copyHex(this, '#2A2A2A')"><span class="tpc-swatch-dot" style="background:#2A2A2A"></span>Graphite-1 #2A2A2A</button>
+        <button type="button" class="tpc-swatch-btn" onclick="copyHex(this, '#5A5A5A')"><span class="tpc-swatch-dot" style="background:#5A5A5A"></span>Graphite-2 #5A5A5A</button>
+        <button type="button" class="tpc-swatch-btn" onclick="copyHex(this, '#D6D2C9')"><span class="tpc-swatch-dot" style="background:#D6D2C9"></span>Graphite-4 #D6D2C9</button>
+        <button type="button" class="tpc-swatch-btn" onclick="copyHex(this, '#FFD84D')"><span class="tpc-swatch-dot" style="background:#FFD84D"></span>Tape #FFD84D</button>
+        <button type="button" class="tpc-swatch-btn" onclick="copyHex(this, '#1FA938')"><span class="tpc-swatch-dot" style="background:#1FA938"></span>Bull #1FA938</button>
+        <button type="button" class="tpc-swatch-btn" onclick="copyHex(this, '#E22A22')"><span class="tpc-swatch-dot" style="background:#E22A22"></span>Bear #E22A22</button>
+      </div>
+    </section>
+
+    <!-- Campanhas Ativas -->
+    <div class="tpc-section-head">
+      <div>
+        <h1 class="tpc-section-title">Campanhas Ativas (Hubs Interativos)</h1>
+        <p class="tpc-section-sub">Abra qualquer campanha para acessar copies slide a slide, roteiros, scripts de WhatsApp, checklists e Modo Revisor.</p>
+      </div>
+      <span class="tpc-pill tpc-pill-ink">5 Campanhas Estruturadas</span>
+    </div>
+
+    <div class="tpc-grid">
+      <!-- 1. Ecossistema 30D -->
+      <article class="tpc-card">
+        <div class="tpc-card-header">
+          <span class="tpc-pill">cp-ecossistema-30d/</span>
+          <span class="tpc-pill tpc-pill-bull">Prioridade 1</span>
+        </div>
+        <h2 class="tpc-card-title">Ecossistema TPC &amp; Calendário 30 Dias (MyTrading.Life)</h2>
+        <p class="tpc-card-desc">Plano de distribuição de 13 publicações em 4 pilares, argumentos de Business Intelligence e Career ROI do MyTrading.Life, além dos 3 carrosséis institucionais/técnicos do TPC.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;">
+          <span class="tpc-pill">13 Publicações</span>
+          <span class="tpc-pill">3 Carrosséis TPC</span>
+          <span class="tpc-pill">MyTrading.Life</span>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:8px;">
+          <a href="./01_Calendario_Editorial/Planejamento_Campanhas/cp-ecossistema-30d/index.html" class="tpc-btn tpc-btn-primary">Abrir Campanha</a>
+          <a href="https://pro.tradingplan.com.br/" target="_blank" rel="noopener" class="tpc-btn">Produto ↗</a>
+        </div>
+      </article>
+
+      <!-- 2. Trading Mindset -->
+      <article class="tpc-card">
+        <div class="tpc-card-header">
+          <span class="tpc-pill">cp-trading-mindset/</span>
+          <span class="tpc-pill tpc-pill-tape">Lançamento v1.1.0</span>
+        </div>
+        <h2 class="tpc-card-title">Trading Mindset &amp; Discipline (Trader PRO + 20 Setups)</h2>
+        <p class="tpc-card-desc">Campanha completa de conversão para o plano Trader PRO: oferta, personas, funil, guia das landing pages /v1 e /v2, roteiros de Reels/Shorts e biblioteca dos 20 setups operacionais.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;">
+          <span class="tpc-pill">20 Setups</span>
+          <span class="tpc-pill">Roteiros de Vídeo</span>
+          <span class="tpc-pill">LPs /v1 e /v2</span>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:8px;">
+          <a href="./01_Calendario_Editorial/Planejamento_Campanhas/cp-trading-mindset/index.html" class="tpc-btn tpc-btn-primary">Abrir Campanha</a>
+          <a href="https://play.google.com/store/apps/details?id=br.com.tradingplan.tradingmindset" target="_blank" rel="noopener" class="tpc-btn">Google Play ↗</a>
+        </div>
+      </article>
+
+      <!-- 3. Tarot Trader -->
+      <article class="tpc-card">
+        <div class="tpc-card-header">
+          <span class="tpc-pill">cp-tarot-trader/</span>
+          <span class="tpc-pill">Oráculo Comportamental</span>
+        </div>
+        <h2 class="tpc-card-title">Tarot Trader — 22 Arquétipos &amp; Copy IG/WhatsApp</h2>
+        <p class="tpc-card-desc">Kit completo de divulgação educativa e comportamental: carrosséis para Instagram, sequências de WhatsApp, prompt de apresentação e catálogo explorável dos 22 arcanos do trader.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;">
+          <span class="tpc-pill">22 Arcanos (JSON)</span>
+          <span class="tpc-pill">Carrosséis IG</span>
+          <span class="tpc-pill">Scripts WhatsApp</span>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:8px;">
+          <a href="./01_Calendario_Editorial/Planejamento_Campanhas/cp-tarot-trader/index.html" class="tpc-btn tpc-btn-primary">Abrir Campanha</a>
+        </div>
+      </article>
+
+      <!-- 4. Market Wizards -->
+      <article class="tpc-card">
+        <div class="tpc-card-header">
+          <span class="tpc-pill">cp-market-wizards/</span>
+          <span class="tpc-pill">Série Permanente</span>
+        </div>
+        <h2 class="tpc-card-title">Acervo Market Wizards — 20 Carrosséis por Tema e Autor</h2>
+        <p class="tpc-card-desc">Repositório editorial organizado com os 20 carrosséis temáticos prontos para o Canva, índice por autor e checklist obrigatório de verificação de citações e contexto.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;">
+          <span class="tpc-pill">20 Temas (T01-T20)</span>
+          <span class="tpc-pill">Índice por Autor</span>
+          <span class="tpc-pill">Compliance</span>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:8px;">
+          <a href="./01_Calendario_Editorial/Planejamento_Campanhas/cp-market-wizards/index.html" class="tpc-btn tpc-btn-primary">Abrir Campanha</a>
+        </div>
+      </article>
+
+      <!-- 5. Educativos & Quant -->
+      <article class="tpc-card">
+        <div class="tpc-card-header">
+          <span class="tpc-pill">cp-educativos-quant/</span>
+          <span class="tpc-pill tpc-pill-bull">Prioridade 2</span>
+        </div>
+        <h2 class="tpc-card-title">Educativos, MyQuant Trader &amp; Guia de Futuros dos EUA</h2>
+        <p class="tpc-card-desc">Carrosséis educativos prontos (Risk-Reward, Support/Resistance, Saber Parar, Mercado de Opções) integrados ao posicionamento do MyQuant Trader, Price Action Master e Guia de Futuros.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;">
+          <span class="tpc-pill">4 Carrosséis Educativos</span>
+          <span class="tpc-pill">MyQuant Trader</span>
+          <span class="tpc-pill">Guia Futuros</span>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:8px;">
+          <a href="./01_Calendario_Editorial/Planejamento_Campanhas/cp-educativos-quant/index.html" class="tpc-btn tpc-btn-primary">Abrir Campanha</a>
+          <a href="https://myquant.pro/" target="_blank" rel="noopener" class="tpc-btn">MyQuant ↗</a>
+        </div>
+      </article>
+    </div>
+
+    <!-- Ecossistema de Produtos -->
+    <div class="tpc-section-head">
+      <div>
+        <h2 class="tpc-section-title">Ecossistema de Produtos &amp; Prioridade Comercial</h2>
+        <p class="tpc-section-sub">A métrica central é atrair público qualificado e conduzi-lo a conhecer, testar e utilizar os produtos.</p>
+      </div>
+    </div>
+
+    <div class="tpc-table-wrap">
+      <table class="tpc-table">
+        <thead>
+          <tr>
+            <th>Prioridade</th>
+            <th>Produto</th>
+            <th>Categoria</th>
+            <th>Proposta Central</th>
+            <th>Destino Oficial</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tpc-pill tpc-pill-bull">1 — Core</span></td>
+            <td><strong>MyTrading.Life</strong></td>
+            <td>SaaS</td>
+            <td>Gestão da atividade do trader (Career ROI, Pocket ROI), importador Profit/MT5 e análise comportamental com IA.</td>
+            <td><a href="https://pro.tradingplan.com.br/" target="_blank" rel="noopener">pro.tradingplan.com.br ↗</a></td>
+          </tr>
+          <tr>
+            <td><span class="tpc-pill tpc-pill-bull">2 — Core</span></td>
+            <td><strong>MyQuant Trader</strong></td>
+            <td>SaaS</td>
+            <td>Inteligência quantitativa de mercado: GEX, opções, fluxo institucional e correlações macro (Ouro, S&amp;P 500, Nasdaq, HSI).</td>
+            <td><a href="https://myquant.pro/" target="_blank" rel="noopener">myquant.pro ↗</a></td>
+          </tr>
+          <tr>
+            <td><span class="tpc-pill">Entrada / PRO</span></td>
+            <td><strong>Trading Mindset &amp; Discipline</strong></td>
+            <td>App Android / Web</td>
+            <td>Disciplina operacional, protocolo pré-pregão, S.O.S Anti-Tilt, audioteca e biblioteca de 20 estratégias.</td>
+            <td><a href="https://play.google.com/store/apps/details?id=br.com.tradingplan.tradingmindset" target="_blank" rel="noopener">Google Play ↗</a></td>
+          </tr>
+          <tr>
+            <td><span class="tpc-pill">Entrada</span></td>
+            <td><strong>Price Action Master</strong></td>
+            <td>App Android</td>
+            <td>Aplicativo educacional sobre leitura e análise técnica de Price Action.</td>
+            <td><a href="https://play.google.com/store/apps/details?id=br.com.tradingplan.priceactionmaster" target="_blank" rel="noopener">Google Play ↗</a></td>
+          </tr>
+          <tr>
+            <td><span class="tpc-pill">Entrada</span></td>
+            <td><strong>Guia de Futuros dos EUA</strong></td>
+            <td>E-book</td>
+            <td>Material educativo sobre mercados futuros americanos (índices, moedas e commodities).</td>
+            <td><a href="https://tradingplan.com.br/pv/guia-do-trader-de-futuros-dos-eua/" target="_blank" rel="noopener">Página do Guia ↗</a></td>
+          </tr>
+          <tr>
+            <td><span class="tpc-pill">Relacionamento</span></td>
+            <td><strong>Tarot Trader</strong></td>
+            <td>App Comportamental</td>
+            <td>Reflexão comportamental com 22 arquétipos e testes de autoavaliação (sem caráter preditivo).</td>
+            <td>Link público a definir</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Agenda Editorial 30 Dias -->
+    <div class="tpc-section-head">
+      <div>
+        <h2 class="tpc-section-title">Agenda Editorial — Ciclo de 30 Dias (13 Publicações)</h2>
+        <p class="tpc-section-sub">Cadência de 3 publicações por semana (Seg/Qua/Sex) distribuídas entre os 4 pilares editoriais.</p>
+      </div>
+      <span id="tpcCheckProgress" class="tpc-pill tpc-pill-tape">0 / 13 concluídos</span>
+    </div>
+
+    <div class="tpc-filter-bar">
+      <button type="button" class="tpc-filter-chip is-active" onclick="filterAgenda(this, 'ALL')">Todos (13)</button>
+      <button type="button" class="tpc-filter-chip" onclick="filterAgenda(this, 'Fundamentos')">Fundamentos</button>
+      <button type="button" class="tpc-filter-chip" onclick="filterAgenda(this, 'Método')">Método</button>
+      <button type="button" class="tpc-filter-chip" onclick="filterAgenda(this, 'Aplicação')">Aplicação</button>
+      <button type="button" class="tpc-filter-chip" onclick="filterAgenda(this, 'Evolução')">Evolução</button>
+    </div>
+
+    <div class="tpc-table-wrap">
+      <table class="tpc-table" id="agendaTable">
+        <thead>
+          <tr>
+            <th>Status</th>
+            <th># / Data</th>
+            <th>Pilar</th>
+            <th>Tema da Publicação</th>
+            <th>Produto</th>
+            <th>Formato</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-pilar="Fundamentos">
+            <td><label class="tpc-check-item" style="padding:4px 8px;margin:0;"><input type="checkbox" data-check-id="cal_01"><span>Feito</span></label></td>
+            <td class="mono">01 · Seg 23/11</td>
+            <td><span class="tpc-pill">Fundamentos</span></td>
+            <td>TradingPlan Club: um ecossistema para traders</td>
+            <td>Ecossistema TPC</td>
+            <td>Carrossel institucional</td>
+          </tr>
+          <tr data-pilar="Fundamentos">
+            <td><label class="tpc-check-item" style="padding:4px 8px;margin:0;"><input type="checkbox" data-check-id="cal_02"><span>Feito</span></label></td>
+            <td class="mono">02 · Qua 25/11</td>
+            <td><span class="tpc-pill">Fundamentos</span></td>
+            <td>Market Wizards T01 — Corte as perdas</td>
+            <td>Trading Mindset</td>
+            <td>Carrossel existente</td>
+          </tr>
+          <tr data-pilar="Aplicação">
+            <td><label class="tpc-check-item" style="padding:4px 8px;margin:0;"><input type="checkbox" data-check-id="cal_03"><span>Feito</span></label></td>
+            <td class="mono">03 · Sex 27/11</td>
+            <td><span class="tpc-pill tpc-pill-bull">Aplicação</span></td>
+            <td>MyTrading.Life — Organize sua carreira como trader</td>
+            <td>MyTrading.Life</td>
+            <td>Carrossel demonstrativo</td>
+          </tr>
+          <tr data-pilar="Fundamentos">
+            <td><label class="tpc-check-item" style="padding:4px 8px;margin:0;"><input type="checkbox" data-check-id="cal_04"><span>Feito</span></label></td>
+            <td class="mono">04 · Seg 30/11</td>
+            <td><span class="tpc-pill">Fundamentos</span></td>
+            <td>Market Wizards T05 — Paciência e espera</td>
+            <td>Trading Mindset</td>
+            <td>Carrossel existente</td>
+          </tr>
+          <tr data-pilar="Aplicação">
+            <td><label class="tpc-check-item" style="padding:4px 8px;margin:0;"><input type="checkbox" data-check-id="cal_05"><span>Feito</span></label></td>
+            <td class="mono">05 · Qua 02/12</td>
+            <td><span class="tpc-pill tpc-pill-bull">Aplicação</span></td>
+            <td>MyQuant Trader — O que existe além do gráfico de preços?</td>
+            <td>MyQuant Trader</td>
+            <td>Carrossel demonstrativo</td>
+          </tr>
+          <tr data-pilar="Evolução">
+            <td><label class="tpc-check-item" style="padding:4px 8px;margin:0;"><input type="checkbox" data-check-id="cal_06"><span>Feito</span></label></td>
+            <td class="mono">06 · Sex 04/12</td>
+            <td><span class="tpc-pill tpc-pill-tape">Evolução</span></td>
+            <td>Tarot Trader — Você conhece seus padrões comportamentais?</td>
+            <td>Tarot Trader</td>
+            <td>Carrossel editorial</td>
+          </tr>
+          <tr data-pilar="Fundamentos">
+            <td><label class="tpc-check-item" style="padding:4px 8px;margin:0;"><input type="checkbox" data-check-id="cal_07"><span>Feito</span></label></td>
+            <td class="mono">07 · Seg 07/12</td>
+            <td><span class="tpc-pill">Fundamentos</span></td>
+            <td>Guia de Futuros dos EUA — Conheça os mercados futuros americanos</td>
+            <td>Guia de Futuros</td>
+            <td>Carrossel educativo</td>
+          </tr>
+          <tr data-pilar="Aplicação">
+            <td><label class="tpc-check-item" style="padding:4px 8px;margin:0;"><input type="checkbox" data-check-id="cal_08"><span>Feito</span></label></td>
+            <td class="mono">08 · Qua 09/12</td>
+            <td><span class="tpc-pill tpc-pill-bull">Aplicação</span></td>
+            <td>MyTrading.Life — A importância de acompanhar seu comportamento</td>
+            <td>MyTrading.Life</td>
+            <td>Demonstração de tela</td>
+          </tr>
+          <tr data-pilar="Método">
+            <td><label class="tpc-check-item" style="padding:4px 8px;margin:0;"><input type="checkbox" data-check-id="cal_09"><span>Feito</span></label></td>
+            <td class="mono">09 · Sex 11/12</td>
+            <td><span class="tpc-pill tpc-pill-ink">Método</span></td>
+            <td>Market Wizards T18 — O papel do stop</td>
+            <td>Trading Mindset</td>
+            <td>Carrossel existente</td>
+          </tr>
+          <tr data-pilar="Aplicação">
+            <td><label class="tpc-check-item" style="padding:4px 8px;margin:0;"><input type="checkbox" data-check-id="cal_10"><span>Feito</span></label></td>
+            <td class="mono">10 · Seg 14/12</td>
+            <td><span class="tpc-pill tpc-pill-bull">Aplicação</span></td>
+            <td>MyQuant Trader — GEX e opções para interpretar o mercado</td>
+            <td>MyQuant Trader</td>
+            <td>Carrossel técnico</td>
+          </tr>
+          <tr data-pilar="Evolução">
+            <td><label class="tpc-check-item" style="padding:4px 8px;margin:0;"><input type="checkbox" data-check-id="cal_11"><span>Feito</span></label></td>
+            <td class="mono">11 · Qua 16/12</td>
+            <td><span class="tpc-pill tpc-pill-tape">Evolução</span></td>
+            <td>Trading Mindset &amp; Discipline — Disciplina não acontece por acaso</td>
+            <td>Trading Mindset</td>
+            <td>Demonstração de app</td>
+          </tr>
+          <tr data-pilar="Fundamentos">
+            <td><label class="tpc-check-item" style="padding:4px 8px;margin:0;"><input type="checkbox" data-check-id="cal_12"><span>Feito</span></label></td>
+            <td class="mono">12 · Sex 18/12</td>
+            <td><span class="tpc-pill">Fundamentos</span></td>
+            <td>Price Action Master — Conhecimento técnico para interpretar o preço</td>
+            <td>Price Action Master</td>
+            <td>Carrossel educativo</td>
+          </tr>
+          <tr data-pilar="Aplicação">
+            <td><label class="tpc-check-item" style="padding:4px 8px;margin:0;"><input type="checkbox" data-check-id="cal_13"><span>Feito</span></label></td>
+            <td class="mono">13 · Seg 21/12</td>
+            <td><span class="tpc-pill tpc-pill-bull">Aplicação</span></td>
+            <td>MyTrading.Life — Sua atividade de trading merece gestão profissional</td>
+            <td>MyTrading.Life</td>
+            <td>Carrossel comercial</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Templates e Regras -->
+    <div class="tpc-section-head">
+      <div>
+        <h2 class="tpc-section-title">Referência Rápida: Templates Canva &amp; Compliance Editorial</h2>
+        <p class="tpc-section-sub">Os 21 templates oficiais estão em 05_Identidade_Visual/Templates_Canva/.</p>
+      </div>
+    </div>
+
+    <div class="tpc-grid-2">
+      <div class="tpc-card">
+        <h3 class="tpc-card-title">Mapa de Templates Canva (01 a 21)</h3>
+        <ul style="margin:0;padding-left:18px;font-size:13.5px;color:var(--fg-2);line-height:1.65;">
+          <li><strong>Feed Quadrado (1080x1080):</strong> 01-quote, 02-cheatsheet, 03-course-promo, 04-regra-de-ouro</li>
+          <li><strong>Feed Retrato (1080x1350):</strong> 05-ebook, 06-stat</li>
+          <li><strong>Stories (1080x1920):</strong> 07-tip, 08-countdown + Daily Briefing UI Kit</li>
+          <li><strong>Reels &amp; Shorts:</strong> 09-instagram-reel-cover, 17-tiktok-cover, 18-youtube-short-cover</li>
+          <li><strong>Carrossel Instagram:</strong> 10-carousel-01-cover, 11-carousel-02-content, 12-carousel-03-cta</li>
+          <li><strong>Facebook, X e YouTube:</strong> 13 a 16 (FB/X) e 19 a 21 (YouTube Thumbs)</li>
+        </ul>
+      </div>
+
+      <div class="tpc-card">
+        <h3 class="tpc-card-title">Regras Inegociáveis de Marca e Compliance</h3>
+        <ul style="margin:0;padding-left:18px;font-size:13.5px;color:var(--fg-2);line-height:1.65;">
+          <li><strong>Sem promessas financeiras:</strong> nunca prometer rentabilidade, aprovação em mesas proprietárias ou ganhos rápidos.</li>
+          <li><strong>Sem emojis e sem gradientes:</strong> manter estética editorial sóbria, técnica e monocromática.</li>
+          <li><strong>Bull e Bear com critério:</strong> verde (#1FA938) e vermelho (#E22A22) apenas para alta/baixa e métricas.</li>
+          <li><strong>Tarot Trader:</strong> ferramenta educativa e comportamental; nunca apresentar como previsão ou sinal.</li>
+          <li><strong>Market Wizards:</strong> verificar literalidade, autoria e diferenciar paráfrase de citação direta.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer class="tpc-footer">
+    <div class="tpc-footer-inner">
+      <span>TradingPlan Club — Playbook Central de Marketing (100% Offline)</span>
+      <span>Design System: Ink #0E0E0E / Paper #F7F5F0 / ITC Eras + Open Sans + JetBrains Mono</span>
+    </div>
+  </footer>
+
+  <!-- Modal Guia -->
+  <div id="modalGuiaCentral" class="tpc-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalGuiaTitle">
+    <div class="tpc-modal">
+      <div class="tpc-modal-head">
+        <strong id="modalGuiaTitle">Guia do Playbook — TradingPlan Club</strong>
+        <button type="button" class="tpc-btn tpc-btn-sm" onclick="closeModal('modalGuiaCentral')">Fechar</button>
+      </div>
+      <div class="tpc-modal-body">
+        <p><strong>1. Estrutura do Hub:</strong> Cada card em <em>Campanhas Ativas</em> abre um visualizador interativo autossuficiente (<code>index.html</code>) com todos os textos, carrosséis, roteiros e checklists daquela frente.</p>
+        <p><strong>2. Botões de Cópia em 1 Clique:</strong> Em todas as campanhas, cada slide, legenda, roteiro ou script possui um botão <em>Copiar</em> para transferência imediata ao Canva ou Meta Business Suite.</p>
+        <p><strong>3. Modo Revisor (Sem Código):</strong> Dentro de qualquer campanha, clique em <em>Editar Textos</em> na barra superior para alterar qualquer copy diretamente na tela. As alterações ficam salvas no navegador e podem ser exportadas com <em>Baixar HTML</em>.</p>
+        <p><strong>4. Checklists Persistentes:</strong> O progresso marcado na Agenda de 30 Dias e nos checklists das campanhas é salvo automaticamente no <code>localStorage</code> do navegador.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="./01_Calendario_Editorial/Planejamento_Campanhas/_shared/playbook.js"></script>
+  <script>
+    function filterAgenda(btn, pilar) {
+      document.querySelectorAll('.tpc-filter-chip').forEach((c) => c.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      document.querySelectorAll('#agendaTable tbody tr').forEach((row) => {
+        row.style.display = (pilar === 'ALL' || row.dataset.pilar === pilar) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+
+</html>
