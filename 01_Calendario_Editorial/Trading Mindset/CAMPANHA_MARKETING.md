@@ -65,9 +65,7 @@ Conteúdo de psicologia    Isca grátis: app (Play Store)     Remarketing
 
 **Duas portas de entrada:**
 1. **Direta:** anúncio → landing → checkout (público quente ou conteúdo de dor forte).
-2. **Via degustação:** anúncio/orgânico → instalar o app grátis (3 áudios + 3 estratégias) → paywall dentro do app → upgrade. O app já converte via `PaywallModal`.
-
-> ⚠️ **Compliance Google Play:** o app segue o modelo "Reader/multiplataforma" e **não exibe botão de compra direto** no paywall. Não adicionar links de checkout dentro do app. A venda acontece na web (landing).
+2. **Via degustação:** anúncio/orgânico → instalar o app grátis (3 áudios + 3 estratégias) → paywall dentro do app → upgrade in-app via Google Play (`PaywallModal`).
 
 ---
 

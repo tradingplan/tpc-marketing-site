@@ -4,7 +4,7 @@
 			"path": "."
 		},
 		{
-			"path": "../../azimuthnautica/campanhas-marketing"
+			"path": "../TradingPlan_Marketing"
 		}
 	],
 	"settings": {}

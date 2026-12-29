@@ -1,0 +1,335 @@
+{
+  "package": "Price Action Master Campaign — Editorial Phase 2",
+  "files": [
+    {
+      "path": "01-posts/README.md",
+      "size_bytes": 291,
+      "sha256": "350ab486c36994b425cc380821d4e2f10b4fe40ec1c68d03e07fd0c597e642d6"
+    },
+    {
+      "path": "01-posts/individual/POST-001-apresentacao-geral.md",
+      "size_bytes": 1622,
+      "sha256": "a3fe24f3c785e6a2556f30d31deffad0c840d02f09a0f341d5d2248f6dd26f5f"
+    },
+    {
+      "path": "02-stories/README.md",
+      "size_bytes": 763,
+      "sha256": "59833c8c706991a3129a2489c86c8d93c6f6265c75db06a6687a8028402735ba"
+    },
+    {
+      "path": "02-stories/individual/STORIES-QUIZ-CANDLESTICKS.md",
+      "size_bytes": 2484,
+      "sha256": "1a8d59a3d7531dab3692b6d207b582c726fd75113e5654420d2a817c083b58d5"
+    },
+    {
+      "path": "03-carrosseis/README.md",
+      "size_bytes": 899,
+      "sha256": "ed32810c4e750db2637205d70174bb331ed05b0f3662f1a9c3594fb730322609"
+    },
+    {
+      "path": "03-carrosseis/free-vs-pro.md",
+      "size_bytes": 2061,
+      "sha256": "de5345c718e9682b292f4a14f3f964ac73f58047cb6c18880b0eb05f877cc176"
+    },
+    {
+      "path": "03-carrosseis/individual/CAR-001-interpretar-doji.md",
+      "size_bytes": 1451,
+      "sha256": "ea6e773715ae3c57c4abf59954450cd0f9ff16d86ed16b7d3487548982bbebcc"
+    },
+    {
+      "path": "03-carrosseis/individual/CAR-002-erros-interpretar-candlesticks.md",
+      "size_bytes": 1456,
+      "sha256": "cf37aead980ebc9a39d7e84d69b7621da156c5f65d5062a2674764f5e5ac42a4"
+    },
+    {
+      "path": "03-carrosseis/individual/CAR-003-o-que-movimenta-o-mercado-hoje.md",
+      "size_bytes": 1342,
+      "sha256": "aa47db70df2f5c2dbf546750c7f6f1d1d28b8ef0f77a787cb4b91adfe683f195"
+    },
+    {
+      "path": "03-carrosseis/individual/CAR-004-conhece-o-ativo-que-opera.md",
+      "size_bytes": 1155,
+      "sha256": "6fe9c03781c897d3763de78dcf84d45f28e585b14c5f4da54fb764bb9fecdfd2"
+    },
+    {
+      "path": "03-carrosseis/individual/CAR-005-glossario-economico.md",
+      "size_bytes": 1420,
+      "sha256": "8c051d03d74a925860faa6c5061dd4a35afda15c3497c5bae70c249431313d25"
+    },
+    {
+      "path": "04-reels/README.md",
+      "size_bytes": 839,
+      "sha256": "f3540d0690794d8a57b64697e1ac96143a8127dd983cd5d9dcad1bd359810963"
+    },
+    {
+      "path": "04-reels/individual/REEL-001-setup-quando-nao-operar.md",
+      "size_bytes": 1672,
+      "sha256": "e48a66d998f9609dfd9ac1f921c712d6338dd5679b05d7423b5be36b3aa7f936"
+    },
+    {
+      "path": "04-reels/individual/REEL-002-setup-ou-ideia-de-trade.md",
+      "size_bytes": 1145,
+      "sha256": "43147a5deeba5fff47abc3d95befc5ec4c3ba9ff9cac63486dc817c57361495f"
+    },
+    {
+      "path": "04-reels/individual/REEL-003-um-aplicativo-varias-ferramentas.md",
+      "size_bytes": 1610,
+      "sha256": "a99446a6bb2973532aaae92bc27aa270fb9af945d72acecc369374a45aad6bcb"
+    },
+    {
+      "path": "05-dil-reconstruction/DIL-SPECS.md",
+      "size_bytes": 1729,
+      "sha256": "c6cb8e388e03bdd9b92bed37bb2b36f59acd9bd4393e31e0b6c43a065e29fc9d"
+    },
+    {
+      "path": "06-audit/asset-mapping.md",
+      "size_bytes": 1397,
+      "sha256": "24415be92e2ef4c0f2ebc820858ea72ea897a53989af18d2ce492341893e07e3"
+    },
+    {
+      "path": "06-audit/editorial-status.md",
+      "size_bytes": 2265,
+      "sha256": "101260adb01a65950e41eacebb32114047359cab669a7f030fad8c8f76e1a96d"
+    },
+    {
+      "path": "06-audit/inventory.md",
+      "size_bytes": 1799,
+      "sha256": "5d8fc9254459de61b9aa13bd6f4400e628c762386d537e5947680fc5e334f75f"
+    },
+    {
+      "path": "README-FASE-2.md",
+      "size_bytes": 1427,
+      "sha256": "cceb4a6a6da8f796b720a221656fb70d14e7f209967777af5ba5da37483923cd"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 2351,
+      "sha256": "d84a50670d9865869d12662cd5ca4c3d75fc9f874f9edd4df0e19c3c73d89037"
+    },
+    {
+      "path": "assets/app-screenshots/Screenshot_1796493792.webp",
+      "size_bytes": 62642,
+      "sha256": "9f864e99080d32d5a1feeffc0f70febda5da7d7f066efa38b66f85ce41b4f0d6"
+    },
+    {
+      "path": "assets/app-screenshots/Screenshot_1796493796.webp",
+      "size_bytes": 61000,
+      "sha256": "cee79a995c22a12e1e01c2e2e11a9bcf1be59c0e2278381b9d7534eba6d0b5f1"
+    },
+    {
+      "path": "assets/app-screenshots/Screenshot_1796493800.webp",
+      "size_bytes": 79138,
+      "sha256": "757c9089649deb69f445f7b9af0ff45038f7071a7f8ce1da58eec226092b8184"
+    },
+    {
+      "path": "assets/app-screenshots/Screenshot_1796493803(1).webp",
+      "size_bytes": 90554,
+      "sha256": "a8968efb5e69dd5262f59cac4dffbce1c1ec8fce0fe4ea549a706e62c1e38f71"
+    },
+    {
+      "path": "assets/app-screenshots/Screenshot_1796493803.webp",
+      "size_bytes": 90554,
+      "sha256": "a8968efb5e69dd5262f59cac4dffbce1c1ec8fce0fe4ea549a706e62c1e38f71"
+    },
+    {
+      "path": "assets/app-screenshots/Screenshot_1796493814.webp",
+      "size_bytes": 62766,
+      "sha256": "83908e450a021fc17581079e136f8d2b3722a5e3188372c473df7a68fc77bef0"
+    },
+    {
+      "path": "assets/app-screenshots/Screenshot_1796493824.webp",
+      "size_bytes": 85440,
+      "sha256": "c9c4376aa946158914b938e20629c35fdbb3ec7888b6259276fd4187bc6859b9"
+    },
+    {
+      "path": "assets/app-screenshots/Screenshot_1796493833.webp",
+      "size_bytes": 90468,
+      "sha256": "8ee996b82ec554a06593a9b2ee84acc91829373748afcaa583403777c77c1ab1"
+    },
+    {
+      "path": "assets/app-screenshots/Screenshot_1796493845.webp",
+      "size_bytes": 58410,
+      "sha256": "ee8429fd4c74d7f1b2c6ffc47a37ebf9c70e0b2a99f847b7ab142c2231a9d345"
+    },
+    {
+      "path": "assets/app-screenshots/Screenshot_1796493858.webp",
+      "size_bytes": 60042,
+      "sha256": "451eed6a732374501ae41a69a58c1dfe68b24683466e63fffa3e05005ef5f00d"
+    },
+    {
+      "path": "assets/app-screenshots/Screenshot_20261226_192142.webp",
+      "size_bytes": 79254,
+      "sha256": "d6c94a26eacad01be9e39706af4eb8cf8ff8c8a3fc932a86da5bf3b457fe9d91"
+    },
+    {
+      "path": "assets/app-screenshots/Screenshot_20261226_192228.webp",
+      "size_bytes": 68464,
+      "sha256": "87d1a93ac29f6f74f359a3f99b5539e420c4403dc8cf5727005904d4019d96fc"
+    },
+    {
+      "path": "assets/app-screenshots/Screenshot_20261226_192241.webp",
+      "size_bytes": 110358,
+      "sha256": "8e6a5bf6f6c30145df55e13cf86788f4f03e62a88387024e69058bc9ff6817cb"
+    },
+    {
+      "path": "assets/app-screenshots/Screenshot_20261226_192303.webp",
+      "size_bytes": 125332,
+      "sha256": "8cb031420beab7fe6de91100c0885b58eb498a0ceef05b79f939b2e12f83f4cf"
+    },
+    {
+      "path": "assets/app-screenshots/ativos-guia win.webp",
+      "size_bytes": 30922,
+      "sha256": "7ce12181e2e55ebb4f5e3bbf73c0632abd3466976d94ffbcfdb7497c7678950e"
+    },
+    {
+      "path": "assets/app-screenshots/candles2-detalhes.webp",
+      "size_bytes": 76152,
+      "sha256": "d8187a4a5c0ae6b5195f21a0dfaf81bd1fc5f31ab723444c97ba6ef98499ce8f"
+    },
+    {
+      "path": "assets/app-screenshots/curso0-tela.webp",
+      "size_bytes": 57558,
+      "sha256": "7dc3a46f3acb1b44ab54cf45f96918817710d34231818669683dbb1897405c13"
+    },
+    {
+      "path": "assets/app-screenshots/curso1-modulos.webp",
+      "size_bytes": 77730,
+      "sha256": "3988a42a5df5e1181cdb28d0a2180ec8b40d0fdbd1cdd9a76dde6e9d42c2b435"
+    },
+    {
+      "path": "assets/app-screenshots/curso2-licao.webp",
+      "size_bytes": 111094,
+      "sha256": "1b5020c1cf91ca65372bd5ce9631c545d2f88e0959ce4624fbe8043183f0400d"
+    },
+    {
+      "path": "assets/app-screenshots/curso3-exemplo.webp",
+      "size_bytes": 40746,
+      "sha256": "1b6c559ec1945cc83152a7fae90af3b093c76209102e3f85392383cee00a9f71"
+    },
+    {
+      "path": "assets/app-screenshots/curso4-exercicio.webp",
+      "size_bytes": 51844,
+      "sha256": "96bb66f351c7dbaf106d0c2b6c89da912fac8a1e351c2146b5009c4ece26c937"
+    },
+    {
+      "path": "assets/app-screenshots/curso5-quiz.webp",
+      "size_bytes": 64170,
+      "sha256": "5e29c6c86cc4a753ad09bb5f0c8ab332246bc41fef84081ca6310c3bf1f47e26"
+    },
+    {
+      "path": "assets/app-screenshots/curso6-desafio.webp",
+      "size_bytes": 59002,
+      "sha256": "679e872b82d8a1e341202e2b92759d7385c8941e37f4c1f5c784fc0af2c24a59"
+    },
+    {
+      "path": "assets/app-screenshots/estrategia1-lista.webp",
+      "size_bytes": 65098,
+      "sha256": "3b7cf1ab30ddf5d97eb3f871c891a2c1e91c99730f2cdd04796df807998871f3"
+    },
+    {
+      "path": "assets/app-screenshots/estrategia2-completa.webp",
+      "size_bytes": 89940,
+      "sha256": "032098240027f8792a9027ad8ee77b5df496e349af47fd1ef3a2375d669908c7"
+    },
+    {
+      "path": "assets/app-screenshots/estrategia3-checklist.webp",
+      "size_bytes": 64002,
+      "sha256": "14f46f8228096a7a1c01455ad15d98eb7e9eb8d37264e0465c4f94a6e4b76b6f"
+    },
+    {
+      "path": "assets/app-screenshots/noticas-playbook.webp",
+      "size_bytes": 72688,
+      "sha256": "2a1b60a3348bdbb098c8e89eb61929325027b79175628475d880371ee1d60ed5"
+    },
+    {
+      "path": "assets/app-screenshots/noticias-EUA.webp",
+      "size_bytes": 58638,
+      "sha256": "2b39854d2d0fd75a64867be310a5e35e710514abe19b1f21ca1a795aac2755c7"
+    },
+    {
+      "path": "assets/app-screenshots/noticias-playbook2.webp",
+      "size_bytes": 84798,
+      "sha256": "74814c0d400910a68284913fac8245aa6d96c3b6aec8e64bc720866821754a3b"
+    },
+    {
+      "path": "assets/generated/a_clean_high_contrast_modern_infographic_triptyc.png",
+      "size_bytes": 1798132,
+      "sha256": "2870960893ec4c4952953186330680e02bb348bb7d6c81dec8619acc710e9778"
+    },
+    {
+      "path": "assets/generated/a_cohesive_tri_panel_instagram_stories_style_inf.png",
+      "size_bytes": 1905586,
+      "sha256": "1af0cd65d3c5ff1dd7c8ab90b5cd4d8d84f4ae6bb7b50e35c1dbcc722c647d5d"
+    },
+    {
+      "path": "assets/generated/a_crisp_high_contrast_neon_green_black_themed_tr.png",
+      "size_bytes": 1909346,
+      "sha256": "d6bd29b13d2af6bb31ef822ab94b255d99ccc858b787e6d0c6ee0a0f4d39e66a"
+    },
+    {
+      "path": "assets/generated/a_multi_panel_social_media_carousel_8_tiles_2_ro.png",
+      "size_bytes": 2007292,
+      "sha256": "f56fd2b8d9369c41fa60f931bb6d7a136b171577e37a67c4b6a5ac52b964e68f"
+    },
+    {
+      "path": "assets/generated/a_polished_triptych_social_media_infographic_dark.png",
+      "size_bytes": 1941055,
+      "sha256": "ba96648dca61fdaca6df400c5013acae504c1ac680cb3f7bc711cda03067a5f4"
+    },
+    {
+      "path": "assets/generated/a_split_screen_instagram_stories_sequence_three_v.png",
+      "size_bytes": 1741706,
+      "sha256": "8c26d3470bcf8538d177755648de2ce2e2de28889557e091fd922a972abdd0ff"
+    },
+    {
+      "path": "assets/generated/a_vertical_high_contrast_instagram_story_style_in.png",
+      "size_bytes": 1698813,
+      "sha256": "86845e74aef567ac50cf41327853872a16758b9a1cc66197c552496ad3d65b5c"
+    },
+    {
+      "path": "assets/generated/a_wide_composite_of_three_instagram_story_style_pa.png",
+      "size_bytes": 1960584,
+      "sha256": "33558d52d0901a38798922efea9cd374236a2ed3211958896f6be939f5888917"
+    },
+    {
+      "path": "assets/generated/a_wide_triptych_of_three_vertical_social_app_style.png",
+      "size_bytes": 1901235,
+      "sha256": "6be895d278eb46582dc5d0153da0b93e68dc636d50b2fce6a5e866efa8f8aec5"
+    },
+    {
+      "path": "assets/generated/a_widescreen_triptych_instagram_story_style_graphi.png",
+      "size_bytes": 1887247,
+      "sha256": "da5bd331ed8a354be93283addeaf818795bde839aaf947650906ed123f1bcc11"
+    },
+    {
+      "path": "assets/source/PAM-README.md",
+      "size_bytes": 8949,
+      "sha256": "5335a7437d19dcdd1ee2070383a73821f93749c7439d8cc3dda33dd533737ebf"
+    },
+    {
+      "path": "assets/source/a_two_panel_vertical_infographic_story_set_with_a.png",
+      "size_bytes": 1866612,
+      "sha256": "8c790cbb09776692f3f0cb4f800809374a8800e6b8d263796a09fdd752f2b3e8"
+    },
+    {
+      "path": "assets/source/a_vertical_dark_trading_themed_infographic_poster.png",
+      "size_bytes": 1653707,
+      "sha256": "197a62247c4225672c247a1a7eb269083a44859a9f0f61a92f8177a391f4cf65"
+    },
+    {
+      "path": "assets/source/a_vertical_high_contrast_digital_poster_quiz_grap.png",
+      "size_bytes": 1650729,
+      "sha256": "7d6caf8f2668c11aaa3b06b817b385de4252931ef9cf803964e932f39546a954"
+    },
+    {
+      "path": "assets/source/a_wide_triptych_three_panel_infographic_in_dark_gr.png",
+      "size_bytes": 1918529,
+      "sha256": "dac9c16067247f52901686f7cce7178aaf278c666fd0d104c3cf4a406a01292c"
+    },
+    {
+      "path": "source-docs/PRD_UX_SPEC.md",
+      "size_bytes": 5556,
+      "sha256": "cdbf6f1f34a3d0a1aefac8d96dc763c9ad1c7fe7a79e2ab90229cd137111269e"
+    }
+  ]
+}

@@ -21,9 +21,9 @@ A métrica central não é o crescimento isolado de seguidores. O trabalho deve 
 | **MyTrading.Life** | SaaS para gestão da atividade do trader, acompanhamento operacional e análise comportamental com IA. | https://pro.tradingplan.com.br/ |
 | **MyQuant Trader** | SaaS de inteligência quantitativa de mercado, com recursos relacionados a GEX, opções, fluxo institucional e correlações macro. | https://myquant.pro/ |
 | **Guia de Futuros dos EUA** | E-book educativo sobre mercados futuros americanos, incluindo índices, moedas e commodities. | https://tradingplan.com.br/pv/guia-do-trader-de-futuros-dos-eua/ |
-| **Price Action Master** | Aplicativo Android educacional sobre Price Action. | https://play.google.com/store/apps/details?id=br.com.tradingplan.priceactionmaster |
-| **Trading Mindset & Discipline** | Aplicativo Android voltado à disciplina operacional, controle emocional, proteção de capital e execução de planos. | https://play.google.com/store/apps/details?id=br.com.tradingplan.tradingmindset |
-| **Tarot Trader** | Aplicativo de reflexão comportamental que utiliza arquétipos e exercícios de autoavaliação para estimular a observação de padrões do trader. | Link público de divulgação ainda não definido. |
+| **Price Action Master** | Aplicativo Android educacional sobre Price Action. | [Google Play](https://play.google.com/store/apps/details?id=br.com.tradingplan.priceactionmaster) · [Landing Page](https://tradingplan.com.br/pv/price-action-master/) |
+| **Trading Mindset & Discipline** | Aplicativo Android voltado à disciplina operacional, controle emocional, proteção de capital e execução de planos. | [Google Play](https://play.google.com/store/apps/details?id=br.com.tradingplan.tradingmindset) · [Landing Page](https://tradingplan.com.br/pv/tradingmindset/v1/) |
+| **Tarot Trader** | Aplicativo de reflexão comportamental que utiliza arquétipos e exercícios de autoavaliação para estimular a observação de padrões do trader. | [Google Play](https://play.google.com/store/apps/details?id=br.com.tradingplan.tarot_trader) · [Landing Page](https://tradingplan.com.br/pv/trading-tarot/) |
 
 ### Prioridade comercial
 
@@ -87,7 +87,7 @@ O Tarot Trader deve ser comunicado como ferramenta educativa, lúdica e de refle
 
 Não apresentar o aplicativo como previsão de mercado ou de resultados, diagnóstico psicológico, sinal de compra ou venda, aconselhamento financeiro ou instrumento capaz de determinar o desempenho futuro do usuário.
 
-Enquanto não houver um link público de divulgação definido, os conteúdos devem priorizar a apresentação do conceito e a construção de interesse.
+Os conteúdos devem apresentar o conceito, reforçar o caráter educativo/reflexivo e direcionar para a Landing Page (`https://tradingplan.com.br/pv/trading-tarot/`) ou Google Play (`br.com.tradingplan.tarot_trader`).
 
 ## Identidade visual
 
