@@ -282,6 +282,144 @@
     if (el) el.classList.remove('is-open');
   };
 
+  // ---- Lightbox de Referências Visuais ----
+  function ensureLightboxModal() {
+    let backdrop = document.getElementById('tpcRefLightbox');
+    if (backdrop) return backdrop;
+
+    backdrop = document.createElement('div');
+    backdrop.id = 'tpcRefLightbox';
+    backdrop.className = 'tpc-modal-backdrop';
+    backdrop.innerHTML = `
+      <div class="tpc-modal" style="max-width:920px;">
+        <div class="tpc-modal-head">
+          <strong id="tpcRefLightboxTitle">Referência Visual</strong>
+          <button type="button" class="tpc-btn tpc-btn-sm tpc-btn-dark" onclick="closeModal('tpcRefLightbox')">Fechar</button>
+        </div>
+        <div class="tpc-modal-body" style="text-align:center;">
+          <img id="tpcRefLightboxImg" class="tpc-lightbox-img" src="" alt="Referência visual" />
+          <p id="tpcRefLightboxNote" style="margin:12px 0 0;font-size:12.5px;color:var(--fg-3);"></p>
+        </div>
+      </div>
+    `;
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) backdrop.classList.remove('is-open');
+    });
+    document.body.appendChild(backdrop);
+    return backdrop;
+  }
+
+  window.openRefLightbox = function (src, title, note) {
+    const modal = ensureLightboxModal();
+    document.getElementById('tpcRefLightboxImg').src = src;
+    document.getElementById('tpcRefLightboxTitle').textContent = title || 'Referência Visual';
+    document.getElementById('tpcRefLightboxNote').textContent = note || 'Referência visual de apoio — não utilizar como arte final sem validação do Design System.';
+    modal.classList.add('is-open');
+  };
+
+  function initRefGallery() {
+    document.querySelectorAll('.tpc-ref-thumb').forEach((img) => {
+      img.addEventListener('click', () => {
+        const card = img.closest('.tpc-ref-card');
+        const title = img.dataset.refTitle || card?.querySelector('strong')?.textContent || img.alt || 'Referência Visual';
+        const note = img.dataset.refNote || card?.querySelector('span')?.textContent || '';
+        window.openRefLightbox(img.src, title, note);
+      });
+    });
+  }
+
+  // ---- Link do Canva por Campanha ----
+  function getCanvaStorageKey() {
+    return `tpc_canva_url_${document.body.dataset.campaignId || 'default'}`;
+  }
+
+  function ensureCanvaModal() {
+    let backdrop = document.getElementById('tpcCanvaModal');
+    if (backdrop) return backdrop;
+
+    backdrop = document.createElement('div');
+    backdrop.id = 'tpcCanvaModal';
+    backdrop.className = 'tpc-modal-backdrop';
+    backdrop.innerHTML = `
+      <div class="tpc-modal" style="max-width:520px;">
+        <div class="tpc-modal-head">
+          <strong>Configurar Link do Canva</strong>
+          <button type="button" class="tpc-btn tpc-btn-sm tpc-btn-dark" onclick="closeModal('tpcCanvaModal')">Fechar</button>
+        </div>
+        <div class="tpc-modal-body">
+          <p style="margin-top:0;">Cole a URL da pasta ou do design oficial desta campanha no Canva. O link fica salvo no navegador e também é gravado ao usar <strong>Baixar HTML</strong> ou <strong>Publicar</strong>.</p>
+          <input type="url" id="tpcCanvaUrlInput" class="tpc-input" style="width:100%;margin-bottom:12px;" placeholder="https://www.canva.com/design/..." />
+          <div style="display:flex;gap:8px;justify-content:flex-end;">
+            <button type="button" class="tpc-btn tpc-btn-sm" id="tpcCanvaClearBtn">Limpar</button>
+            <button type="button" class="tpc-btn tpc-btn-sm tpc-btn-primary" id="tpcCanvaSaveBtn">Salvar Link</button>
+          </div>
+        </div>
+      </div>
+    `;
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) backdrop.classList.remove('is-open');
+    });
+    document.body.appendChild(backdrop);
+
+    document.getElementById('tpcCanvaSaveBtn').addEventListener('click', () => {
+      const val = (document.getElementById('tpcCanvaUrlInput').value || '').trim();
+      const btn = document.querySelector('[data-canva-btn]');
+      if (val) {
+        localStorage.setItem(getCanvaStorageKey(), val);
+        if (btn) {
+          btn.dataset.canvaUrl = val;
+          btn.setAttribute('data-canva-url', val);
+        }
+      }
+      updateCanvaButtonState();
+      window.closeModal('tpcCanvaModal');
+    });
+
+    document.getElementById('tpcCanvaClearBtn').addEventListener('click', () => {
+      localStorage.removeItem(getCanvaStorageKey());
+      const btn = document.querySelector('[data-canva-btn]');
+      if (btn) {
+        btn.dataset.canvaUrl = '';
+        btn.setAttribute('data-canva-url', '');
+      }
+      document.getElementById('tpcCanvaUrlInput').value = '';
+      updateCanvaButtonState();
+      window.closeModal('tpcCanvaModal');
+    });
+
+    return backdrop;
+  }
+
+  function getActiveCanvaUrl() {
+    const btn = document.querySelector('[data-canva-btn]');
+    const saved = localStorage.getItem(getCanvaStorageKey());
+    return (saved || btn?.dataset.canvaUrl || '').trim();
+  }
+
+  function updateCanvaButtonState() {
+    const btn = document.querySelector('[data-canva-btn]');
+    if (!btn) return;
+    const url = getActiveCanvaUrl();
+    if (url) {
+      btn.textContent = 'Canva ↗';
+      btn.title = `Abrir no Canva (${url}) — Shift+Clique para editar`;
+    } else {
+      btn.textContent = 'Vincular Canva';
+      btn.title = 'Configurar link do Canva para esta campanha';
+    }
+  }
+
+  window.openCanvaLink = function (e) {
+    const url = getActiveCanvaUrl();
+    if (url && !(e && e.shiftKey)) {
+      window.open(url, '_blank', 'noopener');
+      return;
+    }
+    const modal = ensureCanvaModal();
+    document.getElementById('tpcCanvaUrlInput').value = url;
+    modal.classList.add('is-open');
+  };
+
   // ---- Inicialização ----
   document.addEventListener('DOMContentLoaded', () => {
     const savedTheme = localStorage.getItem(THEME_KEY) || 'light';
@@ -291,6 +429,14 @@
     loadSavedEdits();
     bindEditableListeners();
     initServerPublishButton();
+    initRefGallery();
+    updateCanvaButtonState();
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.tpc-modal-backdrop.is-open').forEach((m) => m.classList.remove('is-open'));
+      }
+    });
 
     document.querySelectorAll('.tpc-modal-backdrop').forEach((backdrop) => {
       backdrop.addEventListener('click', (e) => {

@@ -26,6 +26,7 @@
       <div class="tpc-topbar-actions">
         <a href="../../../index.html" class="tpc-btn tpc-btn-dark">Painel Central</a>
         <a href="https://pro.tradingplan.com.br/" target="_blank" rel="noopener" class="tpc-btn tpc-btn-dark">MyTrading.Life ↗</a>
+        <button type="button" class="tpc-btn tpc-btn-dark" data-canva-btn data-canva-url="" onclick="openCanvaLink(event)">Vincular Canva</button>
         <button type="button" id="btnThemeToggle" class="tpc-btn tpc-btn-dark" onclick="toggleTpcTheme()">Tema Escuro</button>
         <button type="button" id="btnEditToggle" class="tpc-btn tpc-btn-tape" onclick="toggleEditMode()">Editar Textos</button>
         <button type="button" class="tpc-btn tpc-btn-dark" onclick="downloadEditedHtml()">Baixar HTML</button>
@@ -307,7 +308,7 @@ Conheça o TradingPlan Club. Acesse o link na bio.
 
       <div class="tpc-copy-box">
         <div class="tpc-copy-head">
-          <div class="tpc-copy-meta"><span class="tpc-pill">Slides 01 a 08</span><span class="tpc-copy-title">Melhores Decisões vs Excesso de Indicadores</span></div>
+          <div class="tpc-copy-meta"><span class="tpc-pill">Slides 01 a 08</span><span class="tpc-pill tpc-pill-bull">Atualizado V2</span><span class="tpc-copy-title">Melhores Decisões vs Excesso de Indicadores</span></div>
           <button type="button" class="tpc-btn tpc-btn-sm" onclick="copyTextFrom(this, 'car-ind-slides')">Copiar Slides</button>
         </div>
         <div id="car-ind-slides" class="tpc-copy-body" data-editable="car-ind-slides">SLIDE 01 — CAPA
@@ -315,61 +316,64 @@ O TRADER NÃO PRECISA DE MAIS INDICADORES.
 PRECISA DE MELHORES DECISÕES.
 
 SLIDE 02 — O EXCESSO
-Mais um indicador. Mais uma estratégia. Mais um setup. Mais uma confirmação.
-E, mesmo assim, você continua sem saber exatamente quando entrar, quando sair ou quando ficar de fora.
+Mais um indicador. Mais uma estratégia. Mais uma confirmação.
+E, mesmo assim, você ainda hesita para entrar, sair ou ficar de fora?
+Talvez o problema não seja falta de informação.
 
 SLIDE 03 — A ARMADILHA
-O excesso de informação pode criar uma falsa sensação de segurança.
-Você começa a procurar tantas confirmações que perde a capacidade de interpretar o que realmente importa.
+O excesso de informação pode dificultar a leitura.
+Quando cada ferramenta aponta para uma direção diferente, você pode acabar procurando confirmações sem saber quais critérios realmente importam para sua estratégia.
 
-SLIDE 04 — A MUDANÇA DE PERSPECTIVA
-Um trader profissional não precisa interpretar tudo.
-Precisa identificar o que é relevante para sua estratégia e ignorar o restante.
+SLIDE 04 — PRIORIZE
+Você não precisa interpretar tudo o que aparece na tela.
+Precisa saber:
+- O que faz parte do seu método.
+- Qual informação muda sua decisão.
+- O que é apenas ruído para aquela operação.
+Indicadores podem ser úteis. O problema é usá-los sem função definida.
 
-SLIDE 05 — O PROCESSO
-Antes de abrir uma operação, você deveria saber:
-- Qual é o contexto do mercado?
-- Qual é o seu cenário operacional?
-- O que confirma sua entrada?
-- Onde está sua invalidação?
-- Qual é o risco assumido?
+SLIDE 05 — SEU CHECKLIST PRÉ-TRADE
+Antes de abrir uma operação, responda:
+1. Qual é o contexto?
+2. Qual cenário estou esperando?
+3. Que condição autoriza a entrada?
+4. Onde minha hipótese deixa de valer?
+5. Qual risco estou assumindo?
+Se não consegue responder, ainda não tem uma decisão operacional completa.
 
-SLIDE 06 — A VERDADE
-Um bom indicador não corrige uma decisão ruim.
-Uma estratégia sofisticada não compensa a ausência de gestão de risco.
-E nenhuma ferramenta substitui a disciplina de executar um plano.
+SLIDE 06 — FERRAMENTA NÃO SUBSTITUI PROCESSO
+Um indicador não corrige uma entrada fora do plano.
+Uma estratégia sofisticada não elimina a necessidade de gestão de risco.
+E nenhuma ferramenta substitui a disciplina de executar critérios previamente definidos.
 
-SLIDE 07 — A PROPOSTA
-Pare de colecionar ferramentas. Comece a construir um processo.
-Menos ruído. Mais clareza. Decisões melhores.
+SLIDE 07 — MENOS RUÍDO. MAIS MÉTODO.
+Não se trata de abandonar ferramentas.
+Trata-se de usar cada uma com uma finalidade clara, dentro de um processo que você consegue explicar, executar e revisar.
 
 SLIDE 08 — CTA
-SUA EVOLUÇÃO COMO TRADER COMEÇA QUANDO VOCÊ MUDA A FORMA DE TOMAR DECISÕES.
-Siga o Trading Plan Club. Conhecimento, método e ferramentas para uma atividade mais profissional.</div>
+SUA EVOLUÇÃO COMEÇA QUANDO VOCÊ MELHORA A FORMA DE DECIDIR.
+Conhecimento. Método. Ferramentas.
+Siga o Trading Plan Club.</div>
       </div>
 
       <div class="tpc-copy-box">
         <div class="tpc-copy-head">
-          <div class="tpc-copy-meta"><span class="tpc-pill tpc-pill-ink">Legenda Instagram</span><span class="tpc-copy-title">Indicadores vs Decisões</span></div>
+          <div class="tpc-copy-meta"><span class="tpc-pill tpc-pill-ink">Legenda Instagram</span><span class="tpc-pill tpc-pill-bull">Atualizado V2</span><span class="tpc-copy-title">Indicadores vs Decisões</span></div>
           <button type="button" class="tpc-btn tpc-btn-sm" onclick="copyTextFrom(this, 'car-ind-legenda')">Copiar Legenda</button>
         </div>
-        <div id="car-ind-legenda" class="tpc-copy-body" data-editable="car-ind-legenda">Você está operando o mercado ou tentando decifrar todos os indicadores da sua tela?
+        <div id="car-ind-legenda" class="tpc-copy-body" data-editable="car-ind-legenda">Você está analisando o mercado ou tentando interpretar tudo o que aparece na sua tela?
 
-Existe uma armadilha muito comum entre traders: acreditar que o próximo indicador, a próxima estratégia ou a próxima ferramenta finalmente vai resolver seus problemas de performance. Mas existe uma diferença enorme entre ter informação e saber utilizá-la.
+É comum acreditar que o próximo indicador, setup ou ferramenta vai resolver as dificuldades operacionais. Mas informação adicional só ajuda quando tem uma função clara dentro do processo.
 
-Um processo operacional consistente precisa de:
-- Contexto de mercado.
-- Critérios objetivos de entrada.
-- Regras de invalidação.
-- Gestão de risco.
-- Disciplina na execução.
-- Avaliação dos resultados.
+Um plano precisa definir contexto, critérios de entrada, invalidação, risco e regras de execução. As ferramentas podem apoiar essas etapas — não substituí-las.
 
-O objetivo não é enxergar tudo. É saber o que realmente importa. Menos ruído. Mais método. Melhores decisões.
+Antes de adicionar mais um indicador, pergunte: qual decisão concreta essa informação melhora?
 
-Siga o @tradingplanclub e evolua sua forma de operar.
+O objetivo não é enxergar tudo. É reconhecer o que realmente importa para o seu método.
 
-#TradingPlanClub #Trading #TraderProfissional #PriceAction #GestaoDeRisco #DayTrade #MercadoFinanceiro #PsicologiaDoTrading</div>
+Siga @tradingplanclub.
+
+#TradingPlanClub #Trading #PriceAction #GestaoDeRisco #DayTrade #ProcessoOperacional #EducacaoParaTraders</div>
       </div>
 
       <div class="tpc-section-head">
@@ -381,44 +385,75 @@ Siga o @tradingplanclub e evolua sua forma de operar.
 
       <div class="tpc-copy-box">
         <div class="tpc-copy-head">
-          <div class="tpc-copy-meta"><span class="tpc-pill tpc-pill-bull">Slides 01 a 08</span><span class="tpc-copy-title">Desempenho Real &amp; Expectativa Matemática</span></div>
+          <div class="tpc-copy-meta"><span class="tpc-pill tpc-pill-bull">Slides 01 a 08</span><span class="tpc-pill tpc-pill-bull">Atualizado V2</span><span class="tpc-copy-title">Desempenho Real &amp; Expectativa Matemática</span></div>
           <button type="button" class="tpc-btn tpc-btn-sm" onclick="copyTextFrom(this, 'car-desemp-slides')">Copiar Slides</button>
         </div>
         <div id="car-desemp-slides" class="tpc-copy-body" data-editable="car-desemp-slides">SLIDE 01 — CAPA
 VOCÊ SABE REALMENTE COMO ESTÁ SEU DESEMPENHO COMO TRADER?
-Ou apenas olha para o saldo da conta?
+Ou olha apenas para o saldo da conta?
 
-SLIDE 02 — A ILUSÃO DO RESULTADO
-Fechar o dia no positivo não significa necessariamente que você operou bem.
-Fechar no negativo também não significa que tomou uma decisão ruim.
-Resultado financeiro e qualidade de execução são coisas diferentes.
+SLIDE 02 — RESULTADO NÃO É PROCESSO
+Um dia positivo não prova que todas as decisões foram boas.
+Um dia negativo também não significa, por si só, que você executou mal.
+Resultado financeiro e qualidade de execução precisam ser analisados separadamente.
 
-SLIDE 03 — O QUE VOCÊ PRECISA MEDIR
-Um trader precisa conhecer seus números:
-- Taxa de acerto (Win Rate) | Fator de lucro (Profit Factor) | Payoff médio
-- Expectativa matemática | Drawdown máximo | Resultado líquido
+SLIDE 03 — CONHEÇA SEUS NÚMEROS
+Para avaliar uma estratégia, acompanhe métricas como:
+- Taxa de acerto (Win Rate) | Fator de lucro (Profit Factor)
+- Ganho médio e perda média | Expectativa matemática
+- Drawdown | Resultado líquido, considerando custos.
+Nenhuma métrica isolada conta a história inteira.
 
-SLIDE 04 — OS NÚMEROS CONTAM UMA HISTÓRIA (EXEMPLO HIPOTÉTICO)
-Trader A: 70% de acerto (ganha 0,5R e perde 1,5R) -> Expectativa: -0,10R por operação.
-Trader B: 45% de acerto (ganha 2R e perde 1R) -> Expectativa: +0,35R por operação.
-Conclusão: acertar mais não significa necessariamente ganhar mais.
+SLIDE 04 — TAXA DE ACERTO NÃO BASTA (EXEMPLO HIPOTÉTICO)
+Trader A: vence 70% das operações (ganho médio 0,5R, perda média 1,5R) -> Expectativa: -0,10R.
+Trader B: vence 45% das operações (ganho médio 2R, perda média 1R) -> Expectativa: +0,35R.
+A resposta depende da relação entre frequência de ganhos e tamanho médio dos ganhos e perdas — não apenas do Win Rate.
 
-SLIDE 05 — OUTRA DIMENSÃO: COMPORTAMENTO
-- Quantas vezes desrespeitou o stop?
-- Quantas operações fez fora do plano?
-- Quantas vezes praticou overtrading?
-- Em quais condições costuma perder o controle?
+SLIDE 05 — O COMPORTAMENTO TAMBÉM DEIXA REGISTROS
+- Quantas operações respeitaram o plano?
+- Quantas vezes o stop foi alterado ou ignorado?
+- Quantas entradas ocorreram fora dos critérios?
+- Em quais situações você tende a abandonar o processo?
+Registre fatos. Evite depender apenas da memória.
 
-SLIDE 06 — TRANSFORME DADOS EM DECISÕES
-Identifique quais estratégias funcionam melhor, quais horários oferecem melhores resultados, quais ativos performam melhor e quais erros mais prejudicam sua conta.
+SLIDE 06 — TRANSFORME HISTÓRICO EM PERGUNTAS MELHORES
+Use seus registros para investigar:
+- Quais estratégias apresentam melhores resultados na sua amostra?
+- Em quais horários seu desempenho muda?
+- Como os resultados variam entre ativos?
+- Quais desvios do plano aparecem com maior frequência?
+Uma diferença observada nos dados é uma hipótese a investigar, não uma conclusão automática.
 
-SLIDE 07 — CONHEÇA O MYTRADING.LIFE
-Seu desempenho merece mais do que uma planilha desorganizada. Centralize resultados, acompanhe indicadores, analise estratégias e identifique padrões de comportamento.
+SLIDE 07 — ORGANIZE SUA ANÁLISE (MYTRADING.LIFE)
+Uma ferramenta para organizar sua jornada e seu histórico como trader.
+Consulte a plataforma para conhecer os recursos atualmente disponíveis.
+[INSERIR SOMENTE CAPTURA REAL E ATUAL DA INTERFACE APÓS VALIDAR O RECURSO EXIBIDO.]
 
 SLIDE 08 — CTA
-NÃO OPERE NO ESCURO. Conheça o MyTrading.Life.
-Sua evolução começa quando você transforma operações em dados e dados em decisões.
-Acesse: pro.tradingplan.com.br</div>
+NÃO AVALIE SUA EVOLUÇÃO APENAS PELO SALDO.
+Registre suas operações. Analise seu processo. Identifique o que precisa melhorar.
+Conheça o MyTrading.Life: https://pro.tradingplan.com.br/</div>
+      </div>
+
+      <div class="tpc-copy-box">
+        <div class="tpc-copy-head">
+          <div class="tpc-copy-meta"><span class="tpc-pill tpc-pill-ink">Legenda Instagram</span><span class="tpc-pill tpc-pill-bull">Atualizado V2</span><span class="tpc-copy-title">Desempenho Real (MyTrading.Life)</span></div>
+          <button type="button" class="tpc-btn tpc-btn-sm" onclick="copyTextFrom(this, 'car-desemp-legenda')">Copiar Legenda</button>
+        </div>
+        <div id="car-desemp-legenda" class="tpc-copy-body" data-editable="car-desemp-legenda">Você sabe se está evoluindo como trader ou acompanha apenas o saldo da conta?
+
+O resultado financeiro mostra quanto entrou ou saiu. Mas, sozinho, não explica como você chegou até aquele número.
+
+Para avaliar seu processo, observe a taxa de acerto, o ganho e a perda médios, a expectativa, o drawdown e os custos. Analise também seus registros de execução: operações fora do plano, alterações de stop e excesso de tentativas em relação aos seus critérios.
+
+Não tire conclusões com uma amostra pequena nem confunda coincidência com vantagem estatística. Seus registros precisam ser consistentes e analisados em contexto.
+
+O MyTrading.Life é apresentado aqui como ferramenta de organização da jornada e do histórico operacional. (Confirmar recursos exibidos na versão atual da plataforma antes da produção.)
+
+Não basta operar. É preciso registrar, analisar e revisar.
+Conheça: https://pro.tradingplan.com.br/
+
+#TradingPlanClub #MyTradingLife #Trading #PerformanceTrading #GestaoDeRisco #TradingJournal #EstatisticaNoTrading</div>
       </div>
     </section>
 
